@@ -317,7 +317,44 @@ Corresponds to whether the player has already seen the image for the following r
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AE88.html">Flags: Turn-Based Event States</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Holds a single byte, where each bit relates to a turn-based event. <a href="../asm/B373.html">GameEventsProcessor</a> decrements the matching counter in <a href="../asm/AE89.html">Counter_Unused_0</a> and, when a counter reaches zero, would call through <a href="../asm/AED2.html">Pointer_TurnBasedEvents_Jump</a>. The shipped image leaves <a href="../asm/AED2.html">Pointer_TurnBasedEvents_Jump</a> as 00 and never sets these bits.
+Holds a single byte, where each bit relates to a turn-based event as follows: <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bit</th>
+<th colspan="1" rowspan="1">Relating To</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">05</td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">06</td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">07</td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+</table> When the bit is set, this starts a turn counter (see <a href="../asm/AE89.html">Counter_Unused_0</a>). <a href="../asm/B373.html">GameEventsProcessor</a> decrements the matching counter in <a href="../asm/AE89.html">Counter_Unused_0</a> and, when a counter reaches zero, would call through <a href="../asm/AED2.html">Pointer_TurnBasedEvents_Jump</a>. The shipped image leaves <a href="../asm/AED2.html">Pointer_TurnBasedEvents_Jump</a> as 00 and never sets these bits.
 </div>
 </div>
 </td>
@@ -520,10 +557,10 @@ Pointer to the object noun-phrase table.
 <td class="map-g"><span id="aee2"></span><a href="../asm/AEE2.html">AEE2</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AEE2.html">Pointer: Character Set</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AEE2.html">Pointer: Object List Table</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Pointer to the character set used when expanding vocabulary tokens.
+Pointer to the object-word table.
 </div>
 </div>
 </td>
@@ -788,6 +825,21 @@ One word per room. Rooms 00 and 01 are unused. The rest point at the room text.
 <div class="map-entry-desc">
 <div class="paragraph">
 One word per object. Each entry points at the noun text.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="e4b8"></span><a href="../asm/E4B8.html">E4B8</a></td>
+<td class="map-length">72</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/E4B8.html">Table: Object Words</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The vocabulary number (<a href="../asm/E25C.html">Table_Vocabulary</a>) of each of the 48 objects the player can name (the count is at <a href="../asm/AEF2.html">Count_Objects</a>). The position of a word in this list is its object number, which also indexes <a href="../asm/E5F7.html">Table_ItemGrouping</a> for the items it may mean.
+</div>
+<div class="paragraph">
+Reached through <a href="../asm/AEE2.html">Pointer_ObjectList</a>: <a href="../asm/B5A4.html">ParserCountItemReferences</a> counts the object words in a command, and <a href="../asm/B6BC.html">ParserProcessItem</a> looks each named object up here.
 </div>
 </div>
 </td>
@@ -1134,10 +1186,10 @@ Copied to <a href="../asm/AEE0.html">Pointer_ObjectNounPhrases</a>.
 <td class="map-g"><span id="fd48"></span><a href="../asm/FD48.html">FD48</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FD48.html">Pointer: Character Set</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FD48.html">Pointer: Object List Table</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Copied to <a href="../asm/AEE2.html">Pointer_CharacterSet</a>.
+Copied to <a href="../asm/AEE2.html">Pointer_ObjectList</a>.
 </div>
 </div>
 </td>
@@ -1282,6 +1334,30 @@ Copied to <a href="../asm/AEF8.html">Count_ScenicEvents</a>. Initial image store
 <div class="map-entry-desc">
 <div class="paragraph">
 Copied to <a href="../asm/AEFA.html">Count_ConfigurableExits</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fdeb"></span><a href="../asm/FDEB.html">FDEB</a></td>
+<td class="map-length">20</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FDEB.html">Jump Table: Room Images</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+See <a href="../asm/FDFF.html">Table_RoomsWithImages</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fdff"></span><a href="../asm/FDFF.html">FDFF</a></td>
+<td class="map-length">11</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FDFF.html">Table: Rooms With Images</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The 0A rooms that have a picture (the count is at <a href="../asm/AEF6.html">Count_RoomsWithImages</a>). <a href="../asm/B41F.html">HandlerDisplayRoomImage</a> looks the current room up here (through <a href="../asm/AED8.html">Pointer_RoomsWithImages</a>); where it is found picks the drawing routine in <a href="../asm/FDEB.html">JumpTable_RoomImages</a> and the "already seen" bit in <a href="../asm/AE7E.html">Table_RoomImagesAlreadySeen</a>. A picture is shown the first time the player enters the room, and again whenever they type LOOK. An 00 end marker follows the list.
 </div>
 </div>
 </td>
