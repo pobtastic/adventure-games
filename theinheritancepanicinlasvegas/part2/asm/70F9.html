@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>The Inheritance: Panic in Las Vegas: Routine at 70F9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="The Inheritance: Panic in Las Vegas: Routine at 70F9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="The Inheritance: Panic in Las Vegas: Routine at 70F9" />
+<meta property="og:description" content="The Inheritance: Panic in Las Vegas: Routine at 70F9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/asm/70F9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/asm/70F9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "The Inheritance: Panic in Las Vegas: Routine at 70F9",
+"name": "The Inheritance: Panic in Las Vegas: Routine at 70F9",
+"description": "The Inheritance: Panic in Las Vegas: Routine at 70F9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "The Inheritance: Panic in Las Vegas",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/asm/70F9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Adventure game disassemblies",
+"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "The Inheritance: Panic in Las Vegas"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/"
+}
+,{
+"@type": "ListItem",
+"position": 4,
+"name": "Routine at 70F9"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/asm/70F9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="70E9.html">70E9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#70f9">Map</a></td>
+<td class="next">
+Next: <a href="7141.html">7141</a>
+</td>
+</tr>
+</table>
+<div class="description">70F9: Find Hotspot</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="5F7E.html">Run_Main_Loop</a>, <a href="628E.html">Buy_Newspaper</a>, <a href="6561.html">Change_Bus</a> and <a href="6996.html">Use_Inventory</a>.
+</div>
+<div class="paragraph">
+Searches the hotspots for scene number <span class="register">A</span> in the table at <a href="6BFA.html">Hotspot_Table</a>. If the pointer is inside one, <span class="register">HL</span> returns its handler.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Number of the list of areas to check</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Number of the area which the pointer is on, counting from one, or zero if there is none</td>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag set if the pointer is not on an area</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address of the handler for the area</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Hotspot</td>
+<td class="address-2"><span id="70f9"></span>70F9</td>
+<td class="instruction">LD IX,$6BFA</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="6BFA.html">Hotspot_Table</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70fd"></span>70FD</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="70F9.html#710f">Find_Hotspot_Scene_Found</a> if this is the first scene.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="70fe"></span>70FE</td>
+<td class="instruction">JR Z,<a href="70F9.html#710f">Find_Hotspot_Scene_Found</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7100"></span>7100</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the number of scenes to skip.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7101"></span>
+<div class="comments">
+<div class="paragraph">
+Skip the areas of the scenes before this one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Hotspot_Scene_Loop</td>
+<td class="address-2"><span id="7101"></span>7101</td>
+<td class="instruction">LD D,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Fetch the number of areas in this scene.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7104"></span>7104</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move on to the areas.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7106"></span>7106</td>
+<td class="instruction">LD E,$06</td>
+<td class="comment-1" rowspan="3">Each area has six bytes, so skip six times as many.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7108"></span>7108</td>
+<td class="instruction">CALL <a href="6D27.html">Multiply_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="710b"></span>710B</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="710d"></span>710D</td>
+<td class="instruction">DJNZ <a href="70F9.html#7101">Find_Hotspot_Scene_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="70F9.html#7101">Find_Hotspot_Scene_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="710f"></span>
+<div class="comments">
+<div class="paragraph">
+This is the right scene, so check each of its areas.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Hotspot_Scene_Found</td>
+<td class="address-2"><span id="710f"></span>710F</td>
+<td class="instruction">LD B,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Fetch the number of areas, and keep a copy in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7112"></span>7112</td>
+<td class="instruction">LD C,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7113"></span>7113</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move on to the areas.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7115"></span>7115</td>
+<td class="instruction">LD DE,$0006</td>
+<td class="comment-1" rowspan="1">Each area has six bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7118"></span>7118</td>
+<td class="instruction">LD HL,($5C2E)</td>
+<td class="comment-1" rowspan="1">Fetch the position of the pointer.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="711b"></span>
+<div class="comments">
+<div class="paragraph">
+See whether the pointer is inside this area.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Hotspot_Loop</td>
+<td class="address-2"><span id="711b"></span>711B</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="70F9.html#713b">Find_Hotspot_Next</a> if it is to the left of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="711c"></span>711C</td>
+<td class="instruction">CP (IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="711f"></span>711F</td>
+<td class="instruction">JR C,<a href="70F9.html#713b">Find_Hotspot_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7121"></span>7121</td>
+<td class="instruction">CP (IX+$02)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="70F9.html#713b">Find_Hotspot_Next</a> if it is to the right of the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7124"></span>7124</td>
+<td class="instruction">JR NC,<a href="70F9.html#713b">Find_Hotspot_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7126"></span>7126</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Jump to <a href="70F9.html#713b">Find_Hotspot_Next</a> if it is above the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7127"></span>7127</td>
+<td class="instruction">CP (IX+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="712a"></span>712A</td>
+<td class="instruction">JR C,<a href="70F9.html#713b">Find_Hotspot_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="712c"></span>712C</td>
+<td class="instruction">CP (IX+$03)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="70F9.html#713b">Find_Hotspot_Next</a> if it is below the area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="712f"></span>712F</td>
+<td class="instruction">JR NC,<a href="70F9.html#713b">Find_Hotspot_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7131"></span>7131</td>
+<td class="instruction">LD L,(IX+$04)</td>
+<td class="comment-1" rowspan="2">Fetch the address of the handler.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7134"></span>7134</td>
+<td class="instruction">LD H,(IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7137"></span>7137</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Work out the number of this area, counting from one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7138"></span>7138</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7139"></span>7139</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="713a"></span>713A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="713b"></span>
+<div class="comments">
+<div class="paragraph">
+The pointer is not on this area, so try the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_Hotspot_Next</td>
+<td class="address-2"><span id="713b"></span>713B</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">Move to the next area.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="713d"></span>713D</td>
+<td class="instruction">DJNZ <a href="70F9.html#711b">Find_Hotspot_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter and loop back to <a href="70F9.html#711b">Find_Hotspot_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="713f"></span>713F</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Return with <span class="register">A</span> holding zero, as the pointer is not on anything.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7140"></span>7140</td>
+<td class="instruction">RET</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/adventure-games/theinheritancepanicinlasvegas/part1/asm/77DE.html">The Inheritance: Panic in Las Vegas: Part 1</a></li>
+<li><a href="/adventure-games/theinheritancepanicinlasvegas/part3/asm/82D6.html">The Inheritance: Panic in Las Vegas: Part 3</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="70E9.html">70E9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#70f9">Map</a></td>
+<td class="next">
+Next: <a href="7141.html">7141</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Infogrames<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/adventure-games/tree/main/sources/theinheritancepanicinlasvegas/">Source code</a>.</div>
+<div><a href="../dec/asm/28921.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

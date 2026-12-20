@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Vera Cruz (Part 2): BASIC Listing</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Vera Cruz (Part 2): BASIC Listing. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Vera Cruz (Part 2): BASIC Listing" />
+<meta property="og:description" content="Vera Cruz (Part 2): BASIC Listing. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part2/reference/basic.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part2/reference/basic.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Vera Cruz (Part 2): BASIC Listing",
+"name": "Vera Cruz (Part 2): BASIC Listing",
+"description": "Vera Cruz (Part 2): BASIC Listing. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Vera Cruz (Part 2)",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part2/reference/basic.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Adventure game disassemblies",
+"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Vera Cruz (Part 2)"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part2/"
+}
+,{
+"@type": "ListItem",
+"position": 4,
+"name": "BASIC Listing"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part2/reference/basic.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Basic">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">BASIC Listing</td>
+</tr>
+</table>
+<p>The second part of Vera Cruz is also written in Sinclair BASIC, with
+machine code routines for the graphics and the 64-column text. This page is a
+<code>LIST</code> of the tokenised program in the snapshot (260 lines), from
+<code>PROG</code> at <a href="../asm/23755.html">BasicProgram</a> up to <code>VARS</code> at <a href="../asm/47707.html">BasicVariables</a>. The inverse
+video control codes are left out.</p>
+<pre class="basic" style="white-space:pre; overflow:auto; font-size:12px; line-height:1.35">
+2 POKE 23659,0
+3 RETURN
+4 LET P=0: LET O=LEN B$-LEN Z$+1: LET O1=LEN Z$-1: FOR P=1 TO O: IF B$(P TO P+O1)=Z$ THEN RETURN
+5 NEXT P: LET P=0: RETURN
+6 GO SUB 4: LET P0=P: LET R$=B$: LET B$=C$: LET Z$=Y$: GO SUB 4: LET B$=R$: RETURN
+7 LET R$=B$: LET B$=C$: GO SUB 4: LET P0=P: LET Z$=Y$: GO SUB 4: LET B$=R$: RETURN
+8 RANDOMIZE USR 64782: RETURN
+9 LET B$=&quot;&quot;: LET O$=&quot;&quot;: LET X$=&quot;_&quot;: GO TO 41
+10 LET O$=INKEY$: POKE 23658,8: IF O$=&quot;&quot; THEN GO TO 10
+11 GO TO 41
+15 PRINT AT 19,2;: GO SUB 8: GO SUB 16: RETURN
+16 POKE 64677,18: GO SUB 19: PRINT AT 19,1;: LET s$=CHR$ 128+&quot; &quot;: GO SUB 8: PRINT AT 19,18;: LET s$=&quot; &quot;+CHR$ 129: GO SUB 8: RETURN
+17 PRINT AT 19,2;: GO SUB 8: GO SUB 18: RETURN
+18 GO TO 22
+19 POKE 64674,8: POKE 64675,1: POKE 64676,0: POKE 64678,159: RANDOMIZE USR 64672: RETURN
+22 IF X=0 THEN LET X$=CHR$ 130+CHR$ 131: LET Y$=CHR$ 132+CHR$ 133
+23 IF X=1 THEN LET X$=CHR$ 128+&quot; &quot;: LET Y$=&quot; &quot;+CHR$ 129
+24 POKE 64677,14: GO SUB 19: PRINT AT 19,1;: LET S$=X$: GO SUB 8: PRINT AT 19,14;: LET S$=Y$: GO SUB 8: RETURN
+25 IF Z&gt;2 THEN GO TO 27
+26 POKE 50123,64: POKE 50196,88: POKE 50002,Z: GO TO 28
+27 LET Z1=INT (Z/10): LET Z2=Z-(10*Z1): POKE 50123,224: POKE 50196,248: POKE 50002,Z1-1: GO SUB 28: POKE 64258,Z2: RANDOMIZE USR 64256: RETURN
+28 RANDOMIZE USR 64512: RANDOMIZE USR 50000: RANDOMIZE USR 64514: RETURN
+30 GO SUB 2000: CLS : GO SUB 2
+40 GO SUB 970: GO SUB 50: GO TO 60
+41 IF O$=CHR$ 13 THEN LET x$=&quot; &quot;: GO TO 46
+42 IF O$&lt;&gt;CHR$ 12 THEN GO TO 44
+43 IF LEN b$&gt;0 THEN LET B$=B$( TO (LEN (B$)-1)): LET s$=b$+x$+&quot; &quot;: GO TO 47
+44 IF (O$&gt;CHR$ 31) AND (O$&lt;CHR$ 123) THEN LET b$=b$+o$
+45 IF (LEN B$&gt;20 AND R=3) OR (LEN B$&gt;26 AND R&gt;4 AND R&lt;19) OR (LEN B$&gt;31 AND R=19) THEN LET X$=&quot;&quot;
+46 LET s$=b$+x$
+47  IF (R=3 AND T=20) OR (R&gt;4 AND T=17) OR (R=22) THEN LET S$=&quot;&quot;+s$
+48  BEEP .02,10: PRINT AT R,T;: GO SUB 8: IF x$&lt;&gt;&quot;_&quot; THEN RETURN
+49 GO TO 10
+50 LET Z=2: GO SUB 25: GO SUB 140: GO SUB 440: LET X=0: GO SUB 18: RETURN
+60 POKE 23658,8: LET B$=INKEY$: IF B$=&quot;&quot; THEN GO TO 60
+70 LET x=0: IF B$=&quot;M&quot; THEN GO SUB 50: GO SUB 200: GO TO 460
+80 IF B$=&quot;S&quot; THEN LET Z=1: GO SUB 25: GO TO 780
+90 IF B$=&quot;E&quot; THEN GO TO 1330
+100 IF B$=&quot;P&quot; THEN GO SUB 160
+110 IF B$=&quot;C&quot; THEN GO TO 1060
+120 IF B$=&quot;A&quot; THEN GO TO 1400
+130 GO TO 60
+140 PRINT AT 21,0;: LET S$=&quot;  M = Message             S = Statement&quot;: GO SUB 8: GO SUB 170
+150 GO SUB 2: PRINT : LET S$=&quot;  E = Examination         C = Comparison            A = Arrest&quot;: GO SUB 8: GO SUB 3
+155 RETURN
+160 LET I=I+1
+170 IF I=2 OR I=0 THEN LET I=0: GO TO 190
+180 PRINT AT 21,26;: LET S$=&quot;P = printer&quot;+CHR$ 129: GO SUB 8: RETURN
+190 PRINT AT 21,26;: LET S$=&quot;P = printer&quot;: GO SUB 8: RETURN
+200 PRINT AT 2,17;: LET S$=&quot;ORIG  GIE ST-ETIENNE&quot;: GO SUB 8: PRINT AT 3,17;: LET S$=&quot;DEST&quot;: GO SUB 8: PRINT AT 4,17;: LET S$=&quot; --------------------------&quot;: GO SUB 8
+210 LET R=3: LET T=20: GO SUB 9: LET R$=B$: LET C$=&quot;&quot;
+215 GO SUB 2200
+220 LET R=5: LET T=17
+230 GO SUB 9: LET C$=C$+B$: LET R=R+1
+240 IF R=12 THEN GO TO 260
+250 IF O$&lt;&gt;CHR$ 13 THEN GO TO 230
+260 PRINT AT R,T;: LET S$=&quot;.STOP.&quot;: GO SUB 8: LET B$=R$: RETURN
+380 IF X=1 THEN GO TO 410
+390 LET X=1: LET S$=A$: GO SUB 17: IF I=1 THEN LPRINT a$
+400 RETURN
+410 LET X=0: LET S$=A$: GO SUB 17: IF I=1 THEN LPRINT a$
+420 RETURN
+430 FOR J=1 TO 30: BEEP 0.005,-12: NEXT J: RETURN
+440 FOR J=1 TO 10: BEEP 0.005,-5: NEXT J: RETURN
+450 PAUSE 60
+460 LET Z$=&quot;CIAT&quot;: GO SUB 4: IF P&gt;0 THEN GO TO 530
+470 LET Z$=&quot;GIE&quot;: GO SUB 4: IF P&gt;0 THEN GO TO 580
+480 LET Z$=&quot;PREF&quot;: GO SUB 4: IF P&gt;0 THEN GO TO 620
+490 LET Z$=&quot;CRRJ&quot;: GO SUB 4: IF P&gt;0 THEN GO TO 640
+500 LET Z$=&quot;BDRJ&quot;: GO SUB 4: IF P&gt;0 THEN GO TO 730
+510 LET Z$=&quot;PRIS&quot;: GO SUB 4: IF P&gt;0 THEN GO TO 740
+520 LET X=0: LET A$=&quot;ADDRESSEE NOT KNOWN&quot;: GO TO 570
+530 LET Z$=&quot;TIE&quot;: LET Y$=&quot;ELR&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: LET P1=1: RESTORE 1660: GO SUB 1050: GO TO 760
+540 LET Z$=&quot;YO&quot;: LET Y$=&quot;ANC&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1560: GO SUB 1050: GO TO 760
+550 LET Z$=&quot;ARI&quot;: LET Y$=&quot;LIP&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1790: GO SUB 1050: GO TO 760
+560 LET X=0: LET A$=&quot;ADDRESSEE NOT APPLICABLE&quot;
+570 GO SUB 430: GO SUB 380: LET A$=&quot;.STOP.&quot;: GO SUB 430: GO SUB 380: LET A$=&quot;&quot;: GO SUB 440: GO SUB 380: GO TO 60
+580 LET Z$=&quot;TIE&quot;: GO SUB 4: IF P&gt;0 THEN LET X=0: LET A$=&quot;WAKE UP, CHIEF!&quot;: GO TO 570
+590 LET Z$=&quot;ONT&quot;: LET Y$=&quot;WAL&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1580: GO SUB 1050: GO TO 760
+600 LET Z$=&quot;ALM&quot;: LET Y$=&quot;ZI&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1720: GO SUB 1050: GO TO 760
+610 LET Z$=&quot;CLE&quot;: GO SUB 4: IF P&gt;0 THEN GO SUB 750: LET AR=1: RESTORE 1530: GO SUB 1050: GO TO 760
+615 GO TO 560
+620  LET Z$=&quot;TIE&quot;: LET Y$=&quot;6151 SZ 42&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1450: GO SUB 1050: GO TO 760
+630  LET Z$=&quot;YO&quot;: LET Y$=&quot;9111 CD 69&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: LET ID=1: RESTORE 1460: GO SUB 1050: GO TO 760
+635 GO TO 560
+640 LET Z$=&quot;YO&quot;: GO SUB 4: IF P=0 THEN GO TO 560
+650  LET Z$=&quot;ABD&quot;: LET Y$=&quot;FUZ&quot;: GO SUB 7: IF P&gt;0 OR P0&gt;0 THEN LET S$=&quot;ABDOULAH     HOCINE     KNOWN AS    &#x27;FUZZY&#x27;     BORN 23.4.55IN MEKNES   (MOROCCO)   &quot;: GO SUB 2100: LET Z=46: GO SUB 25: GO SUB 750: RESTORE 1470: GO SUB 1050: GO TO 760
+660  LET Z$=&quot;ZI&quot;: LET Y$=&quot;GYPSY&quot;: GO SUB 7: IF P&gt;0 OR P0&gt;0 THEN LET S$=&quot;ZIEGLER       PHILIBERT KNOWN AS       &#x27;GYPSY&#x27;  BORN 17/8/59 IN LYON 69  &quot;: GO SUB 2100: LET Z=45: GO SUB 25: GO SUB 750: RESTORE 1480: GO SUB 1050: GO TO 760
+670  LET Z$=&quot;TANI&quot;: LET Y$=&quot;KO&quot;: GO SUB 7: IF P&gt;0 AND P0&gt;0 THEN LET S$=&quot;KOWALSKI     STANISLAS  BORN          14/12/52  IN WARSAW     (POLAND)   &quot;: GO SUB 2100: LET Z=48: GO SUB 25: GO SUB 750: RESTORE 1490: GO SUB 1050: GO TO 760
+680  LET Z$=&quot;GIL&quot;: LET Y$=&quot;LANC&quot;: GO SUB 7: IF P&gt;0 AND P0&gt;0 THEN LET S$=&quot;BLANC GILLESBORN 2/11/60 IN LYON 2nd&quot;: GO SUB 2100: LET Z=52: GO SUB 25: GO SUB 750: RESTORE 1540: GO SUB 1050: GO TO 760
+690  LET Z$=&quot;MAC&quot;: LET Y$=&quot;56743&quot;: GO SUB 7: LET p2=p0 AND p
+691  LET Z$=&quot;CART&quot;: LET Y$=&quot;TE 9&quot;: GO SUB 7: LET p2=p2 OR (p0 AND p): LET p3=p0
+692  LET Z$=&quot;3-79&quot;: LET Y$=&quot;3.79&quot;: GO SUB 7: LET p2=p2 OR (p0 AND p3) OR (p AND p3)
+695 IF p2&gt;0 THEN GO SUB 750: RESTORE 1520: GO SUB 1050: GO TO 760
+700 LET Z$=&quot;ELA&quot;: LET R$=B$: LET B$=C$: GO SUB 4: LET B$=R$: IF P&gt;0 THEN LET S$=&quot;DELARUE EVA BORN 23/1/57 IN PARIS 75&quot;: GO SUB 2100: LET Z=42: GO SUB 25: GO SUB 750: RESTORE 1750: GO SUB 1050: RESTORE 1760: GO SUB 1050: GO TO 760
+710 LET Z$=&quot;UZ&quot;: LET R$=B$: LET B$=C$: GO SUB 4: LET B$=R$: IF P&gt;0 THEN LET S$=&quot;CRUZ VERA   BORN 12.5.54  IN         ST-ETIENNE &quot;: GO SUB 2100: LET Z=53: GO SUB 25: GO SUB 750: RESTORE 1770: GO SUB 1050: RESTORE 1760: GO SUB 1050: GO TO 760
+720  LET Z$=&quot;ILIP&quot;: LET Y$=&quot;LANC&quot;: GO SUB 7: IF P&gt;0 AND P0&gt;0 THEN LET S$=&quot;BLANC        PHILIPPE   BORN 21/7/62  IN         CLERMONT 63&quot;: GO SUB 2100: LET Z=51: GO SUB 25: GO SUB 750: RESTORE 1550: GO SUB 1050: GO TO 760
+725 GO TO 560
+730  LET Z$=&quot;ETIE&quot;: LET Y$=&quot;LANC&quot;: GO SUB 6: LET P2=P: LET R$=B$: LET B$=C$: LET Z$=&quot;ILIP&quot;: GO SUB 4: LET B$=R$: IF P&gt;0 AND P0&gt;0 AND P2&gt;0 THEN GO SUB 750: RESTORE 1780: GO SUB 1050: GO TO 760
+735 GO TO 560
+740  LET Z$=&quot;PAUL&quot;: LET Y$=&quot;ZI&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1800: GO SUB 1050: GO TO 760
+745 GO TO 560
+750 LET A$=&quot;ORIG &quot;+B$: GO SUB 430: GO SUB 380: LET A$=W$: GO SUB 430: GO SUB 380: LET A$=&quot;&quot;: GO SUB 440: GO SUB 380: RETURN
+760 LET A$=&quot;&quot;: GO SUB 440: GO SUB 380: GO TO 60
+770 GO SUB 430: GO SUB 380: RETURN
+780 GO SUB 900: GO SUB 2: PRINT AT 21,0;: LET R=22: LET T=1: LET S$=&quot;Whose statement ?&quot;: GO SUB 8: GO SUB 9: LET R$=B$: GO SUB 7000: GO SUB 2: PRINT AT 21,0;: LET S$=&quot;Where can this person be found ?&quot;: GO SUB 8: GO SUB 9: LET C$=B$: LET B$=R$: GO SUB 3
+790  LET Z$=&quot;EUIL&quot;: LET Y$=&quot;LAY&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN LET Z=41: GO SUB 25: LET NA=1: RESTORE 1500: GO SUB 930: GO TO 890
+800  LET Z$=&quot;ELR&quot;: LET Y$=&quot;ETIE&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN LET Z=44: GO SUB 25: LET HU=1: RESTORE 1640: GO SUB 930: GO TO 890
+810 LET Z$=&quot;ART&quot;: GO SUB 4: LET P0=P: LET Z$=&quot;NEIGH&quot;: GO SUB 4: IF P&gt;0 OR P0&gt;0 THEN LET Z=47: GO SUB 25: LET MA=1: RESTORE 1620: GO SUB 930: GO TO 890
+820 LET Z$=&quot;UPL&quot;: GO SUB 4: LET P0=P: LET Z$=&quot;CARE&quot;: GO SUB 4: IF P&gt;0 OR P0&gt;0 THEN LET Z=43: GO SUB 25: LET DU=1: RESTORE 1600: GO SUB 930: GO TO 890
+830 LET Z$=&quot;ZI&quot;: LET Y$=&quot;CARN&quot;: GO SUB 6: IF P=0 OR P0=0 THEN GO TO 840
+835 LET Z=45: GO SUB 25: LET ZI=1: IF PH=1 THEN RESTORE 1890: LET ZI1=1: GO SUB 930: GO TO 890
+837 RESTORE 1680: GO SUB 930: GO TO 890
+840 LET Z$=&quot;ABD&quot;: LET Y$=&quot;POPL&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN LET Z=46: GO SUB 25: RESTORE 1700: LET ME=1: GO SUB 930: GO TO 890
+850 LET Z$=&quot;ELA&quot;: LET Y$=&quot;TRANS&quot;: GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN LET Z=42: GO SUB 25: RESTORE 1730: LET DE=1: GO SUB 930: GO TO 890
+860 LET Z$=&quot;GIL&quot;: LET Y$=&quot;STAT&quot;: GO SUB 6: IF P=0 OR P0=0 THEN GO TO 870
+864 LET Z=52: GO SUB 25: LET GI=1: IF PH=1 AND ZI1=1 AND KO1=1 THEN RESTORE 1920: LET GI1=1: GO SUB 930: GO TO 890
+866 RESTORE 1810: GO SUB 930: GO TO 890
+870  LET Z$=&quot;PPE&quot;: LET Y$=&quot;TERR&quot;: GO SUB 6: IF P=0 OR P0=0 OR ID&lt;&gt;1 THEN GO TO 880
+875 LET Z=51: GO SUB 25: LET PH=1: IF GI1=1 THEN RESTORE 1940: LET PH1=1: GO SUB 930: GO TO 890
+877 RESTORE 1830: GO SUB 930: GO TO 890
+880 LET Z$=&quot;KO&quot;: LET Y$=&quot;ZOL&quot;: GO SUB 6: IF P=0 OR P0=0 THEN GO TO 890
+885 LET Z=48: GO SUB 25: LET KO=1: IF PH=1 THEN RESTORE 1870: LET KO1=1: GO SUB 930: GO TO 890
+887 RESTORE 1850: GO SUB 930: GO TO 890
+890 LET Z=1: GO SUB 25: GO SUB 140: GO TO 60
+900 GO SUB 16: LET S$=&quot;Department of    NATIONAL POLICE&quot;: GO SUB 15
+910 LET S$=&quot;Research            ---------&quot;: GO SUB 15: LET S$=&quot;ST-ETIENNE      &quot;+V$: GO SUB 15
+920 LET S$=&quot;----------          ---------&quot;: GO SUB 15: RETURN
+930 READ M: FOR T=1 TO M: READ S$: GO SUB 15
+940 IF I=1 THEN LPRINT s$
+950 NEXT T
+960 PAUSE 0: PAUSE 50000: RETURN
+970 LET V$=&quot;      REPORT&quot;: LET Z=1: GO SUB 25: GO SUB 140: GO SUB 900
+980 LET C$=&quot;&quot;: LET S$=&quot;We discovered the following&quot;: GO SUB 15: LET S$=&quot;objects on the scene:&quot;: GO SUB 15: LET R=19: LET T=2: GO SUB 9
+982 LET C$=C$+B$
+985 IF O$&lt;&gt;CHR$ (13) THEN GO SUB 15: GO SUB 9: GO TO 982
+986 PRINT O$: LET B$=C$
+990 LET Z$=&quot;THREA&quot;: GO SUB 4: IF P&gt;0 THEN LET OG=1
+1000  LET Z$=&quot;REVO&quot;: GO SUB 4: LET P0=P: LET Z$=&quot;CART&quot;: GO SUB 4: LET P0=P+P0
+1005 LET Z$=&quot;PIST&quot;: GO SUB 4: IF P0&gt;0 OR P&gt;0 THEN LET DO=1
+1010 LET Z$=&quot;BUTT&quot;: GO SUB 4: IF P&gt;0 THEN LET BO=1
+1020 LET Z$=&quot;ROTH&quot;: GO SUB 4: IF P&gt;0 THEN LET RO=1
+1030 LET Z$=&quot;LETT&quot;: GO SUB 4: LET P0=P: LET Z$=&quot;HANDW&quot;: GO SUB 4: IF P&gt;0 OR P0&gt;0 THEN LET EC=1
+1040 LET V$=&quot;    INTERVIEW&quot;: RETURN
+1050 READ M: FOR N=1 TO M: READ A$: GO SUB 770: NEXT N: RETURN
+1060 GO SUB 7000: GO SUB 2: PRINT AT 21,0;: LET S$=&quot;CORRELATION OF EVIDENCE WITH WHOM ?&quot;: GO SUB 8: LET R=22: LET T=1: GO SUB 9: GO SUB 7000: GO SUB 2: PRINT AT 21,0;
+1070 LET Z$=&quot;FEUI&quot;: GO SUB 4: IF P&gt;0 AND NA=1 THEN GO TO 1310
+1080 LET Z$=&quot;ART&quot;: GO SUB 4: IF P&gt;0 AND MA=1 THEN GO TO 1310
+1090 LET Z$=&quot;UPL&quot;: GO SUB 4: IF P&gt;0 AND DU=1 THEN GO TO 1310
+1100 LET Z$=&quot;ELA&quot;: GO SUB 4: IF P&gt;0 AND DE=1 THEN GO TO 1310
+1110 LET Z$=&quot;ABD&quot;: GO SUB 4: IF P&gt;0 AND ME=1 THEN GO TO 1310
+1120 LET Z$=&quot;ELR&quot;: GO SUB 4: IF P&gt;0 AND HU=1 THEN GO TO 1310
+1130 LET Z$=&quot;KO&quot;: GO SUB 4: IF P&gt;0 AND KO=1 THEN GO TO 1310
+1140 LET Z$=&quot;ZI&quot;: GO SUB 4: IF P&gt;0 AND ZI=1 THEN GO TO 1180
+1150 LET Z$=&quot;GIL&quot;: GO SUB 4: IF P&gt;0 AND GI=1 THEN GO TO 1210
+1160 LET Z$=&quot;IPPE&quot;: GO SUB 4: IF P&gt;0 AND PH=1 THEN GO TO 1250
+1170 GO TO 1310
+1180 IF NA=1 THEN LET S$=&quot;Vera CRUZ was afraid of him (GYPSY).&quot;: GO SUB 8: PRINT
+1190 IF MA=1 OR P1=1 THEN LET S$=&quot;Phil corresponds to Philibert.&quot;: GO SUB 8
+1200 IF MA=0 AND NA=0 AND P1=0 THEN GO TO 1310
+1205 GO TO 1320
+1210 IF DU=1 THEN LET S$=&quot;He was formally recognised by Mme DUPLAT as  being dark&quot;: GO SUB 8: PRINT : LET S$=&quot;with a moustache. &quot;: GO SUB 8
+1220 IF RO=1 THEN LET S$=&quot;He smokes Rothmans.&quot;: GO SUB 8
+1225 PRINT
+1230 IF GR=1 THEN LET S$=&quot;His handwriting matches that in the letter.&quot;: GO SUB 8
+1240 IF DU=0 AND RO=0 AND GR=0 THEN GO TO 1310
+1245 GO TO 1320
+1250 LET TOT=0: IF OG=1 THEN LET TOT=TOT+1: LET S$=&quot;The black thread matches his shirt, ripped level with&quot;: GO SUB 8: PRINT : LET S$=&quot;the button hole.&quot;: GO SUB 8
+1260 IF BO=1 THEN LET TOT=TOT+1: LET S$=&quot;The button matches those on the shirt&quot;: GO SUB 8: PRINT : LET S$=&quot;from which one has been torn&quot;: GO SUB 8
+1265 LET TMP=TOT: IF TOT&lt;&gt;0 THEN GO SUB 2300: GO SUB 7000: GO SUB 2: PRINT AT 21,0;
+1270 IF DO=1 THEN LET TOT=TOT+1: LET S$=&quot;He possesses 9mm cartridges from the same batch as the&quot;: GO SUB 8: PRINT : LET S$=&quot;case found. &quot;: GO SUB 8
+1280 IF AR=1 THEN LET TOT=TOT+1: LET S$=&quot;He carried out his military service in&quot;: GO SUB 8: PRINT : LET S$=&quot;the 92 IR of CLERMONT-FERRAND&quot;: GO SUB 8
+1290 IF TOT&gt;2 THEN LET GA=1
+1300 IF TOT=0 THEN GO TO 1310
+1305 IF TOT&gt;TMP THEN GO TO 1320
+1307 GO TO 1325
+1310 GO SUB 2: PRINT AT 22,0;: LET S$=&quot;OF NO INTEREST&quot;: GO SUB 8
+1320 GO SUB 2300
+1325 LET Z=1: GO SUB 25: GO SUB 140: GO TO 60
+1330 GO SUB 7000: GO SUB 2: PRINT AT 21,0;: LET S$=&quot;Which examination ?&quot;: LET R=22: LET T=1: GO SUB 8: GO SUB 9: GO SUB 3
+1340 LET Z$=&quot;UTO&quot;: GO SUB 4: LET P0=P: LET Z$=&quot;ERA&quot;: GO SUB 4: IF P&gt;0 AND P0&gt;0 THEN GO TO 1360
+1350 LET Z$=&quot;RITI&quot;: GO SUB 4: LET P0=P: LET Z$=&quot;GRAP&quot;: GO SUB 4: IF (P&gt;0 OR P0&gt;0) AND EC=1 THEN GO TO 1370
+1355 GO TO 1310
+1360 GO SUB 2: PRINT AT 21,0;: LET S$=&quot;RESULT OF AUTOPSY:The death of Vera CRUZ was due to the         perforation of the left lung and the heart by a missile         of great calibre fired at point blank range.&quot;: GO SUB 8: GO TO 1320
+1370 GO SUB 7000: GO SUB 2: PRINT AT 21,0;: LET S$=&quot;Whose handwriting ?&quot;: GO SUB 8: GO SUB 9: GO SUB 7000: GO SUB 2: PRINT AT 21,0;
+1380 LET Z$=&quot;GIL&quot;: GO SUB 4: IF P&gt;0 AND GI=1 THEN LET GR=1: LET S$=&quot;The handwriting of Gilles BLANC matches that                    on the letter.&quot;: GO SUB 8: GO TO 1320
+1390 LET Z$=&quot;ERA&quot;: GO SUB 4: IF P&gt;0 THEN LET S$=&quot;The handwriting of Vera CRUZ does not match                     that on the letter.&quot;: GO SUB 8: GO TO 1320
+1395 GO TO 1310
+1400 GO SUB 7000: GO SUB 2: PRINT AT 21,0;: LET S$=&quot;Who do you suspect ?&quot;: GO SUB 8: LET R=22: LET T=1: GO SUB 9: GO SUB 7000: GO SUB 2: PRINT AT 21,0;
+1410 LET Z$=&quot;IPPE&quot;: GO SUB 4: IF P&gt;0 AND GA=1 AND PH1=1 THEN GO TO 1430
+1420 LET S$=&quot;YOU LACK CERTAIN ELEMENTS TO SUPPORT YOUR SUSPICIONS.&quot;: GO SUB 8: PRINT : LET s$=&quot;A MISCARRIAGE OF JUSTICE WOULD BE INADMISSIBLE&quot;: GO SUB 8: GO TO 1320
+1430 LET S$=&quot;BRAVO! It was Philippe BLANC who cold-bloodedly&quot;: GO SUB 8: PRINT : LET s$=&quot;assassinated Vera.&quot;: GO SUB 8
+1435 GO SUB 2300: GO SUB 7000: GO SUB 2: PRINT AT 21,0;
+1440 LET S$=&quot;Your relentless pursuit of the villain merits my congratulationsI hope that this investigation will give you the desire to      follow others.  Goodbye for now...      Gilles BLANCON.&quot;: GO SUB 8: GO SUB 2200: PAUSE 100: PAUSE 0: GO TO 1325
+1450 DATA 4,&quot;SEAT 6151 SZ 42&quot;,&quot;BLANCON GILLES&quot;,&quot;GENDARMERIE&quot;,&quot;ST-JUST-ST-RAMBERT 42&quot;
+1460  DATA 4,&quot;BMW 9111 CD 69&quot;,&quot;BLANC PHILIPPE&quot;,&quot;32 TERREAUX SQUARE&quot;,&quot;LYON 69&quot;
+1470 DATA 4,&quot;ABDOULAH HOCINE&quot;,&quot;SENTENCED 3/1/80 TO TWO&quot;,&quot;YEARS IMPRISONMENT FOR&quot;,&quot;DRUG PUSHING.&quot;
+1480 DATA 9,&quot;ZIEGLER PHILIBERT&quot;,&quot;SENTENCED 9/9/82 TO TWO&quot;,&quot;YEARS IMPRISONMENT FOR&quot;,&quot;POSSESSION OF ARMS OF&quot;,&quot;4TH CATEGORY AND ADMITT&quot;,&quot;ED ASSAULT AND BATTERY&quot;,&quot;(AFF HANDLED BY GIE&quot;,&quot;ST-GALMIER 42). IMPRISON&quot;,&quot;ED NEAR ST-PAUL LYON.&quot;
+1490 DATA 6,&quot;KOWALSKI STANISLAS&quot;,&quot;NO PREVIOUS CONVICTION.&quot;,&quot;WAS SUSPECTED OF HOUSE-&quot;,&quot;BREAKING IN 1983&quot;,&quot;(CASE HANDLED BY GIE&quot;,&quot;MONTBRISON 42).&quot;
+1500 DATA 11,&quot;LAFEUILLE Nadine&quot;,&quot;born 1/2/56 in VALENCE (26)&quot;,&quot;residing at 2 Balay Street in&quot;,&quot;ST-ETIENNE&quot;,&quot;&quot;,&quot;...I&#x27;m a childhood friend of&quot;
+1510 DATA &quot;Vera CRUZ. I met her the day&quot;,&quot;before her death. She said she&quot;,&quot;knew too much about a nasty&quot;,&quot;business and was afraid of a&quot;,&quot;certain &#x27;gypsy&#x27;.&quot;
+1520 DATA 8,&quot;PISTOL MAC 50 No G56743&quot;,&quot;STOLEN ON 11/1/85 FROM&quot;,&quot;THE BARRACKS OF GUNSMITH&quot;,&quot;92 IR CLERMONT-FERRAND&quot;,&quot;63 WITH A BATCH OF&quot;,&quot;AMMUNITION 9mm TE9F3-79&quot;,&quot;(AFF HANDLED BY GIE&quot;,&quot;CLERMONT)&quot;
+1530  DATA 12,&quot;CONC. THEFT OF MAC 50 NO&quot;,&quot;G56743 - UNPRODUCTIVE&quot;,&quot;ENQUIRY. A BMW CAR,&quot;,&quot;REGISTRATION ENDING IN&quot;,&quot;&#x27;CD 69&#x27;, HAD BEEN SEEN&quot;,&quot;ON THE SITE. NO FURTHER&quot;,&quot;ACCURATE INFORMATION.&quot;,&quot;TAKING INTO ACCOUNT&quot;,&quot;THE KNOWLEDGE OF THESE&quot;,&quot;PLACES THE SUSPECT IS&quot;,&quot;PROBABLY AN EX-SOLDIER&quot;,&quot;OF THE 92 IR.&quot;
+1540 DATA 8,&quot;BLANC GILLES&quot;,&quot;SENTENCED IN 1981 TO TWO&quot;,&quot;YEARS IMPRISONMENT FOR&quot;,&quot;RECEIVING STOLEN JEWELS,&quot;,&quot;SUSPECTED OF PARTICIPA-&quot;,&quot;TION IN 2 BANK HOLD-UPS&quot;,&quot;(AFF HANDLED BY CIAT&quot;,&quot;LYON).&quot;
+1550 DATA 4,&quot;BLANC PHILIPPE&quot;,&quot;NO PREVIOUS CONVICTION,&quot;,&quot;SEE BDRJ - MADE THE&quot;,&quot;SUBJECT OF AN ENQUIRY&quot;
+1560 DATA 14,&quot;THE OFFENCE OF RECEIVING&quot;,&quot;STOLEN JEWELS WAS COMMIT&quot;,&quot;TED BY BLANC GILLES ON&quot;,&quot;22/6/81. IT WAS PROVEN&quot;,&quot;THAT HIS ONLY INTEREST&quot;,&quot;WAS IN JEWELS, WHICH HE&quot;,&quot;SOLD OFF IN SWITZERLAND&quot;,&quot;THROUGH A LINE OF CON&quot;,&quot;TACTS WHICH NO ONE HAS&quot;,&quot;BEEN ABLE TO BREAK. ONE&quot;,&quot;OF THE RUNNERS HAD THE&quot;,&quot;NICKNAME &#x27;STAN&#x27;. IT IS&quot;
+1570 DATA &quot;THOUGHT THAT THEY ALWAYS&quot;,&quot;WORK TOGETHER.&quot;
+1580 DATA 14,&quot;KOWALSKI STANISLAS WAS&quot;,&quot;APPREHENDED THROUGH OUR&quot;,&quot;COMBINED ACTION 30/2/83&quot;,&quot;FOLLOWING THE BURGLARY&quot;,&quot;OF A LARGE HOUSE.&quot;,&quot;RELEASED THROUGH LACK OF&quot;,&quot;EVIDENCE THE STOLEN&quot;,&quot;JEWELS WERE DISPOSED OF&quot;,&quot;BEFORE HIS ARREST.&quot;
+1590 DATA &quot;SEEMS ONLY TO BE INTERES&quot;,&quot;TED IN VALUABLE JEWELS.&quot;,&quot;CONSIDERED TO BE A VERY&quot;,&quot;GOOD SAFE CRACKER IN THE&quot;,&quot;DISTRICT OF LYON.&quot;
+1600  DATA 14,&quot;DUPLAT Simone&quot;,&quot;born 21/4/51 ST-ETIENNE&quot;,&quot;caretaker for the FOREZ Residen&quot;,&quot;ce,Bergson Street,ST-ETIENNE.&quot;,&quot;&quot;,&quot;...I returned home at about&quot;,&quot;11.00pm. In the hall I passed&quot;,&quot;two men who ran down the stairs&quot;
+1610  DATA &quot;and got into a BMW. The first&quot;,&quot;registration numbers were 9111.&quot;,&quot;One of the men was dark haired&quot;,&quot;and had a thick moustache. I&quot;,&quot;couldn&#x27;t see the other one very&quot;,&quot;well at all.&quot;
+1620 DATA 14,&quot;MARTIN Nestor - born 30/2/37&quot;,&quot;LYON. Lives at the FOREZ&quot;,&quot;Residence, Bergson Street,&quot;,&quot;ST-ETIENNE&quot;,&quot;&quot;,&quot;...I am the next door neighbour&quot;,&quot;of Miss Cruz, but I don&#x27;t know&quot;,&quot;her very well. On the 5/10/85&quot;,&quot;towards 10.30pm I heard banging&quot;,&quot;coming from her appartment but&quot;
+1630  DATA &quot;at the time I didn&#x27;t realise&quot;,&quot;that it was the sound of a gun&quot;,&quot;shot. I can recall having heard&quot;,&quot;the nickname Phil.&quot;
+1640 DATA 15,&quot;DELROCHE Hubert - born 21/4/30&quot;,&quot;in LYON - jeweller - residing&quot;,&quot;People Square in ST-ETIENNE.&quot;,&quot;&quot;,&quot;...I used to be with Miss Vera&quot;,&quot;rather frequently, but since the&quot;,&quot;murder of my wife I&#x27;ve not seen&quot;,&quot;her anymore.&quot;
+1650 DATA &quot;...I was attacked myself on&quot;,&quot;2/10/85 by 3 men, one of whom&quot;,&quot;killed my wife who was trying to&quot;,&quot;call for help. The criminals&quot;,&quot;took flight. The Police station&quot;,&quot;in ST-ETIENNE is dealing with&quot;,&quot;this affair.&quot;
+1660 DATA 13,&quot;THE HOLD-UP OF DELROCHE&quot;,&quot;JEWELLERS HAS NOT BEEN&quot;,&quot;SOLVED AT PRESENT.&quot;,&quot;MURDERER OF Mme DEL-&quot;,&quot;ROCHE ANSWERS TO THE&quot;,&quot;NICKNAME PHIL. A 9MM&quot;,&quot;CARTRIDGE CASE MARKED&quot;,&quot;TE 9 F 3-79 WAS FOUND.&quot;,&quot;THE MASKED CRIMINALS&quot;
+1670 DATA &quot;ESCAPED IN A BMW. THE&quot;,&quot;PERPETRATORS WERE WELL&quot;,&quot;INFORMED ABOUT THE&quot;,&quot;JEWELLERS.&quot;
+1680 DATA 14,&quot;ZIEGLER Philibert - born 17/8/59&quot;,&quot;in LYON - residing at 51 Carnot&quot;,&quot;Square in ST-ETIENNE&quot;,&quot;- unemployed.&quot;,&quot;&quot;,&quot;...I knew Vera as a friend. I&quot;,&quot;know that she made her living by&quot;,&quot;prostitution. She was never my&quot;,&quot;protegee even if from time to &quot;
+1690 DATA &quot;time she gave me a little money.&quot;,&quot;&quot;,&quot;...I know nothing about her&quot;,&quot;death and I have nothing more to&quot;,&quot;declare.&quot;
+1700 DATA 15,&quot;ABDOULAH HOCINE&quot;,&quot;Born 23/4/55 in MEKNES(Morrocco)&quot;,&quot;- no fixed abode; UNEMPLOYED.&quot;,&quot;&quot;,&quot;...I admit that I supplied Vera&quot;,&quot;with a little heroin but if you&quot;,&quot;forget that I can perhaps give&quot;,&quot;you some information.&quot;,&quot;&quot;,&quot;...She was a prostitute of&quot;
+1710  DATA &quot;Philibert ZIEGLER who nobody&quot;,&quot;has seen since Vera&#x27;s death.&quot;,&quot;It appears he is afraid of being&quot;,&quot;killed by someone called Blanc.&quot;,&quot;I don&#x27;t know any more.&quot;
+1720 DATA 10,&quot;ON THE 08/06/82 OUR&quot;,&quot;ORGANISATION ARRESTED&quot;,&quot;ZIEGLER PHILIBERT WHO&quot;,&quot;HAD BEATEN A CLIENT OF&quot;,&quot;PROSTITUTE EVA DELARUE&quot;,&quot;WHO WOULDN&#x27;T PAY.&quot;,&quot;BECAUSE OF INSUFFICIENT&quot;,&quot;EVIDENCE ZIEGLER COULD&quot;,&quot;NOT BE CHARGED WITH &quot;,&quot;PIMPING.&quot;
+1730 DATA 14,&quot;DELARUE Eva - born 23/1/57 in&quot;,&quot;PARIS - unemployed - residing&quot;,&quot;110 cours Fauriel, ST-ETIENNE.&quot;,&quot;&quot;,&quot;...Vera didn&#x27;t commit suicide.&quot;,&quot;...I have heard locally that she&quot;,&quot;knew too much about a burglary,&quot;
+1740 DATA &quot;and that she had a jeweller&quot;,&quot;among her customers, a Mr&quot;,&quot;Hubert DELROCHE of St Etienne&quot;,&quot;and that it was his property&quot;,&quot;which was broken into recently;&quot;,&quot;draw your own conclusions from&quot;,&quot;that.&quot;
+1750  DATA 1,&quot;DELARUE EVA&quot;
+1760 DATA 5,&quot;NOTORIOUS PROSTITUTE&quot;,&quot;APPREHENDED MANY TIMES&quot;,&quot;FOR SOLICITING ON PUBLIC&quot;,&quot;STREETS. HAS NEVER GIVEN&quot;,&quot;THE NAME OF HER PIMP.&quot;
+1770 DATA 1,&quot;VERA CRUZ&quot;
+1780 DATA 9,&quot;BLANC PHILIPPE&quot;,&quot;BORN 21/7/62 CLERMONT 63&quot;,&quot;&quot;,&quot;WANTED FOR ATTEMPTED&quot;,&quot;HOMICIDE OF BRIGADIER&quot;,&quot;LEROUX 12/4/84 (DEALT&quot;,&quot;WITH BY CIAT PARIS).&quot;,&quot;VERY DANGEROUS&quot;,&quot;INDIVIDUAL.&quot;
+1790 DATA 8,&quot;WHILE ON NIGHT PATROL ON&quot;,&quot;12/4/84 BRIGADIER LEROUX&quot;,&quot;WAS SERIOUSLY INJURED BY&quot;,&quot;A HIT AND RUN DRIVER.&quot;,&quot;IT WAS ESTABLISHED WITH-&quot;,&quot;OUT DOUBT THAT IT HAD TO&quot;,&quot;BE BLANC PHILIPPE&quot;,&quot;- RESEARCH -.&quot;
+1800 DATA 8,&quot;DURING HIS IMPRISONMENT&quot;,&quot;ZIEGLER PHILIBERT HAD&quot;,&quot;FOR HIS CELL MATES LERAT&quot;,&quot;GEORGES AND BLANC GILLES&quot;,&quot;&quot;,&quot;ADDRESS GIVEN ON RELEASE&quot;,&quot;- CARNOT SQUARE,&quot;,&quot;ST-ETIENNE.&quot;
+1810  DATA 14,&quot;BLANC Gilles - born 2/11/60 in&quot;,&quot;LYON (69). - no fixed abode.&quot;,&quot;&quot;,&quot;...I had no part in this&quot;,&quot;business. I have never set foot&quot;,&quot;inside Vera&#x27;s home and I haven&#x27;t&quot;,&quot;got a BMW.&quot;,&quot;...Furthermore on 5/10/85 I&quot;,&quot;spent the whole evening playing&quot;
+1820 DATA &quot;cards at the home of a friend;&quot;,&quot;Stanislas KOWALSKI, who lives at&quot;,&quot;310 bis cours, E.Zola in&quot;,&quot;VILLEURBANNE 69.&quot;,&quot;...I have nothing more to say.&quot;
+1830 DATA 11,&quot;BLANC Philippe - born 21/7/62&quot;,&quot;in CLERMONT-FERRAND (63)&quot;,&quot;- residing 32 Terreaux Square,&quot;,&quot;LYON 69&quot;,&quot;&quot;,&quot;...I have nothing to gain from&quot;,&quot;Vera Cruz&#x27;s death, I don&#x27;t even&quot;,&quot;know her. I therefore have&quot;,&quot;nothing more to say, so long&quot;
+1840 DATA &quot;as you have no more facts than&quot;,&quot;that.&quot;
+1850 DATA 12,&quot;KOWALSKI Stanislas - born&quot;,&quot;14/12/52 WARSAW (Poland).&quot;,&quot;- residing 310 bis cours, &quot;,&quot;E. Zola, VILLEURBANNE 69&quot;,&quot;&quot;,&quot;...I assure you I have nothing&quot;,&quot;to do with the death of Vera&quot;,&quot;Cruz. Besides, I didn&#x27;t even&quot;,&quot;know her.&quot;
+1860 DATA &quot;...On 5/10/85 I played cards at&quot;,&quot;my residence all night, with my&quot;,&quot;friend Gilles BLANC.&quot;
+1870 DATA 14,&quot;KOWALSKI STANISLAS&quot;,&quot;&quot;,&quot;...As you have arrested Philippe&quot;,&quot;I admit I took part in the&quot;,&quot;burglary of the Delroche&quot;,&quot;jewellers, together with the&quot;,&quot;Blanc brothers. It was Philippe&quot;,&quot;who used the gun. I know nothing&quot;,&quot;about Vera&#x27;s death except the&quot;
+1880 DATA &quot;Blanc brothers went to her house&quot;,&quot;on the 5/10/85. I don&#x27;t know&quot;,&quot;what went on down there. It was&quot;,&quot;Gilles who asked me to provide&quot;,&quot;him with an alibi.&quot;
+1890 DATA 16,&quot;ZIEGLER PHILIBERT&quot;,&quot;&quot;,&quot;...I admit to being Vera&#x27;s pimp.&quot;,&quot;She had information on the&quot;,&quot;Delroche Jewellers courtesy of&quot;,&quot;some pillow talk and she told me&quot;,&quot;about it. Knowing Gilles Blanc I&quot;,&quot;proposed the idea but I didn&#x27;t&quot;
+1900 DATA &quot;participate in the burglary and&quot;,&quot;that went wrong when Philippe&quot;,&quot;killed Mme Delroche. When Vera&quot;,&quot;found out she phoned me and&quot;,&quot;threatened to tell everything to&quot;,&quot;the cops. I therefore warned&quot;,&quot;Gilles, but I don&#x27;t know what&quot;
+1910 DATA &quot;happened at her home.&quot;
+1920  DATA 16,&quot;BLANC GILLES&quot;,&quot;&quot;,&quot;...I admit that I took part in&quot;,&quot;the burglary of the Delroche&quot;,&quot;Jewellers but I don&#x27;t know who&quot;,&quot;used the gun, not me in any case&quot;,&quot;-I was with my brother Philippe&quot;,&quot;and Stanislas Kowalski.&quot;
+1930  DATA &quot;...When Gypsy told me that Vera&quot;,&quot;wanted to inform the cops I went&quot;,&quot;to her place with my brother to&quot;,&quot;reason with her. She was very&quot;,&quot;understanding and when we left&quot;,&quot;she was still alive.&quot;,&quot;...In my opinion she committed&quot;,&quot;suicide.&quot;
+1940 DATA 16,&quot;BLANC PHILIPPE&quot;,&quot;&quot;,&quot;It was I who fired the Mac 50 in&quot;,&quot;the jewellers which I stole from&quot;,&quot;the 92 IR.&quot;,&quot;...When my brother told me that&quot;,&quot;Vera wanted to turn us in we&quot;,&quot;went to her house. Gilles wanted&quot;,&quot;only to scare her but I pre-&quot;
+1950 DATA &quot;ferred to eliminate her .&quot;,&quot;I shot her at point blank range;&quot;,&quot;she clung to my shirt ripping it&quot;,&quot;It was then that Gilles had the&quot;,&quot;idea of making it look like a&quot;,&quot;suicide. So he wrote the letter&quot;,&quot;and I left the gun on site.&quot;
+2000 REM
+2010 LET S$=&quot;&quot;: LET ZO=0: LET GA=0: LET PH1=0: LET AR=0: LET I=0: LET ID=0: LET NA=0: LET HU=0: LET MA=0: LET DU=0: LET ZI=0: LET PH=0: LET ZI1=0: LET ME=0: LET DE=0: LET GI=0: LET KO1=0: LET GI1=0: LET P1=0: LET OG=0: LET DO=0: LET BO=0: LET RO=0: LET EC=0: LET KO=0: LET GR=0
+2020 POKE 23624,BIN 00111000: INK 0: BRIGHT 0
+2030 LET W$=&quot;DEST GIE ST-ETIENNE&quot;
+2040 POKE 64512,243: POKE 64513,201: POKE 64514,251: POKE 64515,201: POKE 64259,4: POKE 64260,7: POKE 64261,10: POKE 64262,24: POKE 64263,2
+2050 RETURN
+2100 LET T$=S$: GO SUB 50
+2110 LET R=0: LET T1=LEN T$
+2120 LET T2=R*12+1: IF T2&gt;=T1 THEN RETURN
+2130 LET S$=&quot;&quot;+T$(T2 TO T2+11)
+2140 PRINT AT R+2,17;: GO SUB 8: LET R=R+1: GO TO 2120
+2200 FOR R=1 TO 60: NEXT R: RETURN
+2300 LET S$=&quot;NEXT==&gt;&quot;: PRINT AT 22,28;: GO SUB 2: GO SUB 8: GO SUB 3: GO SUB 2200: PAUSE 100: PAUSE 0: RETURN
+3000 FOR A=1 TO 100: BEEP .005,-5: NEXT A: STOP
+7000 GO SUB 2: PRINT AT 21,0;&quot;                                                                                              &quot;;: GO SUB 3: RETURN
+</pre>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1985 Infogrames<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/adventure-games/tree/main/sources/veracruz/">Source code</a>.</div>
+<div><a href="../../reference/basic.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

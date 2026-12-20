@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>The Sidney Affair: Routine at FEC9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="The Sidney Affair: Routine at FEC9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="The Sidney Affair: Routine at FEC9" />
+<meta property="og:description" content="The Sidney Affair: Routine at FEC9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part1/asm/FEC9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part1/asm/FEC9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part1/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "The Sidney Affair: Routine at FEC9",
+"name": "The Sidney Affair: Routine at FEC9",
+"description": "The Sidney Affair: Routine at FEC9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "The Sidney Affair",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part1/asm/FEC9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part1/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Adventure game disassemblies",
+"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "The Sidney Affair"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part1/"
+}
+,{
+"@type": "ListItem",
+"position": 4,
+"name": "Routine at FEC9"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part1/asm/FEC9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FEC3.html">FEC3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#fec9">Map</a></td>
+<td class="next">
+Next: <a href="FF35.html">FF35</a>
+</td>
+</tr>
+</table>
+<div class="description">FEC9: Match String</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Finds the BASIC string "z$" inside "b$" and returns the position of the match. Only part 2 uses this, where BASIC calls it "ist".
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">BC</td>
+<td class="register-desc">Position of the match, counting from one, or zero if there is no match</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MatchString</td>
+<td class="address-2"><span id="fec9"></span>FEC9</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="feca"></span>FECA</td>
+<td class="instruction">LD ($FF76),SP</td>
+<td class="comment-1" rowspan="1">Save the stack pointer at *<a href="FF76.html">TemporaryStorage_StackPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fece"></span>FECE</td>
+<td class="instruction">LD SP,$FFBE</td>
+<td class="comment-1" rowspan="1">Switch to a temporary stack near the top of memory.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fed1"></span>
+<div class="comments">
+<div class="paragraph">
+Find both strings.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fed1"></span>FED1</td>
+<td class="instruction">LD HL,$FEC3</td>
+<td class="comment-1" rowspan="2">Call <a href="FF35.html">MatchString_LookUpVariable</a> with the name at <a href="FEC3.html">MatchString_BName</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fed4"></span>FED4</td>
+<td class="instruction">CALL <a href="FF35.html">MatchString_LookUpVariable</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fed7"></span>FED7</td>
+<td class="instruction">JR Z,<a href="FEC9.html#fefc">MatchString_NotFound</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FEC9.html#fefc">MatchString_NotFound</a> if "b$" is empty, as there can be no match.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fed9"></span>FED9</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the address and the length of "b$" on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="feda"></span>FEDA</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fedb"></span>FEDB</td>
+<td class="instruction">LD HL,$FEC6</td>
+<td class="comment-1" rowspan="2">Call <a href="FF35.html">MatchString_LookUpVariable</a> with the name at <a href="FEC3.html#fec6">MatchString_ZName</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fede"></span>FEDE</td>
+<td class="instruction">CALL <a href="FF35.html">MatchString_LookUpVariable</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fee1"></span>
+<div class="comments">
+<div class="paragraph">
+This writes two bytes, but there is only room for one. The high byte goes over the first instruction of <a href="FF53.html">DisableInterrupts</a>. It is zero for any sensible "z$", which is a NOP, so from now on that routine returns without disabling interrupts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fee1"></span>FEE1</td>
+<td class="instruction">LD ($FF52),BC</td>
+<td class="comment-1" rowspan="1">Write the length of "z$" to *<a href="FF35.html#ff52">MatchString_Length</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fee5"></span>FEE5</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=the address of "z$".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fee6"></span>FEE6</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the length of "b$" from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fee7"></span>FEE7</td>
+<td class="instruction">JR Z,<a href="FEC9.html#ff01">MatchString_Empty</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FEC9.html#ff01">MatchString_Empty</a> if "z$" is empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fee9"></span>FEE9</td>
+<td class="instruction">LD BC,($FF52)</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=the length of "z$" from *<a href="FF35.html#ff52">MatchString_Length</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="feed"></span>FEED</td>
+<td class="instruction">SBC HL,BC</td>
+<td class="comment-1" rowspan="2">Jump to <a href="FEC9.html#fefb">MatchString_Discard</a> if "z$" is longer than "b$", as there can be no match.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="feef"></span>FEEF</td>
+<td class="instruction">JR C,<a href="FEC9.html#fefb">MatchString_Discard</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fef1"></span>FEF1</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3"><span class="register">BC</span>=the number of places in "b$" where a match could start.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fef2"></span>FEF2</td>
+<td class="instruction">LD B,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fef3"></span>FEF3</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fef4"></span>FEF4</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Fetch the address of "b$" from the stack, and leave a copy there.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fef5"></span>FEF5</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fef6"></span>
+<div class="comments">
+<div class="paragraph">
+Look for the first character of "z$".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MatchString_FindFirst</td>
+<td class="address-2"><span id="fef6"></span>FEF6</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=the first character of "z$".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fef7"></span>FEF7</td>
+<td class="instruction">CPIR</td>
+<td class="comment-1" rowspan="1">Search "b$" for it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fef9"></span>FEF9</td>
+<td class="instruction">JR Z,<a href="FEC9.html#ff07">MatchString_CompareRest</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FEC9.html#ff07">MatchString_CompareRest</a> if it was found.</td>
+</tr>
+<tr>
+<td class="asm-label">MatchString_Discard</td>
+<td class="address-2"><span id="fefb"></span>FEFB</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the address of "b$" from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">MatchString_NotFound</td>
+<td class="address-2"><span id="fefc"></span>FEFC</td>
+<td class="instruction">LD BC,$0000</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=0000 (no match).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="feff"></span>FEFF</td>
+<td class="instruction">JR <a href="FEC9.html#ff27">MatchString_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FEC9.html#ff27">MatchString_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ff01"></span>
+<div class="comments">
+<div class="paragraph">
+An empty "z$" matches at the first character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MatchString_Empty</td>
+<td class="address-2"><span id="ff01"></span>FF01</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the address of "b$" from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff02"></span>FF02</td>
+<td class="instruction">LD BC,$0001</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=0001.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff05"></span>FF05</td>
+<td class="instruction">JR <a href="FEC9.html#ff27">MatchString_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FEC9.html#ff27">MatchString_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ff07"></span>
+<div class="comments">
+<div class="paragraph">
+The first character matches, so compare the rest.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MatchString_CompareRest</td>
+<td class="address-2"><span id="ff07"></span>FF07</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="4">Stash the search position, the address of "z$", the number of places left and the flags on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff08"></span>FF08</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff09"></span>FF09</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff0a"></span>FF0A</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff0b"></span>FF0B</td>
+<td class="instruction">LD BC,($FF52)</td>
+<td class="comment-1" rowspan="2"><span class="register">BC</span>=the length of "z$" from *<a href="FF35.html#ff52">MatchString_Length</a>, less one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff0f"></span>FF0F</td>
+<td class="instruction">DEC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff10"></span>FF10</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="FEC9.html#ff1d">MatchString_Found</a> if "z$" is only one character long.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff11"></span>FF11</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff12"></span>FF12</td>
+<td class="instruction">JR Z,<a href="FEC9.html#ff1d">MatchString_Found</a></td>
+</tr>
+<tr>
+<td class="asm-label">MatchString_CompareLoop</td>
+<td class="address-2"><span id="ff14"></span>FF14</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="2"><span class="register">A</span>=the next character of "z$".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff15"></span>FF15</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff16"></span>FF16</td>
+<td class="instruction">CPI</td>
+<td class="comment-1" rowspan="1">Compare it with the next character of "b$".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff18"></span>FF18</td>
+<td class="instruction">JR NZ,<a href="FEC9.html#ff2c">MatchString_Mismatch</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FEC9.html#ff2c">MatchString_Mismatch</a> if they are different.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff1a"></span>FF1A</td>
+<td class="instruction">JP PE,<a href="FEC9.html#ff14">MatchString_CompareLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="FEC9.html#ff14">MatchString_CompareLoop</a> until the whole of "z$" is done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ff1d"></span>
+<div class="comments">
+<div class="paragraph">
+Everything matches. The search position is one past the first character of the match, so taking away the start of "b$" gives the position counting from one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MatchString_Found</td>
+<td class="address-2"><span id="ff1d"></span>FF1D</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="2">Discard the flags and the number of places left from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff1e"></span>FF1E</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff1f"></span>FF1F</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the address of "z$" from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff20"></span>FF20</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="2">Restore the search position and the address of "b$" from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff21"></span>FF21</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff22"></span>FF22</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="2">Subtract the address of "b$" from the search position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff23"></span>FF23</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff25"></span>FF25</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="2"><span class="register">BC</span>=the position of the match.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff26"></span>FF26</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label">MatchString_Return</td>
+<td class="address-2"><span id="ff27"></span>FF27</td>
+<td class="instruction">LD SP,($FF76)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer from *<a href="FF76.html">TemporaryStorage_StackPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff2b"></span>FF2B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ff2c"></span>
+<div class="comments">
+<div class="paragraph">
+The rest is different, so carry on with the search.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MatchString_Mismatch</td>
+<td class="address-2"><span id="ff2c"></span>FF2C</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="4">Restore the flags, the number of places left, the address of "z$" and the search position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff2d"></span>FF2D</td>
+<td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff2e"></span>FF2E</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff2f"></span>FF2F</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff30"></span>FF30</td>
+<td class="instruction">JP PE,<a href="FEC9.html#fef6">MatchString_FindFirst</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FEC9.html#fef6">MatchString_FindFirst</a> if there are more places to try.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ff33"></span>FF33</td>
+<td class="instruction">JR <a href="FEC9.html#fefb">MatchString_Discard</a></td>
+<td class="comment-1" rowspan="1">Else jump to <a href="FEC9.html#fefb">MatchString_Discard</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="FEC3.html">FEC3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#fec9">Map</a></td>
+<td class="next">
+Next: <a href="FF35.html">FF35</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Infogrames<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/adventure-games/tree/main/sources/sidneyaffair/">Source code</a>.</div>
+<div><a href="../dec/asm/65225.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

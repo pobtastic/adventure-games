@@ -120,184 +120,203 @@ Continues from <a href="FCA0.html">ScrollWindow</a>.
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="fca8"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the size of the window.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">ScrollWindow_Scroll</td>
 <td class="address-2"><span id="fca8"></span>FCA8</td>
 <td class="instruction">LD A,($FCA4)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2"><span class="register">C</span>=the top pixel line from *<a href="FCA2.html#fca4">ScrollWindow_Top</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcab"></span>FCAB</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcac"></span>FCAC</td>
 <td class="instruction">LD A,($FCA3)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2"><span class="register">B</span>=the left column from *<a href="FCA2.html#fca3">ScrollWindow_Left</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcaf"></span>FCAF</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcb0"></span>FCB0</td>
 <td class="instruction">CALL <a href="FCDE.html">ScrollWindow_ScreenAddress</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="FCDE.html">ScrollWindow_ScreenAddress</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcb3"></span>FCB3</td>
 <td class="instruction">LD A,($FCA6)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3"><span class="register">IYl</span>=the number of pixel lines to move (*<a href="FCA2.html#fca6">ScrollWindow_Bottom</a> less the top pixel line).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcb6"></span>FCB6</td>
 <td class="instruction">SUB C</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcb7"></span>FCB7</td>
 <td class="instruction">LD IYl,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcb9"></span>FCB9</td>
 <td class="instruction">LD A,($FCA5)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="4"><span class="register">C</span>=the width of the window (*<a href="FCA2.html#fca5">ScrollWindow_Right</a> less the left column, plus one).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcbc"></span>FCBC</td>
 <td class="instruction">SUB B</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcbd"></span>FCBD</td>
 <td class="instruction">INC A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcbe"></span>FCBE</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcbf"></span>FCBF</td>
 <td class="instruction">LD B,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=00, so that <span class="register">BC</span> only holds the width.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcc1"></span>FCC1</td>
 <td class="instruction">DI</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Disable interrupts, as <span class="register">IY</span> is used for counting and the ROM needs it to point at the system variables.</td>
 </tr>
 <tr>
-<td class="asm-label">ScrollWindow_Scroll_0</td>
+<td class="routine-comment" colspan="5">
+<span id="fcc2"></span>
+<div class="comments">
+<div class="paragraph">
+Copy each pixel line over the one above it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScrollWindow_LineLoop</td>
 <td class="address-2"><span id="fcc2"></span>FCC2</td>
 <td class="instruction">LD D,H</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2"><span class="register">DE</span>=the address of this pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcc3"></span>FCC3</td>
 <td class="instruction">LD E,L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcc4"></span>FCC4</td>
 <td class="instruction">CALL <a href="FCF4.html">ScrollWindow_NextLine</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="FCF4.html">ScrollWindow_NextLine</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcc7"></span>FCC7</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Keep the low byte of the address in <span class="register">A</span> and the width in <span class="register">IXl</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcc8"></span>FCC8</td>
 <td class="instruction">LD IXl,C</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcca"></span>FCCA</td>
 <td class="instruction">LDIR</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Copy the pixel line up.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fccc"></span>FCCC</td>
 <td class="instruction">LD C,IXl</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Restore the width and the low byte of the address.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcce"></span>FCCE</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fccf"></span>FCCF</td>
 <td class="instruction">DEC IYl</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Decrease the pixel line counter by one and loop back to <a href="FCA8.html#fcc2">ScrollWindow_LineLoop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcd1"></span>FCD1</td>
-<td class="instruction">JR NZ,<a href="FCA8.html#fcc2">ScrollWindow_Scroll_0</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="FCA8.html#fcc2">ScrollWindow_LineLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcd3"></span>FCD3</td>
 <td class="instruction">CALL <a href="FD03.html">ScrollWindow_FillLine</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="FD03.html">ScrollWindow_FillLine</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcd6"></span>FCD6</td>
 <td class="instruction">LD HL,$FCA2</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Decrease the number of pixel lines left to scroll at *<a href="FCA2.html">ScrollWindow_Count</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcd9"></span>FCD9</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcda"></span>FCDA</td>
 <td class="instruction">JR NZ,<a href="FCA8.html#fca8">ScrollWindow_Scroll</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FCA8.html">ScrollWindow_Scroll</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcdc"></span>FCDC</td>
 <td class="instruction">EI</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fcdd"></span>FCDD</td>
 <td class="instruction">RET</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/adventure-games/sidneyaffair/part1/asm/FBFE.html">The Sidney Affair</a></li>
+</ul>
+</div>
+</div>
+</td>
 </tr>
 </table>
 <table class="asm-navigation">

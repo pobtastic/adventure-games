@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>The Inheritance: Panic in Las Vegas: Routine at 7007</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="The Inheritance: Panic in Las Vegas: Routine at 7007. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="The Inheritance: Panic in Las Vegas: Routine at 7007" />
+<meta property="og:description" content="The Inheritance: Panic in Las Vegas: Routine at 7007. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/asm/7007.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/asm/7007.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "The Inheritance: Panic in Las Vegas: Routine at 7007",
+"name": "The Inheritance: Panic in Las Vegas: Routine at 7007",
+"description": "The Inheritance: Panic in Las Vegas: Routine at 7007. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "The Inheritance: Panic in Las Vegas",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/asm/7007.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Adventure game disassemblies",
+"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "The Inheritance: Panic in Las Vegas"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/"
+}
+,{
+"@type": "ListItem",
+"position": 4,
+"name": "Routine at 7007"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/asm/7007.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6FA6.html">6FA6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7007">Map</a></td>
+<td class="next">
+Next: <a href="7027.html">7027</a>
+</td>
+</tr>
+</table>
+<div class="description">7007: Draw Picture</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="6B4A.html">Draw_Listed_Picture</a> and <a href="6FA6.html">Draw_Scene</a>.
+</div>
+<div class="paragraph">
+Draws the picture at <span class="register">HL</span>. Each picture has its width, its height, two bytes for each cell and then its tiles. The first byte of a cell holds its ink code in bits 4-7 and its paper code in bits 0-3, which are positions in the tables at <a href="6CD4.html">Picture_Ink_Colours</a> and <a href="6CC4.html">Picture_Paper_Colours</a>. The second byte is its tile number.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address of the picture</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7007"></span>
+<div class="comments">
+<div class="paragraph">
+Only one picture can be drawn at a time, as the timed tasks also draw pictures.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Picture</td>
+<td class="address-2"><span id="7007"></span>7007</td>
+<td class="instruction">LD A,($6CAF)</td>
+<td class="comment-1" rowspan="3">Return if a picture is already being drawn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="700a"></span>700A</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="700b"></span>700B</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="700c"></span>700C</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Write FF to *<a href="6CAF.html">Drawing_Flag</a>, to show that one is being drawn now.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="700d"></span>700D</td>
+<td class="instruction">LD ($6CAF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7010"></span>7010</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the width of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7011"></span>7011</td>
+<td class="instruction">LD D,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7012"></span>7012</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Fetch the height of the picture.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7013"></span>7013</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7014"></span>7014</td>
+<td class="instruction">LD E,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7015"></span>7015</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the cells.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7016"></span>7016</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="2">Each cell has two bytes, so multiply the width by twice the height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7018"></span>7018</td>
+<td class="instruction">CALL <a href="6D27.html">Multiply_Numbers</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="701b"></span>701B</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the address of the cells on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="701c"></span>701C</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">The tiles come straight after the cells. Store their address at *<a href="6CB1.html">Tile_Address</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="701d"></span>701D</td>
+<td class="instruction">LD ($6CB1),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7020"></span>7020</td>
+<td class="instruction">LD HL,$2323</td>
+<td class="comment-1" rowspan="2">Set the instructions at <a href="7027.html#7034">7034</a> to move on by one cell each time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7023"></span>7023</td>
+<td class="instruction">LD ($7034),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="7026"></span>7026</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the cells from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/adventure-games/theinheritancepanicinlasvegas/part1/asm/76E1.html">The Inheritance: Panic in Las Vegas: Part 1</a></li>
+<li><a href="/adventure-games/theinheritancepanicinlasvegas/part3/asm/820F.html">The Inheritance: Panic in Las Vegas: Part 3</a></li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6FA6.html">6FA6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#7007">Map</a></td>
+<td class="next">
+Next: <a href="7027.html">7027</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Infogrames<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/adventure-games/tree/main/sources/theinheritancepanicinlasvegas/">Source code</a>.</div>
+<div><a href="../dec/asm/28679.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

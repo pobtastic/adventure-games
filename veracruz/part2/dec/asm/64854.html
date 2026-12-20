@@ -114,7 +114,7 @@ Next: <a href="64916.html">64916</a>
 Used by the routine at <a href="64782.html">PrintString</a>.
 </div>
 <div class="paragraph">
-Builds two 4-pixel characters side by side in the UDG for "U" (graphic code 164) from the font at <a href="64920.html">Font</a>, and prints that UDG after every second character. The flag at <a href="64916.html#64919">PrintString_HalfFlag</a> records whether a half is waiting.
+Builds two 4-pixel characters side by side in the UDG for "U" (graphic code 164) from the font at <a href="64920.html">Font</a>, and prints that UDG after every second character. The count at <a href="64916.html#64919">PrintString_HalfFlag</a> is odd while a half is waiting.
 </div>
 </div>
 <table class="input">
@@ -129,244 +129,269 @@ Builds two 4-pixel characters side by side in the UDG for "U" (graphic code 164)
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="64854"></span>
+<div class="comments">
+<div class="paragraph">
+Find the character in the font.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">PrintString_Character</td>
 <td class="address-2"><span id="64854"></span>64854</td>
 <td class="instruction">SUB 32</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Subtract 32, as the font starts with a space.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64856"></span>64856</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Stash the string pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64857"></span>64857</td>
 <td class="instruction">LD H,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="4"><span class="register">HL</span>=the character number multiplied by 4, the number of bytes for each character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64859"></span>64859</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64860"></span>64860</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64861"></span>64861</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64862"></span>64862</td>
 <td class="instruction">LD DE,64920</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Add the start of the font at <a href="64920.html">Font</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64865"></span>64865</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64866"></span>64866</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=the address of the character in the font.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64867"></span>64867</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Stash the length of the string on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64868"></span>64868</td>
 <td class="instruction">LD HL,(23675)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the UDG for "U" (*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23675.html">UDG</a> plus 0160).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64871"></span>64871</td>
 <td class="instruction">LD BC,160</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64874"></span>64874</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64875"></span>
+<div class="comments">
+<div class="paragraph">
+Build the UDG in two passes. The first pass uses the top nibble of each byte for the top four pixel lines, and the second pass uses the bottom nibble for the bottom four.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64875"></span>64875</td>
 <td class="instruction">LD B,2</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=2 (passes).</td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_Character_0</td>
+<td class="asm-label">PrintString_Character_PassLoop</td>
 <td class="address-2"><span id="64877"></span>64877</td>
 <td class="instruction">PUSH DE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Stash the address of the character in the font on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64878"></span>64878</td>
 <td class="instruction">LD C,4</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">C</span>=4 (bytes in each character).</td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_Character_1</td>
+<td class="asm-label">PrintString_Character_LineLoop</td>
 <td class="address-2"><span id="64880"></span>64880</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=the next byte of the character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64881"></span>64881</td>
 <td class="instruction">BIT 1,B</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="64854.html#64889">PrintString_Character_AddPixels</a> on the second pass, as the pixels are already in the bottom nibble.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64883"></span>64883</td>
-<td class="instruction">JR Z,<a href="64854.html#64889">PrintString_Character_2</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="64854.html#64889">PrintString_Character_AddPixels</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64885"></span>64885</td>
 <td class="instruction">RRCA</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Move the top nibble down to the bottom nibble.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64886"></span>64886</td>
 <td class="instruction">RRCA</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64887"></span>64887</td>
 <td class="instruction">RRCA</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64888"></span>64888</td>
 <td class="instruction">RRCA</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_Character_2</td>
+<td class="asm-label">PrintString_Character_AddPixels</td>
 <td class="address-2"><span id="64889"></span>64889</td>
 <td class="instruction">RLD</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Move the right half of the UDG line over to the left, and put the new pixels in the right half.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64891"></span>64891</td>
 <td class="instruction">INC HL</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Move on to the next line of the UDG and the next byte of the font.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64892"></span>64892</td>
 <td class="instruction">INC DE</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64893"></span>64893</td>
 <td class="instruction">DEC C</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Decrease the byte counter by one and loop back to <a href="64854.html#64880">PrintString_Character_LineLoop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64894"></span>64894</td>
-<td class="instruction">JR NZ,<a href="64854.html#64880">PrintString_Character_1</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="64854.html#64880">PrintString_Character_LineLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64896"></span>64896</td>
 <td class="instruction">POP DE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Restore the address of the character in the font from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64897"></span>64897</td>
-<td class="instruction">DJNZ <a href="64854.html#64877">PrintString_Character_0</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DJNZ <a href="64854.html#64877">PrintString_Character_PassLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pass counter by one and loop back to <a href="64854.html#64877">PrintString_Character_PassLoop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64899"></span>64899</td>
 <td class="instruction">POP BC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Restore the length of the string from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64900"></span>
+<div class="comments">
+<div class="paragraph">
+Print the UDG once it holds two characters.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64900"></span>64900</td>
 <td class="instruction">LD A,(64919)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Increment *<a href="64916.html#64919">PrintString_HalfFlag</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64903"></span>64903</td>
 <td class="instruction">INC A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64904"></span>64904</td>
 <td class="instruction">LD (64919),A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64907"></span>64907</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="64854.html#64914">PrintString_Character_Return</a> if this was only the first half of a pair.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64909"></span>64909</td>
-<td class="instruction">JR NZ,<a href="64854.html#64914">PrintString_Character_3</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="64854.html#64914">PrintString_Character_Return</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64911"></span>64911</td>
 <td class="instruction">LD A,164</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Print the UDG (graphic code 164).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64913"></span>64913</td>
 <td class="instruction">RST 16</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_Character_3</td>
+<td class="asm-label">PrintString_Character_Return</td>
 <td class="address-2"><span id="64914"></span>64914</td>
 <td class="instruction">POP HL</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Restore the string pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64915"></span>64915</td>
 <td class="instruction">RET</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/adventure-games/sidneyaffair/part1/dec/asm/64708.html">The Sidney Affair</a></li>
+</ul>
+</div>
+</div>
+</td>
 </tr>
 </table>
 <table class="asm-navigation">

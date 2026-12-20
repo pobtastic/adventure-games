@@ -111,17 +111,7 @@ Next: <a href="BA5B.html">BA5B</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-The second part is also written in BASIC. The machine code entry points it uses are:
-</div>
-<div class="paragraph">
-<ul class="">
-<li>Line 8: prints "s$" in the 64-column font with <a href="FD0E.html">PrintString</a>.</li>
-<li>Line 19: scrolls a window of the screen with <a href="FCA0.html">ScrollWindow</a>.</li>
-<li>Lines 26-28: draw picture "Z" with <a href="C350.html">DrawPicture</a>; numbers above 02 draw picture "Z1"-1 into the buffer at <a href="E000.html">PictureBuffer</a> and show frame "Z2" with <a href="FB00.html">DisplayFrame</a>.</li>
-</ul>
-</div>
-<div class="paragraph">
-Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a> and sets the frame layout at <a href="FB02.html#fb03">DisplayFrame_PerRow</a>.
+The second part is also written in BASIC. See the recovered listing on the <a href="../reference/basic.html">BASIC listing</a> page. The notes below cover the lines which use the machine code, and the ones which make a sound.
 </div>
 </div>
 </td>
@@ -130,7 +120,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label">BasicProgram</td>
 <td class="address-1"><span id="5ccb"></span>5CCB</td>
 <td class="instruction">DEFB $00,$02,$15,$00,$F4,$32,$33,$36</td>
-<td class="comment-1" rowspan="4">Line 2.</td>
+<td class="comment-1" rowspan="4">Line 2: POKE 23659,0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -151,13 +141,13 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5ce4"></span>5CE4</td>
 <td class="instruction">DEFB $00,$03,$02,$00,$FE,$0D</td>
-<td class="comment-1" rowspan="1">Line 3.</td>
+<td class="comment-1" rowspan="1">Line 3: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5cea"></span>5CEA</td>
 <td class="instruction">DEFB $00,$04,$4C,$00,$F1,$50,$3D,$30</td>
-<td class="comment-1" rowspan="10">Line 4.</td>
+<td class="comment-1" rowspan="10">Line 4: LET P=0: LET O=LEN B$-LEN Z$+1: LET O1=LEN Z$-1: FOR P=1 TO O: IF B$(P TO P+O1)=Z$ THEN RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -208,7 +198,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5d3a"></span>5D3A</td>
 <td class="instruction">DEFB $00,$05,$10,$00,$F3,$50,$3A,$F1</td>
-<td class="comment-1" rowspan="3">Line 5.</td>
+<td class="comment-1" rowspan="3">Line 5: NEXT P: LET P=0: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -224,7 +214,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5d4e"></span>5D4E</td>
 <td class="instruction">DEFB $00,$06,$36,$00,$ED,$34,$0E,$00</td>
-<td class="comment-1" rowspan="8">Line 6.</td>
+<td class="comment-1" rowspan="8">Line 6: GO SUB 4: LET P0=P: LET R$=B$: LET B$=C$: LET Z$=Y$: GO SUB 4: LET B$=R$: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -265,7 +255,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5d88"></span>5D88</td>
 <td class="instruction">DEFB $00,$07,$36,$00,$F1,$52,$24,$3D</td>
-<td class="comment-1" rowspan="8">Line 7.</td>
+<td class="comment-1" rowspan="8">Line 7: LET R$=B$: LET B$=C$: GO SUB 4: LET P0=P: LET Z$=Y$: GO SUB 4: LET B$=R$: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -303,10 +293,20 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="instruction">DEFB $FE,$0D</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="5dc2"></span>
+<div class="comments">
+<div class="paragraph">
+Line 8 prints "s$" in the 64-column font with <a href="FD0E.html">PrintString</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5dc2"></span>5DC2</td>
 <td class="instruction">DEFB $00,$08,$10,$00,$F9,$C0,$36,$34</td>
-<td class="comment-1" rowspan="3">Line 8.</td>
+<td class="comment-1" rowspan="3">Line 8: RANDOMIZE USR 64782: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -322,7 +322,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5dd6"></span>5DD6</td>
 <td class="instruction">DEFB $00,$09,$20,$00,$F1,$42,$24,$3D</td>
-<td class="comment-1" rowspan="5">Line 9.</td>
+<td class="comment-1" rowspan="5">Line 9: LET B$="": LET O$="": LET X$="_": GO TO 41.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -348,7 +348,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5dfa"></span>5DFA</td>
 <td class="instruction">DEFB $00,$0A,$2E,$00,$14,$00,$F1,$4F</td>
-<td class="comment-1" rowspan="7">Line 10.</td>
+<td class="comment-1" rowspan="7">Line 10: LET O$=INKEY$: POKE 23658,8: IF O$="" THEN GO TO 10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -384,7 +384,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5e2c"></span>5E2C</td>
 <td class="instruction">DEFB $00,$0B,$0A,$00,$EC,$34,$31,$0E</td>
-<td class="comment-1" rowspan="2">Line 11.</td>
+<td class="comment-1" rowspan="2">Line 11: GO TO 41.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -395,7 +395,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5e3a"></span>5E3A</td>
 <td class="instruction">DEFB $00,$0F,$29,$00,$F5,$AC,$31,$39</td>
-<td class="comment-1" rowspan="6">Line 15.</td>
+<td class="comment-1" rowspan="6">Line 15: PRINT AT 19,2;: GO SUB 8: GO SUB 16: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -426,7 +426,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5e67"></span>5E67</td>
 <td class="instruction">DEFB $00,$10,$83,$00,$F4,$36,$34,$36</td>
-<td class="comment-1" rowspan="17">Line 16.</td>
+<td class="comment-1" rowspan="17">Line 16: POKE 64677,18: GO SUB 19: PRINT AT 19,1;: LET s$=CHR$ 128+" ": GO SUB 8: PRINT AT 19,18;: LET s$=" "+CHR$ 129: GO SUB 8: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -512,7 +512,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5eee"></span>5EEE</td>
 <td class="instruction">DEFB $00,$11,$29,$00,$F5,$AC,$31,$39</td>
-<td class="comment-1" rowspan="6">Line 17.</td>
+<td class="comment-1" rowspan="6">Line 17: PRINT AT 19,2;: GO SUB 8: GO SUB 18: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -543,7 +543,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5f1b"></span>5F1B</td>
 <td class="instruction">DEFB $00,$12,$0A,$00,$EC,$32,$32,$0E</td>
-<td class="comment-1" rowspan="2">Line 18.</td>
+<td class="comment-1" rowspan="2">Line 18: GO TO 22.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -551,10 +551,20 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="instruction">DEFB $00,$00,$16,$00,$00,$0D</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="5f29"></span>
+<div class="comments">
+<div class="paragraph">
+Line 19 scrolls a window of the screen up by 08 pixel lines with <a href="FCA0.html">ScrollWindow</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5f29"></span>5F29</td>
 <td class="instruction">DEFB $00,$13,$66,$00,$F4,$36,$34,$36</td>
-<td class="comment-1" rowspan="14">Line 19.</td>
+<td class="comment-1" rowspan="14">Line 19: POKE 64674,8: POKE 64675,1: POKE 64676,0: POKE 64678,159: RANDOMIZE USR 64672: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -625,7 +635,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5f93"></span>5F93</td>
 <td class="instruction">DEFB $00,$16,$3F,$00,$FA,$58,$3D,$30</td>
-<td class="comment-1" rowspan="9">Line 22.</td>
+<td class="comment-1" rowspan="9">Line 22: IF X=0 THEN LET X$=CHR$ 130+CHR$ 131: LET Y$=CHR$ 132+CHR$ 133.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -671,7 +681,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5fd6"></span>5FD6</td>
 <td class="instruction">DEFB $00,$17,$31,$00,$FA,$58,$3D,$31</td>
-<td class="comment-1" rowspan="7">Line 23.</td>
+<td class="comment-1" rowspan="7">Line 23: IF X=1 THEN LET X$=CHR$ 128+" ": LET Y$=" "+CHR$ 129.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -707,7 +717,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="600b"></span>600B</td>
 <td class="instruction">DEFB $00,$18,$6B,$00,$F4,$36,$34,$36</td>
-<td class="comment-1" rowspan="14">Line 24.</td>
+<td class="comment-1" rowspan="14">Line 24: POKE 64677,14: GO SUB 19: PRINT AT 19,1;: LET S$=X$: GO SUB 8: PRINT AT 19,14;: LET S$=Y$: GO SUB 8: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -778,7 +788,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="607a"></span>607A</td>
 <td class="instruction">DEFB $00,$19,$15,$00,$FA,$5A,$3E,$32</td>
-<td class="comment-1" rowspan="4">Line 25.</td>
+<td class="comment-1" rowspan="4">Line 25: IF Z&gt;2 THEN GO TO 27.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -796,10 +806,20 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="instruction">DEFB $0D</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6093"></span>
+<div class="comments">
+<div class="paragraph">
+Line 26 draws picture "Z" straight to the screen with <a href="C350.html">DrawPicture</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6093"></span>6093</td>
 <td class="instruction">DEFB $00,$1A,$45,$00,$F4,$35,$30,$31</td>
-<td class="comment-1" rowspan="10">Line 26.</td>
+<td class="comment-1" rowspan="10">Line 26: POKE 50123,64: POKE 50196,88: POKE 50002,Z: GO TO 28.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -847,10 +867,20 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="instruction">DEFB $0D</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="60dc"></span>
+<div class="comments">
+<div class="paragraph">
+Line 27 splits "Z" into two digits, "Z1" and "Z2". It draws picture "Z1"-1 into the buffer at <a href="E000.html">PictureBuffer</a> with <a href="C350.html">DrawPicture</a>, then shows frame "Z2" of it with <a href="FB00.html">DisplayFrame</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60dc"></span>60DC</td>
 <td class="instruction">DEFB $00,$1B,$96,$00,$F1,$5A,$31,$3D</td>
-<td class="comment-1" rowspan="20">Line 27.</td>
+<td class="comment-1" rowspan="20">Line 27: LET Z1=INT (Z/10): LET Z2=Z-(10*Z1): POKE 50123,224: POKE 50196,248: POKE 50002,Z1-1: GO SUB 28: POKE 64258,Z2: RANDOMIZE USR 64256: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -948,10 +978,20 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="instruction">DEFB $FE,$0D</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6176"></span>
+<div class="comments">
+<div class="paragraph">
+Line 28 calls <a href="C350.html">DrawPicture</a> with interrupts disabled, using <a href="FC00.html">DisableInterrupts</a> and <a href="FC00.html#fc02">EnableInterrupts</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6176"></span>6176</td>
 <td class="instruction">DEFB $00,$1C,$2C,$00,$F9,$C0,$36,$34</td>
-<td class="comment-1" rowspan="6">Line 28.</td>
+<td class="comment-1" rowspan="6">Line 28: RANDOMIZE USR 64512: RANDOMIZE USR 50000: RANDOMIZE USR 64514: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -982,7 +1022,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61a6"></span>61A6</td>
 <td class="instruction">DEFB $00,$1E,$17,$00,$ED,$32,$30,$30</td>
-<td class="comment-1" rowspan="4">Line 30.</td>
+<td class="comment-1" rowspan="4">Line 30: GO SUB 2000: CLS : GO SUB 2.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1003,7 +1043,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61c1"></span>61C1</td>
 <td class="instruction">DEFB $00,$28,$1F,$00,$ED,$39,$37,$30</td>
-<td class="comment-1" rowspan="5">Line 40.</td>
+<td class="comment-1" rowspan="5">Line 40: GO SUB 970: GO SUB 50: GO TO 60.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1029,7 +1069,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61e4"></span>61E4</td>
 <td class="instruction">DEFB $00,$29,$20,$00,$FA,$4F,$24,$3D</td>
-<td class="comment-1" rowspan="5">Line 41.</td>
+<td class="comment-1" rowspan="5">Line 41: IF O$=CHR$ 13 THEN LET x$=" ": GO TO 46.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1055,7 +1095,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6208"></span>6208</td>
 <td class="instruction">DEFB $00,$2A,$18,$00,$FA,$4F,$24,$C9</td>
-<td class="comment-1" rowspan="4">Line 42.</td>
+<td class="comment-1" rowspan="4">Line 42: IF O$&lt;&gt;CHR$ 12 THEN GO TO 44.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1076,7 +1116,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6224"></span>6224</td>
 <td class="instruction">DEFB $00,$2B,$3E,$00,$FA,$B1,$62,$24</td>
-<td class="comment-1" rowspan="9">Line 43.</td>
+<td class="comment-1" rowspan="9">Line 43: IF LEN b$&gt;0 THEN LET B$=B$( TO (LEN (B$)-1)): LET s$=b$+x$+" ": GO TO 47.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1122,7 +1162,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6266"></span>6266</td>
 <td class="instruction">DEFB $00,$2C,$2A,$00,$FA,$28,$4F,$24</td>
-<td class="comment-1" rowspan="6">Line 44.</td>
+<td class="comment-1" rowspan="6">Line 44: IF (O$&gt;CHR$ 31) AND (O$&lt;CHR$ 123) THEN LET b$=b$+o$.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1153,7 +1193,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6294"></span>6294</td>
 <td class="instruction">DEFB $00,$2D,$5F,$00,$FA,$28,$B1,$42</td>
-<td class="comment-1" rowspan="13">Line 45.</td>
+<td class="comment-1" rowspan="13">Line 45: IF (LEN B$&gt;20 AND R=3) OR (LEN B$&gt;26 AND R&gt;4 AND R&lt;19) OR (LEN B$&gt;31 AND R=19) THEN LET X$="".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1219,7 +1259,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62f7"></span>62F7</td>
 <td class="instruction">DEFB $00,$2E,$0A,$00,$F1,$73,$24,$3D</td>
-<td class="comment-1" rowspan="2">Line 46.</td>
+<td class="comment-1" rowspan="2">Line 46: LET s$=b$+x$.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1230,7 +1270,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6305"></span>6305</td>
 <td class="instruction">DEFB $00,$2F,$4D,$00,$20,$FA,$28,$52</td>
-<td class="comment-1" rowspan="11">Line 47.</td>
+<td class="comment-1" rowspan="11">Line 47: IF (R=3 AND T=20) OR (R&gt;4 AND T=17) OR (R=22) THEN LET S$=""+s$.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1283,10 +1323,25 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="instruction">DEFB $0D</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6356"></span>
+<div class="comments">
+<div class="paragraph">
+Line 48 beeps each time the text being typed is updated.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/key-press.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/key-press.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6356"></span>6356</td>
 <td class="instruction">DEFB $00,$30,$2F,$00,$20,$D7,$2E,$30</td>
-<td class="comment-1" rowspan="7">Line 48.</td>
+<td class="comment-1" rowspan="7">Line 48: BEEP .02,10: PRINT AT R,T;: GO SUB 8: IF x$&lt;&gt;"_" THEN RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1322,7 +1377,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6389"></span>6389</td>
 <td class="instruction">DEFB $00,$31,$0A,$00,$EC,$31,$30,$0E</td>
-<td class="comment-1" rowspan="2">Line 49.</td>
+<td class="comment-1" rowspan="2">Line 49: GO TO 10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1333,7 +1388,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6397"></span>6397</td>
 <td class="instruction">DEFB $00,$32,$42,$00,$F1,$5A,$3D,$32</td>
-<td class="comment-1" rowspan="9">Line 50.</td>
+<td class="comment-1" rowspan="9">Line 50: LET Z=2: GO SUB 25: GO SUB 140: GO SUB 440: LET X=0: GO SUB 18: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1379,7 +1434,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="63dd"></span>63DD</td>
 <td class="instruction">DEFB $00,$3C,$2C,$00,$F4,$32,$33,$36</td>
-<td class="comment-1" rowspan="6">Line 60.</td>
+<td class="comment-1" rowspan="6">Line 60: POKE 23658,8: LET B$=INKEY$: IF B$="" THEN GO TO 60.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1410,7 +1465,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="640d"></span>640D</td>
 <td class="instruction">DEFB $00,$46,$33,$00,$F1,$78,$3D,$30</td>
-<td class="comment-1" rowspan="7">Line 70.</td>
+<td class="comment-1" rowspan="7">Line 70: LET x=0: IF B$="M" THEN GO SUB 50: GO SUB 200: GO TO 460.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1446,7 +1501,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6444"></span>6444</td>
 <td class="instruction">DEFB $00,$50,$2C,$00,$FA,$42,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 80.</td>
+<td class="comment-1" rowspan="6">Line 80: IF B$="S" THEN LET Z=1: GO SUB 25: GO TO 780.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1477,7 +1532,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6474"></span>6474</td>
 <td class="instruction">DEFB $00,$5A,$14,$00,$FA,$42,$24,$3D</td>
-<td class="comment-1" rowspan="3">Line 90.</td>
+<td class="comment-1" rowspan="3">Line 90: IF B$="E" THEN GO TO 1330.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1493,7 +1548,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="648c"></span>648C</td>
 <td class="instruction">DEFB $00,$64,$13,$00,$FA,$42,$24,$3D</td>
-<td class="comment-1" rowspan="3">Line 100.</td>
+<td class="comment-1" rowspan="3">Line 100: IF B$="P" THEN GO SUB 160.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1509,7 +1564,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64a3"></span>64A3</td>
 <td class="instruction">DEFB $00,$6E,$14,$00,$FA,$42,$24,$3D</td>
-<td class="comment-1" rowspan="3">Line 110.</td>
+<td class="comment-1" rowspan="3">Line 110: IF B$="C" THEN GO TO 1060.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1525,7 +1580,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64bb"></span>64BB</td>
 <td class="instruction">DEFB $00,$78,$14,$00,$FA,$42,$24,$3D</td>
-<td class="comment-1" rowspan="3">Line 120.</td>
+<td class="comment-1" rowspan="3">Line 120: IF B$="A" THEN GO TO 1400.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1541,7 +1596,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64d3"></span>64D3</td>
 <td class="instruction">DEFB $00,$82,$0A,$00,$EC,$36,$30,$0E</td>
-<td class="comment-1" rowspan="2">Line 130.</td>
+<td class="comment-1" rowspan="2">Line 130: GO TO 60.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1552,7 +1607,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64e1"></span>64E1</td>
 <td class="instruction">DEFB $00,$8C,$5A,$00,$F5,$AC,$32,$31</td>
-<td class="comment-1" rowspan="12">Line 140.</td>
+<td class="comment-1" rowspan="12">Line 140: PRINT AT 21,0;: LET S$="  M = Message             S = Statement": GO SUB 8: GO SUB 170.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1613,7 +1668,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="653f"></span>653F</td>
 <td class="instruction">DEFB $00,$96,$68,$00,$ED,$32,$0E,$00</td>
-<td class="comment-1" rowspan="14">Line 150.</td>
+<td class="comment-1" rowspan="14">Line 150: GO SUB 2: PRINT : LET S$="  E = Examination         C = Comparison            A = Arrest": GO SUB 8: GO SUB 3.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1684,13 +1739,13 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="65ab"></span>65AB</td>
 <td class="instruction">DEFB $00,$9B,$02,$00,$FE,$0D</td>
-<td class="comment-1" rowspan="1">Line 155.</td>
+<td class="comment-1" rowspan="1">Line 155: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="65b1"></span>65B1</td>
 <td class="instruction">DEFB $00,$A0,$0D,$00,$F1,$49,$3D,$49</td>
-<td class="comment-1" rowspan="3">Line 160.</td>
+<td class="comment-1" rowspan="3">Line 160: LET I=I+1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1706,7 +1761,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="65c2"></span>65C2</td>
 <td class="instruction">DEFB $00,$AA,$2B,$00,$FA,$49,$3D,$32</td>
-<td class="comment-1" rowspan="6">Line 170.</td>
+<td class="comment-1" rowspan="6">Line 170: IF I=2 OR I=0 THEN LET I=0: GO TO 190.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1737,7 +1792,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="65f1"></span>65F1</td>
 <td class="instruction">DEFB $00,$B4,$3F,$00,$F5,$AC,$32,$31</td>
-<td class="comment-1" rowspan="9">Line 180.</td>
+<td class="comment-1" rowspan="9">Line 180: PRINT AT 21,26;: LET S$="P = printer"+CHR$ 129: GO SUB 8: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1783,7 +1838,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6634"></span>6634</td>
 <td class="instruction">DEFB $00,$BE,$36,$00,$F5,$AC,$32,$31</td>
-<td class="comment-1" rowspan="8">Line 190.</td>
+<td class="comment-1" rowspan="8">Line 190: PRINT AT 21,26;: LET S$="P = printer": GO SUB 8: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1824,7 +1879,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="666e"></span>666E</td>
 <td class="instruction">DEFB $00,$C8,$AD,$00,$F5,$AC,$32,$0E</td>
-<td class="comment-1" rowspan="23">Line 200.</td>
+<td class="comment-1" rowspan="23">Line 200: PRINT AT 2,17;: LET S$="ORIG  GIE ST-ETIENNE": GO SUB 8: PRINT AT 3,17;: LET S$="DEST": GO SUB 8: PRINT AT 4,17;: LET S$=" --------------------------": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1940,7 +1995,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="671f"></span>671F</td>
 <td class="instruction">DEFB $00,$D2,$2E,$00,$F1,$52,$3D,$33</td>
-<td class="comment-1" rowspan="7">Line 210.</td>
+<td class="comment-1" rowspan="7">Line 210: LET R=3: LET T=20: GO SUB 9: LET R$=B$: LET C$="".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1976,7 +2031,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6751"></span>6751</td>
 <td class="instruction">DEFB $00,$D7,$0C,$00,$ED,$32,$32,$30</td>
-<td class="comment-1" rowspan="2">Line 215.</td>
+<td class="comment-1" rowspan="2">Line 215: GO SUB 2200.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1987,7 +2042,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6761"></span>6761</td>
 <td class="instruction">DEFB $00,$DC,$17,$00,$F1,$52,$3D,$35</td>
-<td class="comment-1" rowspan="4">Line 220.</td>
+<td class="comment-1" rowspan="4">Line 220: LET R=5: LET T=17.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2008,7 +2063,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="677c"></span>677C</td>
 <td class="instruction">DEFB $00,$E6,$20,$00,$ED,$39,$0E,$00</td>
-<td class="comment-1" rowspan="5">Line 230.</td>
+<td class="comment-1" rowspan="5">Line 230: GO SUB 9: LET C$=C$+B$: LET R=R+1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2034,7 +2089,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="67a0"></span>67A0</td>
 <td class="instruction">DEFB $00,$F0,$17,$00,$FA,$52,$3D,$31</td>
-<td class="comment-1" rowspan="4">Line 240.</td>
+<td class="comment-1" rowspan="4">Line 240: IF R=12 THEN GO TO 260.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2055,7 +2110,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="67bb"></span>67BB</td>
 <td class="instruction">DEFB $00,$FA,$19,$00,$FA,$4F,$24,$C9</td>
-<td class="comment-1" rowspan="4">Line 250.</td>
+<td class="comment-1" rowspan="4">Line 250: IF O$&lt;&gt;CHR$ 13 THEN GO TO 230.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2076,7 +2131,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="67d8"></span>67D8</td>
 <td class="instruction">DEFB $01,$04,$2A,$00,$F5,$AC,$52,$2C</td>
-<td class="comment-1" rowspan="6">Line 260.</td>
+<td class="comment-1" rowspan="6">Line 260: PRINT AT R,T;: LET S$=".STOP.": GO SUB 8: LET B$=R$: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2107,7 +2162,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6806"></span>6806</td>
 <td class="instruction">DEFB $01,$7C,$16,$00,$FA,$58,$3D,$31</td>
-<td class="comment-1" rowspan="4">Line 380.</td>
+<td class="comment-1" rowspan="4">Line 380: IF X=1 THEN GO TO 410.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2128,7 +2183,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6820"></span>6820</td>
 <td class="instruction">DEFB $01,$86,$2B,$00,$F1,$58,$3D,$31</td>
-<td class="comment-1" rowspan="6">Line 390.</td>
+<td class="comment-1" rowspan="6">Line 390: LET X=1: LET S$=A$: GO SUB 17: IF I=1 THEN LPRINT a$.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2159,13 +2214,13 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="684f"></span>684F</td>
 <td class="instruction">DEFB $01,$90,$02,$00,$FE,$0D</td>
-<td class="comment-1" rowspan="1">Line 400.</td>
+<td class="comment-1" rowspan="1">Line 400: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6855"></span>6855</td>
 <td class="instruction">DEFB $01,$9A,$2B,$00,$F1,$58,$3D,$30</td>
-<td class="comment-1" rowspan="6">Line 410.</td>
+<td class="comment-1" rowspan="6">Line 410: LET X=0: LET S$=A$: GO SUB 17: IF I=1 THEN LPRINT a$.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2196,13 +2251,28 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6884"></span>6884</td>
 <td class="instruction">DEFB $01,$A4,$02,$00,$FE,$0D</td>
-<td class="comment-1" rowspan="1">Line 420.</td>
+<td class="comment-1" rowspan="1">Line 420: RETURN.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="688a"></span>
+<div class="comments">
+<div class="paragraph">
+Line 430 makes the sound of the terminal printing a line of a message.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/print-line.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/print-line.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="688a"></span>688A</td>
 <td class="instruction">DEFB $01,$AE,$30,$00,$EB,$4A,$3D,$31</td>
-<td class="comment-1" rowspan="7">Line 430.</td>
+<td class="comment-1" rowspan="7">Line 430: FOR J=1 TO 30: BEEP 0.005,-12: NEXT J: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2235,10 +2305,25 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="instruction">DEFB $4A,$3A,$FE,$0D</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="68be"></span>
+<div class="comments">
+<div class="paragraph">
+Line 440 makes the sound of the terminal printing a blank line.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/print-blank-line.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/print-blank-line.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68be"></span>68BE</td>
 <td class="instruction">DEFB $01,$B8,$2F,$00,$EB,$4A,$3D,$31</td>
-<td class="comment-1" rowspan="7">Line 440.</td>
+<td class="comment-1" rowspan="7">Line 440: FOR J=1 TO 10: BEEP 0.005,-5: NEXT J: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2274,7 +2359,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68f1"></span>68F1</td>
 <td class="instruction">DEFB $01,$C2,$0A,$00,$F2,$36,$30,$0E</td>
-<td class="comment-1" rowspan="2">Line 450.</td>
+<td class="comment-1" rowspan="2">Line 450: PAUSE 60.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2285,7 +2370,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68ff"></span>68FF</td>
 <td class="instruction">DEFB $01,$CC,$2A,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 460.</td>
+<td class="comment-1" rowspan="6">Line 460: LET Z$="CIAT": GO SUB 4: IF P&gt;0 THEN GO TO 530.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2316,7 +2401,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="692d"></span>692D</td>
 <td class="instruction">DEFB $01,$D6,$29,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 470.</td>
+<td class="comment-1" rowspan="6">Line 470: LET Z$="GIE": GO SUB 4: IF P&gt;0 THEN GO TO 580.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2347,7 +2432,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="695a"></span>695A</td>
 <td class="instruction">DEFB $01,$E0,$2A,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 480.</td>
+<td class="comment-1" rowspan="6">Line 480: LET Z$="PREF": GO SUB 4: IF P&gt;0 THEN GO TO 620.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2378,7 +2463,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6988"></span>6988</td>
 <td class="instruction">DEFB $01,$EA,$2A,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 490.</td>
+<td class="comment-1" rowspan="6">Line 490: LET Z$="CRRJ": GO SUB 4: IF P&gt;0 THEN GO TO 640.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2409,7 +2494,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="69b6"></span>69B6</td>
 <td class="instruction">DEFB $01,$F4,$2A,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 500.</td>
+<td class="comment-1" rowspan="6">Line 500: LET Z$="BDRJ": GO SUB 4: IF P&gt;0 THEN GO TO 730.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2440,7 +2525,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="69e4"></span>69E4</td>
 <td class="instruction">DEFB $01,$FE,$2A,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 510.</td>
+<td class="comment-1" rowspan="6">Line 510: LET Z$="PRIS": GO SUB 4: IF P&gt;0 THEN GO TO 740.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2471,7 +2556,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6a12"></span>6A12</td>
 <td class="instruction">DEFB $02,$08,$30,$00,$F1,$58,$3D,$30</td>
-<td class="comment-1" rowspan="7">Line 520.</td>
+<td class="comment-1" rowspan="7">Line 520: LET X=0: LET A$="ADDRESSEE NOT KNOWN": GO TO 570.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2507,7 +2592,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6a46"></span>6A46</td>
 <td class="instruction">DEFB $02,$12,$6E,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="15">Line 530.</td>
+<td class="comment-1" rowspan="15">Line 530: LET Z$="TIE": LET Y$="ELR": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: LET P1=1: RESTORE 1660: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2583,7 +2668,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ab8"></span>6AB8</td>
 <td class="instruction">DEFB $02,$1C,$61,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="13">Line 540.</td>
+<td class="comment-1" rowspan="13">Line 540: LET Z$="YO": LET Y$="ANC": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1560: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2649,7 +2734,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6b1d"></span>6B1D</td>
 <td class="instruction">DEFB $02,$26,$62,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="13">Line 550.</td>
+<td class="comment-1" rowspan="13">Line 550: LET Z$="ARI": LET Y$="LIP": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1790: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2715,7 +2800,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6b83"></span>6B83</td>
 <td class="instruction">DEFB $02,$30,$2A,$00,$F1,$58,$3D,$30</td>
-<td class="comment-1" rowspan="6">Line 560.</td>
+<td class="comment-1" rowspan="6">Line 560: LET X=0: LET A$="ADDRESSEE NOT APPLICABLE".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2746,7 +2831,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6bb1"></span>6BB1</td>
 <td class="instruction">DEFB $02,$3A,$60,$00,$ED,$34,$33,$30</td>
-<td class="comment-1" rowspan="13">Line 570.</td>
+<td class="comment-1" rowspan="13">Line 570: GO SUB 430: GO SUB 380: LET A$=".STOP.": GO SUB 430: GO SUB 380: LET A$="": GO SUB 440: GO SUB 380: GO TO 60.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2812,7 +2897,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c15"></span>6C15</td>
 <td class="instruction">DEFB $02,$44,$4A,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="10">Line 580.</td>
+<td class="comment-1" rowspan="10">Line 580: LET Z$="TIE": GO SUB 4: IF P&gt;0 THEN LET X=0: LET A$="WAKE UP, CHIEF!": GO TO 570.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2863,7 +2948,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c63"></span>6C63</td>
 <td class="instruction">DEFB $02,$4E,$62,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="13">Line 590.</td>
+<td class="comment-1" rowspan="13">Line 590: LET Z$="ONT": LET Y$="WAL": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1580: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2929,7 +3014,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6cc9"></span>6CC9</td>
 <td class="instruction">DEFB $02,$58,$61,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="13">Line 600.</td>
+<td class="comment-1" rowspan="13">Line 600: LET Z$="ALM": LET Y$="ZI": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1720: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2995,7 +3080,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6d2e"></span>6D2E</td>
 <td class="instruction">DEFB $02,$62,$58,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="12">Line 610.</td>
+<td class="comment-1" rowspan="12">Line 610: LET Z$="CLE": GO SUB 4: IF P&gt;0 THEN GO SUB 750: LET AR=1: RESTORE 1530: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3056,7 +3141,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6d8a"></span>6D8A</td>
 <td class="instruction">DEFB $02,$67,$0B,$00,$EC,$35,$36,$30</td>
-<td class="comment-1" rowspan="2">Line 615.</td>
+<td class="comment-1" rowspan="2">Line 615: GO TO 560.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3067,7 +3152,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6d99"></span>6D99</td>
 <td class="instruction">DEFB $02,$6C,$6A,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="14">Line 620.</td>
+<td class="comment-1" rowspan="14">Line 620: LET Z$="TIE": LET Y$="6151 SZ 42": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1450: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3138,7 +3223,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e07"></span>6E07</td>
 <td class="instruction">DEFB $02,$76,$75,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="16">Line 630.</td>
+<td class="comment-1" rowspan="16">Line 630: LET Z$="YO": LET Y$="9111 CD 69": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: LET ID=1: RESTORE 1460: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3219,7 +3304,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e80"></span>6E80</td>
 <td class="instruction">DEFB $02,$7B,$0B,$00,$EC,$35,$36,$30</td>
-<td class="comment-1" rowspan="2">Line 635.</td>
+<td class="comment-1" rowspan="2">Line 635: GO TO 560.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3230,7 +3315,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e8f"></span>6E8F</td>
 <td class="instruction">DEFB $02,$80,$28,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 640.</td>
+<td class="comment-1" rowspan="6">Line 640: LET Z$="YO": GO SUB 4: IF P=0 THEN GO TO 560.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3261,7 +3346,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ebb"></span>6EBB</td>
 <td class="instruction">DEFB $02,$8A,$E0,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="29">Line 650.</td>
+<td class="comment-1" rowspan="29">Line 650: LET Z$="ABD": LET Y$="FUZ": GO SUB 7: IF P&gt;0 OR P0&gt;0 THEN LET S$="ABDOULAH     HOCINE     KNOWN AS    'FUZZY'     BORN 23.4.55IN MEKNES   (MOROCCO)   ": GO SUB 2100: LET Z=46: GO SUB 25: GO SUB 750: RESTORE 1470: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3407,7 +3492,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f9f"></span>6F9F</td>
 <td class="instruction">DEFB $02,$94,$D6,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="28">Line 660.</td>
+<td class="comment-1" rowspan="28">Line 660: LET Z$="ZI": LET Y$="GYPSY": GO SUB 7: IF P&gt;0 OR P0&gt;0 THEN LET S$="ZIEGLER       PHILIBERT KNOWN AS       'GYPSY'  BORN 17/8/59 IN LYON 69  ": GO SUB 2100: LET Z=45: GO SUB 25: GO SUB 750: RESTORE 1480: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3548,7 +3633,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7079"></span>7079</td>
 <td class="instruction">DEFB $02,$9E,$D5,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="28">Line 670.</td>
+<td class="comment-1" rowspan="28">Line 670: LET Z$="TANI": LET Y$="KO": GO SUB 7: IF P&gt;0 AND P0&gt;0 THEN LET S$="KOWALSKI     STANISLAS  BORN          14/12/52  IN WARSAW     (POLAND)   ": GO SUB 2100: LET Z=48: GO SUB 25: GO SUB 750: RESTORE 1490: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3689,7 +3774,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7152"></span>7152</td>
 <td class="instruction">DEFB $02,$A8,$B1,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="23">Line 680.</td>
+<td class="comment-1" rowspan="23">Line 680: LET Z$="GIL": LET Y$="LANC": GO SUB 7: IF P&gt;0 AND P0&gt;0 THEN LET S$="BLANC GILLESBORN 2/11/60 IN LYON 2nd": GO SUB 2100: LET Z=52: GO SUB 25: GO SUB 750: RESTORE 1540: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3805,7 +3890,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7207"></span>7207</td>
 <td class="instruction">DEFB $02,$B2,$29,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="6">Line 690.</td>
+<td class="comment-1" rowspan="6">Line 690: LET Z$="MAC": LET Y$="56743": GO SUB 7: LET p2=p0 AND p.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3836,7 +3921,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7234"></span>7234</td>
 <td class="instruction">DEFB $02,$B3,$35,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="8">Line 691.</td>
+<td class="comment-1" rowspan="8">Line 691: LET Z$="CART": LET Y$="TE 9": GO SUB 7: LET p2=p2 OR (p0 AND p): LET p3=p0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3877,7 +3962,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="726d"></span>726D</td>
 <td class="instruction">DEFB $02,$B4,$36,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="8">Line 692.</td>
+<td class="comment-1" rowspan="8">Line 692: LET Z$="3-79": LET Y$="3.79": GO SUB 7: LET p2=p2 OR (p0 AND p3) OR (p AND p3).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3918,7 +4003,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="72a7"></span>72A7</td>
 <td class="instruction">DEFB $02,$B7,$3A,$00,$FA,$70,$32,$3E</td>
-<td class="comment-1" rowspan="8">Line 695.</td>
+<td class="comment-1" rowspan="8">Line 695: IF p2&gt;0 THEN GO SUB 750: RESTORE 1520: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -3959,7 +4044,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="72e5"></span>72E5</td>
 <td class="instruction">DEFB $02,$BC,$C6,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="26">Line 700.</td>
+<td class="comment-1" rowspan="26">Line 700: LET Z$="ELA": LET R$=B$: LET B$=C$: GO SUB 4: LET B$=R$: IF P&gt;0 THEN LET S$="DELARUE EVA BORN 23/1/57 IN PARIS 75": GO SUB 2100: LET Z=42: GO SUB 25: GO SUB 750: RESTORE 1750: GO SUB 1050: RESTORE 1760: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4090,7 +4175,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="73af"></span>73AF</td>
 <td class="instruction">DEFB $02,$C6,$D1,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="27">Line 710.</td>
+<td class="comment-1" rowspan="27">Line 710: LET Z$="UZ": LET R$=B$: LET B$=C$: GO SUB 4: LET B$=R$: IF P&gt;0 THEN LET S$="CRUZ VERA   BORN 12.5.54  IN         ST-ETIENNE ": GO SUB 2100: LET Z=53: GO SUB 25: GO SUB 750: RESTORE 1770: GO SUB 1050: RESTORE 1760: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4226,7 +4311,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7484"></span>7484</td>
 <td class="instruction">DEFB $02,$D0,$CA,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="26">Line 720.</td>
+<td class="comment-1" rowspan="26">Line 720: LET Z$="ILIP": LET Y$="LANC": GO SUB 7: IF P&gt;0 AND P0&gt;0 THEN LET S$="BLANC        PHILIPPE   BORN 21/7/62  IN         CLERMONT 63": GO SUB 2100: LET Z=51: GO SUB 25: GO SUB 750: RESTORE 1550: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4357,7 +4442,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7552"></span>7552</td>
 <td class="instruction">DEFB $02,$D5,$0B,$00,$EC,$35,$36,$30</td>
-<td class="comment-1" rowspan="2">Line 725.</td>
+<td class="comment-1" rowspan="2">Line 725: GO TO 560.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4368,7 +4453,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7561"></span>7561</td>
 <td class="instruction">DEFB $02,$DA,$9F,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="21">Line 730.</td>
+<td class="comment-1" rowspan="21">Line 730: LET Z$="ETIE": LET Y$="LANC": GO SUB 6: LET P2=P: LET R$=B$: LET B$=C$: LET Z$="ILIP": GO SUB 4: LET B$=R$: IF P&gt;0 AND P0&gt;0 AND P2&gt;0 THEN GO SUB 750: RESTORE 1780: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4474,7 +4559,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7604"></span>7604</td>
 <td class="instruction">DEFB $02,$DF,$0B,$00,$EC,$35,$36,$30</td>
-<td class="comment-1" rowspan="2">Line 735.</td>
+<td class="comment-1" rowspan="2">Line 735: GO TO 560.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4485,7 +4570,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7613"></span>7613</td>
 <td class="instruction">DEFB $02,$E4,$63,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="13">Line 740.</td>
+<td class="comment-1" rowspan="13">Line 740: LET Z$="PAUL": LET Y$="ZI": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN GO SUB 750: RESTORE 1800: GO SUB 1050: GO TO 760.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4551,7 +4636,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="767a"></span>767A</td>
 <td class="instruction">DEFB $02,$E9,$0B,$00,$EC,$35,$36,$30</td>
-<td class="comment-1" rowspan="2">Line 745.</td>
+<td class="comment-1" rowspan="2">Line 745: GO TO 560.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4562,7 +4647,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7689"></span>7689</td>
 <td class="instruction">DEFB $02,$EE,$61,$00,$F1,$41,$24,$3D</td>
-<td class="comment-1" rowspan="13">Line 750.</td>
+<td class="comment-1" rowspan="13">Line 750: LET A$="ORIG "+B$: GO SUB 430: GO SUB 380: LET A$=W$: GO SUB 430: GO SUB 380: LET A$="": GO SUB 440: GO SUB 380: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4628,7 +4713,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76ee"></span>76EE</td>
 <td class="instruction">DEFB $02,$F8,$27,$00,$F1,$41,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 760.</td>
+<td class="comment-1" rowspan="6">Line 760: LET A$="": GO SUB 440: GO SUB 380: GO TO 60.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4659,7 +4744,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7719"></span>7719</td>
 <td class="instruction">DEFB $03,$02,$18,$00,$ED,$34,$33,$30</td>
-<td class="comment-1" rowspan="4">Line 770.</td>
+<td class="comment-1" rowspan="4">Line 770: GO SUB 430: GO SUB 380: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4680,7 +4765,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7735"></span>7735</td>
 <td class="instruction">DEFB $03,$0C,$F1,$00,$ED,$39,$30,$30</td>
-<td class="comment-1" rowspan="31">Line 780.</td>
+<td class="comment-1" rowspan="31">Line 780: GO SUB 900: GO SUB 2: PRINT AT 21,0;: LET R=22: LET T=1: LET S$="Whose statement ?": GO SUB 8: GO SUB 9: LET R$=B$: GO SUB 7000: GO SUB 2: PRINT AT 21,0;: LET S$="Where can this person be found ?": GO SUB 8: GO SUB 9: LET C$=B$: LET B$=R$: GO SUB 3.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4836,7 +4921,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="782a"></span>782A</td>
 <td class="instruction">DEFB $03,$16,$7A,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="16">Line 790.</td>
+<td class="comment-1" rowspan="16">Line 790: LET Z$="EUIL": LET Y$="LAY": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN LET Z=41: GO SUB 25: LET NA=1: RESTORE 1500: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4917,7 +5002,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="78a8"></span>78A8</td>
 <td class="instruction">DEFB $03,$20,$7A,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="16">Line 800.</td>
+<td class="comment-1" rowspan="16">Line 800: LET Z$="ELR": LET Y$="ETIE": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN LET Z=44: GO SUB 25: LET HU=1: RESTORE 1640: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -4998,7 +5083,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7926"></span>7926</td>
 <td class="instruction">DEFB $03,$2A,$88,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="18">Line 810.</td>
+<td class="comment-1" rowspan="18">Line 810: LET Z$="ART": GO SUB 4: LET P0=P: LET Z$="NEIGH": GO SUB 4: IF P&gt;0 OR P0&gt;0 THEN LET Z=47: GO SUB 25: LET MA=1: RESTORE 1620: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5089,7 +5174,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="79b2"></span>79B2</td>
 <td class="instruction">DEFB $03,$34,$87,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="18">Line 820.</td>
+<td class="comment-1" rowspan="18">Line 820: LET Z$="UPL": GO SUB 4: LET P0=P: LET Z$="CARE": GO SUB 4: IF P&gt;0 OR P0&gt;0 THEN LET Z=43: GO SUB 25: LET DU=1: RESTORE 1600: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5180,7 +5265,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7a3d"></span>7A3D</td>
 <td class="instruction">DEFB $03,$3E,$3E,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="9">Line 830.</td>
+<td class="comment-1" rowspan="9">Line 830: LET Z$="ZI": LET Y$="CARN": GO SUB 6: IF P=0 OR P0=0 THEN GO TO 840.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5226,7 +5311,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7a7f"></span>7A7F</td>
 <td class="instruction">DEFB $03,$43,$5D,$00,$F1,$5A,$3D,$34</td>
-<td class="comment-1" rowspan="13">Line 835.</td>
+<td class="comment-1" rowspan="13">Line 835: LET Z=45: GO SUB 25: LET ZI=1: IF PH=1 THEN RESTORE 1890: LET ZI1=1: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5292,7 +5377,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7ae0"></span>7AE0</td>
 <td class="instruction">DEFB $03,$45,$22,$00,$E5,$31,$36,$38</td>
-<td class="comment-1" rowspan="5">Line 837.</td>
+<td class="comment-1" rowspan="5">Line 837: RESTORE 1680: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5318,7 +5403,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7b06"></span>7B06</td>
 <td class="instruction">DEFB $03,$48,$78,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="16">Line 840.</td>
+<td class="comment-1" rowspan="16">Line 840: LET Z$="ABD": LET Y$="POPL": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN LET Z=46: GO SUB 25: RESTORE 1700: LET ME=1: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5399,7 +5484,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7b82"></span>7B82</td>
 <td class="instruction">DEFB $03,$52,$79,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="16">Line 850.</td>
+<td class="comment-1" rowspan="16">Line 850: LET Z$="ELA": LET Y$="TRANS": GO SUB 6: IF P&gt;0 AND P0&gt;0 THEN LET Z=42: GO SUB 25: RESTORE 1730: LET DE=1: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5480,7 +5565,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7bff"></span>7BFF</td>
 <td class="instruction">DEFB $03,$5C,$3F,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="9">Line 860.</td>
+<td class="comment-1" rowspan="9">Line 860: LET Z$="GIL": LET Y$="STAT": GO SUB 6: IF P=0 OR P0=0 THEN GO TO 870.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5526,7 +5611,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7c42"></span>7C42</td>
 <td class="instruction">DEFB $03,$60,$75,$00,$F1,$5A,$3D,$35</td>
-<td class="comment-1" rowspan="16">Line 864.</td>
+<td class="comment-1" rowspan="16">Line 864: LET Z=52: GO SUB 25: LET GI=1: IF PH=1 AND ZI1=1 AND KO1=1 THEN RESTORE 1920: LET GI1=1: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5607,7 +5692,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7cbb"></span>7CBB</td>
 <td class="instruction">DEFB $03,$62,$22,$00,$E5,$31,$38,$31</td>
-<td class="comment-1" rowspan="5">Line 866.</td>
+<td class="comment-1" rowspan="5">Line 866: RESTORE 1810: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5633,7 +5718,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7ce1"></span>7CE1</td>
 <td class="instruction">DEFB $03,$66,$4B,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="10">Line 870.</td>
+<td class="comment-1" rowspan="10">Line 870: LET Z$="PPE": LET Y$="TERR": GO SUB 6: IF P=0 OR P0=0 OR ID&lt;&gt;1 THEN GO TO 880.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5684,7 +5769,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7d30"></span>7D30</td>
 <td class="instruction">DEFB $03,$6B,$5E,$00,$F1,$5A,$3D,$35</td>
-<td class="comment-1" rowspan="13">Line 875.</td>
+<td class="comment-1" rowspan="13">Line 875: LET Z=51: GO SUB 25: LET PH=1: IF GI1=1 THEN RESTORE 1940: LET PH1=1: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5750,7 +5835,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7d92"></span>7D92</td>
 <td class="instruction">DEFB $03,$6D,$22,$00,$E5,$31,$38,$33</td>
-<td class="comment-1" rowspan="5">Line 877.</td>
+<td class="comment-1" rowspan="5">Line 877: RESTORE 1830: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5776,7 +5861,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7db8"></span>7DB8</td>
 <td class="instruction">DEFB $03,$70,$3D,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="9">Line 880.</td>
+<td class="comment-1" rowspan="9">Line 880: LET Z$="KO": LET Y$="ZOL": GO SUB 6: IF P=0 OR P0=0 THEN GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5822,7 +5907,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7df9"></span>7DF9</td>
 <td class="instruction">DEFB $03,$75,$5D,$00,$F1,$5A,$3D,$34</td>
-<td class="comment-1" rowspan="13">Line 885.</td>
+<td class="comment-1" rowspan="13">Line 885: LET Z=48: GO SUB 25: LET KO=1: IF PH=1 THEN RESTORE 1870: LET KO1=1: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5888,7 +5973,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7e5a"></span>7E5A</td>
 <td class="instruction">DEFB $03,$77,$22,$00,$E5,$31,$38,$35</td>
-<td class="comment-1" rowspan="5">Line 887.</td>
+<td class="comment-1" rowspan="5">Line 887: RESTORE 1850: GO SUB 930: GO TO 890.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5914,7 +5999,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7e80"></span>7E80</td>
 <td class="instruction">DEFB $03,$7A,$2A,$00,$F1,$5A,$3D,$31</td>
-<td class="comment-1" rowspan="6">Line 890.</td>
+<td class="comment-1" rowspan="6">Line 890: LET Z=1: GO SUB 25: GO SUB 140: GO TO 60.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5945,7 +6030,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7eae"></span>7EAE</td>
 <td class="instruction">DEFB $03,$84,$3B,$00,$ED,$31,$36,$0E</td>
-<td class="comment-1" rowspan="8">Line 900.</td>
+<td class="comment-1" rowspan="8">Line 900: GO SUB 16: LET S$="Department of    NATIONAL POLICE": GO SUB 15.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -5986,7 +6071,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7eed"></span>7EED</td>
 <td class="instruction">DEFB $03,$8E,$52,$00,$F1,$53,$24,$3D</td>
-<td class="comment-1" rowspan="11">Line 910.</td>
+<td class="comment-1" rowspan="11">Line 910: LET S$="Research            ---------": GO SUB 15: LET S$="ST-ETIENNE      "+V$: GO SUB 15.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6042,7 +6127,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7f43"></span>7F43</td>
 <td class="instruction">DEFB $03,$98,$30,$00,$F1,$53,$24,$3D</td>
-<td class="comment-1" rowspan="7">Line 920.</td>
+<td class="comment-1" rowspan="7">Line 920: LET S$="----------          ---------": GO SUB 15: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6078,7 +6163,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7f77"></span>7F77</td>
 <td class="instruction">DEFB $03,$A2,$1E,$00,$E3,$4D,$3A,$EB</td>
-<td class="comment-1" rowspan="5">Line 930.</td>
+<td class="comment-1" rowspan="5">Line 930: READ M: FOR T=1 TO M: READ S$: GO SUB 15.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6104,7 +6189,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7f99"></span>7F99</td>
 <td class="instruction">DEFB $03,$AC,$0F,$00,$FA,$49,$3D,$31</td>
-<td class="comment-1" rowspan="3">Line 940.</td>
+<td class="comment-1" rowspan="3">Line 940: IF I=1 THEN LPRINT s$.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6120,13 +6205,13 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7fac"></span>7FAC</td>
 <td class="instruction">DEFB $03,$B6,$03,$00,$F3,$54,$0D</td>
-<td class="comment-1" rowspan="1">Line 950.</td>
+<td class="comment-1" rowspan="1">Line 950: NEXT T.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7fb3"></span>7FB3</td>
 <td class="instruction">DEFB $03,$C0,$18,$00,$F2,$30,$0E,$00</td>
-<td class="comment-1" rowspan="4">Line 960.</td>
+<td class="comment-1" rowspan="4">Line 960: PAUSE 0: PAUSE 50000: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6147,7 +6232,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7fcf"></span>7FCF</td>
 <td class="instruction">DEFB $03,$CA,$3E,$00,$F1,$56,$24,$3D</td>
-<td class="comment-1" rowspan="9">Line 970.</td>
+<td class="comment-1" rowspan="9">Line 970: LET V$="      REPORT": LET Z=1: GO SUB 25: GO SUB 140: GO SUB 900.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6193,7 +6278,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8011"></span>8011</td>
 <td class="instruction">DEFB $03,$D4,$79,$00,$F1,$43,$24,$3D</td>
-<td class="comment-1" rowspan="16">Line 980.</td>
+<td class="comment-1" rowspan="16">Line 980: LET C$="": LET S$="We discovered the following": GO SUB 15: LET S$="objects on the scene:": GO SUB 15: LET R=19: LET T=2: GO SUB 9.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6274,7 +6359,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="808e"></span>808E</td>
 <td class="instruction">DEFB $03,$D6,$0A,$00,$F1,$43,$24,$3D</td>
-<td class="comment-1" rowspan="2">Line 982.</td>
+<td class="comment-1" rowspan="2">Line 982: LET C$=C$+B$.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6285,7 +6370,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="809c"></span>809C</td>
 <td class="instruction">DEFB $03,$D9,$2E,$00,$FA,$4F,$24,$C9</td>
-<td class="comment-1" rowspan="7">Line 985.</td>
+<td class="comment-1" rowspan="7">Line 985: IF O$&lt;&gt;CHR$ (13) THEN GO SUB 15: GO SUB 9: GO TO 982.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6321,7 +6406,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="80ce"></span>80CE</td>
 <td class="instruction">DEFB $03,$DA,$0B,$00,$F5,$4F,$24,$3A</td>
-<td class="comment-1" rowspan="2">Line 986.</td>
+<td class="comment-1" rowspan="2">Line 986: PRINT O$: LET B$=C$.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6332,7 +6417,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="80dd"></span>80DD</td>
 <td class="instruction">DEFB $03,$DE,$2C,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 990.</td>
+<td class="comment-1" rowspan="6">Line 990: LET Z$="THREA": GO SUB 4: IF P&gt;0 THEN LET OG=1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6363,7 +6448,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="810d"></span>810D</td>
 <td class="instruction">DEFB $03,$E8,$38,$00,$20,$F1,$5A,$24</td>
-<td class="comment-1" rowspan="8">Line 1000.</td>
+<td class="comment-1" rowspan="8">Line 1000: LET Z$="REVO": GO SUB 4: LET P0=P: LET Z$="CART": GO SUB 4: LET P0=P+P0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6404,7 +6489,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8149"></span>8149</td>
 <td class="instruction">DEFB $03,$ED,$36,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="8">Line 1005.</td>
+<td class="comment-1" rowspan="8">Line 1005: LET Z$="PIST": GO SUB 4: IF P0&gt;0 OR P&gt;0 THEN LET DO=1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6445,7 +6530,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8183"></span>8183</td>
 <td class="instruction">DEFB $03,$F2,$2B,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 1010.</td>
+<td class="comment-1" rowspan="6">Line 1010: LET Z$="BUTT": GO SUB 4: IF P&gt;0 THEN LET BO=1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6476,7 +6561,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81b2"></span>81B2</td>
 <td class="instruction">DEFB $03,$FC,$2B,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="6">Line 1020.</td>
+<td class="comment-1" rowspan="6">Line 1020: LET Z$="ROTH": GO SUB 4: IF P&gt;0 THEN LET RO=1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6507,7 +6592,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81e1"></span>81E1</td>
 <td class="instruction">DEFB $04,$06,$51,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="11">Line 1030.</td>
+<td class="comment-1" rowspan="11">Line 1030: LET Z$="LETT": GO SUB 4: LET P0=P: LET Z$="HANDW": GO SUB 4: IF P&gt;0 OR P0&gt;0 THEN LET EC=1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6563,7 +6648,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8236"></span>8236</td>
 <td class="instruction">DEFB $04,$10,$16,$00,$F1,$56,$24,$3D</td>
-<td class="comment-1" rowspan="4">Line 1040.</td>
+<td class="comment-1" rowspan="4">Line 1040: LET V$=" INTERVIEW": RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6584,7 +6669,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8250"></span>8250</td>
 <td class="instruction">DEFB $04,$1A,$25,$00,$E3,$4D,$3A,$EB</td>
-<td class="comment-1" rowspan="6">Line 1050.</td>
+<td class="comment-1" rowspan="6">Line 1050: READ M: FOR N=1 TO M: READ A$: GO SUB 770: NEXT N: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6615,7 +6700,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8279"></span>8279</td>
 <td class="instruction">DEFB $04,$24,$A9,$00,$ED,$37,$30,$30</td>
-<td class="comment-1" rowspan="22">Line 1060.</td>
+<td class="comment-1" rowspan="22">Line 1060: GO SUB 7000: GO SUB 2: PRINT AT 21,0;: LET S$="CORRELATION OF EVIDENCE WITH WHOM ?": GO SUB 8: LET R=22: LET T=1: GO SUB 9: GO SUB 7000: GO SUB 2: PRINT AT 21,0;.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6726,7 +6811,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8326"></span>8326</td>
 <td class="instruction">DEFB $04,$2E,$36,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="8">Line 1070.</td>
+<td class="comment-1" rowspan="8">Line 1070: LET Z$="FEUI": GO SUB 4: IF P&gt;0 AND NA=1 THEN GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6767,7 +6852,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8360"></span>8360</td>
 <td class="instruction">DEFB $04,$38,$35,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="8">Line 1080.</td>
+<td class="comment-1" rowspan="8">Line 1080: LET Z$="ART": GO SUB 4: IF P&gt;0 AND MA=1 THEN GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6808,7 +6893,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8399"></span>8399</td>
 <td class="instruction">DEFB $04,$42,$35,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="8">Line 1090.</td>
+<td class="comment-1" rowspan="8">Line 1090: LET Z$="UPL": GO SUB 4: IF P&gt;0 AND DU=1 THEN GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6849,7 +6934,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="83d2"></span>83D2</td>
 <td class="instruction">DEFB $04,$4C,$35,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="8">Line 1100.</td>
+<td class="comment-1" rowspan="8">Line 1100: LET Z$="ELA": GO SUB 4: IF P&gt;0 AND DE=1 THEN GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6890,7 +6975,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="840b"></span>840B</td>
 <td class="instruction">DEFB $04,$56,$35,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="8">Line 1110.</td>
+<td class="comment-1" rowspan="8">Line 1110: LET Z$="ABD": GO SUB 4: IF P&gt;0 AND ME=1 THEN GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6931,7 +7016,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8444"></span>8444</td>
 <td class="instruction">DEFB $04,$60,$35,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="8">Line 1120.</td>
+<td class="comment-1" rowspan="8">Line 1120: LET Z$="ELR": GO SUB 4: IF P&gt;0 AND HU=1 THEN GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -6972,7 +7057,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="847d"></span>847D</td>
 <td class="instruction">DEFB $04,$6A,$34,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="7">Line 1130.</td>
+<td class="comment-1" rowspan="7">Line 1130: LET Z$="KO": GO SUB 4: IF P&gt;0 AND KO=1 THEN GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7008,7 +7093,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="84b5"></span>84B5</td>
 <td class="instruction">DEFB $04,$74,$34,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="7">Line 1140.</td>
+<td class="comment-1" rowspan="7">Line 1140: LET Z$="ZI": GO SUB 4: IF P&gt;0 AND ZI=1 THEN GO TO 1180.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7044,7 +7129,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="84ed"></span>84ED</td>
 <td class="instruction">DEFB $04,$7E,$35,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="8">Line 1150.</td>
+<td class="comment-1" rowspan="8">Line 1150: LET Z$="GIL": GO SUB 4: IF P&gt;0 AND GI=1 THEN GO TO 1210.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7085,7 +7170,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8526"></span>8526</td>
 <td class="instruction">DEFB $04,$88,$36,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="8">Line 1160.</td>
+<td class="comment-1" rowspan="8">Line 1160: LET Z$="IPPE": GO SUB 4: IF P&gt;0 AND PH=1 THEN GO TO 1250.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7126,7 +7211,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8560"></span>8560</td>
 <td class="instruction">DEFB $04,$92,$0C,$00,$EC,$31,$33,$31</td>
-<td class="comment-1" rowspan="2">Line 1170.</td>
+<td class="comment-1" rowspan="2">Line 1170: GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7137,7 +7222,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8570"></span>8570</td>
 <td class="instruction">DEFB $04,$9C,$48,$00,$FA,$4E,$41,$3D</td>
-<td class="comment-1" rowspan="10">Line 1180.</td>
+<td class="comment-1" rowspan="10">Line 1180: IF NA=1 THEN LET S$="Vera CRUZ was afraid of him (GYPSY).": GO SUB 8: PRINT.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7188,7 +7273,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85bc"></span>85BC</td>
 <td class="instruction">DEFB $04,$A6,$49,$00,$FA,$4D,$41,$3D</td>
-<td class="comment-1" rowspan="10">Line 1190.</td>
+<td class="comment-1" rowspan="10">Line 1190: IF MA=1 OR P1=1 THEN LET S$="Phil corresponds to Philibert.": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7239,7 +7324,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8609"></span>8609</td>
 <td class="instruction">DEFB $04,$B0,$2E,$00,$FA,$4D,$41,$3D</td>
-<td class="comment-1" rowspan="7">Line 1200.</td>
+<td class="comment-1" rowspan="7">Line 1200: IF MA=0 AND NA=0 AND P1=0 THEN GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7275,7 +7360,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="863b"></span>863B</td>
 <td class="instruction">DEFB $04,$B5,$0C,$00,$EC,$31,$33,$32</td>
-<td class="comment-1" rowspan="2">Line 1205.</td>
+<td class="comment-1" rowspan="2">Line 1205: GO TO 1320.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7286,7 +7371,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="864b"></span>864B</td>
 <td class="instruction">DEFB $04,$BA,$7F,$00,$FA,$44,$55,$3D</td>
-<td class="comment-1" rowspan="17">Line 1210.</td>
+<td class="comment-1" rowspan="17">Line 1210: IF DU=1 THEN LET S$="He was formally recognised by Mme DUPLAT as  being dark": GO SUB 8: PRINT : LET S$="with a moustache. ": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7372,7 +7457,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="86ce"></span>86CE</td>
 <td class="instruction">DEFB $04,$C4,$35,$00,$FA,$52,$4F,$3D</td>
-<td class="comment-1" rowspan="8">Line 1220.</td>
+<td class="comment-1" rowspan="8">Line 1220: IF RO=1 THEN LET S$="He smokes Rothmans.": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7413,13 +7498,13 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8707"></span>8707</td>
 <td class="instruction">DEFB $04,$C9,$02,$00,$F5,$0D</td>
-<td class="comment-1" rowspan="1">Line 1225.</td>
+<td class="comment-1" rowspan="1">Line 1225: PRINT.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="870d"></span>870D</td>
 <td class="instruction">DEFB $04,$CE,$4B,$00,$FA,$47,$52,$3D</td>
-<td class="comment-1" rowspan="10">Line 1230.</td>
+<td class="comment-1" rowspan="10">Line 1230: IF GR=1 THEN LET S$="His handwriting matches that in the letter.": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7470,7 +7555,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="875c"></span>875C</td>
 <td class="instruction">DEFB $04,$D8,$2E,$00,$FA,$44,$55,$3D</td>
-<td class="comment-1" rowspan="7">Line 1240.</td>
+<td class="comment-1" rowspan="7">Line 1240: IF DU=0 AND RO=0 AND GR=0 THEN GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7506,7 +7591,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="878e"></span>878E</td>
 <td class="instruction">DEFB $04,$DD,$0C,$00,$EC,$31,$33,$32</td>
-<td class="comment-1" rowspan="2">Line 1245.</td>
+<td class="comment-1" rowspan="2">Line 1245: GO TO 1320.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7517,7 +7602,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="879e"></span>879E</td>
 <td class="instruction">DEFB $04,$E2,$99,$00,$F1,$54,$4F,$54</td>
-<td class="comment-1" rowspan="20">Line 1250.</td>
+<td class="comment-1" rowspan="20">Line 1250: LET TOT=0: IF OG=1 THEN LET TOT=TOT+1: LET S$="The black thread matches his shirt, ripped level with": GO SUB 8: PRINT : LET S$="the button hole.": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7618,7 +7703,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="883b"></span>883B</td>
 <td class="instruction">DEFB $04,$EC,$88,$00,$FA,$42,$4F,$3D</td>
-<td class="comment-1" rowspan="18">Line 1260.</td>
+<td class="comment-1" rowspan="18">Line 1260: IF BO=1 THEN LET TOT=TOT+1: LET S$="The button matches those on the shirt": GO SUB 8: PRINT : LET S$="from which one has been torn": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7709,7 +7794,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88c7"></span>88C7</td>
 <td class="instruction">DEFB $04,$F1,$4B,$00,$F1,$54,$4D,$50</td>
-<td class="comment-1" rowspan="10">Line 1265.</td>
+<td class="comment-1" rowspan="10">Line 1265: LET TMP=TOT: IF TOT&lt;&gt;0 THEN GO SUB 2300: GO SUB 7000: GO SUB 2: PRINT AT 21,0;.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7760,7 +7845,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8916"></span>8916</td>
 <td class="instruction">DEFB $04,$F6,$89,$00,$FA,$44,$4F,$3D</td>
-<td class="comment-1" rowspan="18">Line 1270.</td>
+<td class="comment-1" rowspan="18">Line 1270: IF DO=1 THEN LET TOT=TOT+1: LET S$="He possesses 9mm cartridges from the same batch as the": GO SUB 8: PRINT : LET S$="case found. ": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7851,7 +7936,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89a3"></span>89A3</td>
 <td class="instruction">DEFB $05,$00,$8A,$00,$FA,$41,$52,$3D</td>
-<td class="comment-1" rowspan="18">Line 1280.</td>
+<td class="comment-1" rowspan="18">Line 1280: IF AR=1 THEN LET TOT=TOT+1: LET S$="He carried out his military service in": GO SUB 8: PRINT : LET S$="the 92 IR of CLERMONT-FERRAND": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7942,7 +8027,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a31"></span>8A31</td>
 <td class="instruction">DEFB $05,$0A,$19,$00,$FA,$54,$4F,$54</td>
-<td class="comment-1" rowspan="4">Line 1290.</td>
+<td class="comment-1" rowspan="4">Line 1290: IF TOT&gt;2 THEN LET GA=1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7963,7 +8048,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a4e"></span>8A4E</td>
 <td class="instruction">DEFB $05,$14,$19,$00,$FA,$54,$4F,$54</td>
-<td class="comment-1" rowspan="4">Line 1300.</td>
+<td class="comment-1" rowspan="4">Line 1300: IF TOT=0 THEN GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -7984,7 +8069,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a6b"></span>8A6B</td>
 <td class="instruction">DEFB $05,$19,$15,$00,$FA,$54,$4F,$54</td>
-<td class="comment-1" rowspan="4">Line 1305.</td>
+<td class="comment-1" rowspan="4">Line 1305: IF TOT&gt;TMP THEN GO TO 1320.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8005,7 +8090,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a84"></span>8A84</td>
 <td class="instruction">DEFB $05,$1B,$0C,$00,$EC,$31,$33,$32</td>
-<td class="comment-1" rowspan="2">Line 1307.</td>
+<td class="comment-1" rowspan="2">Line 1307: GO TO 1325.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8016,7 +8101,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a94"></span>8A94</td>
 <td class="instruction">DEFB $05,$1E,$3B,$00,$ED,$32,$0E,$00</td>
-<td class="comment-1" rowspan="8">Line 1310.</td>
+<td class="comment-1" rowspan="8">Line 1310: GO SUB 2: PRINT AT 22,0;: LET S$="OF NO INTEREST": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8057,7 +8142,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8ad3"></span>8AD3</td>
 <td class="instruction">DEFB $05,$28,$0C,$00,$ED,$32,$33,$30</td>
-<td class="comment-1" rowspan="2">Line 1320.</td>
+<td class="comment-1" rowspan="2">Line 1320: GO SUB 2300.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8068,7 +8153,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8ae3"></span>8AE3</td>
 <td class="instruction">DEFB $05,$2D,$2A,$00,$F1,$5A,$3D,$31</td>
-<td class="comment-1" rowspan="6">Line 1325.</td>
+<td class="comment-1" rowspan="6">Line 1325: LET Z=1: GO SUB 25: GO SUB 140: GO TO 60.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8099,7 +8184,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8b11"></span>8B11</td>
 <td class="instruction">DEFB $05,$32,$7B,$00,$ED,$37,$30,$30</td>
-<td class="comment-1" rowspan="16">Line 1330.</td>
+<td class="comment-1" rowspan="16">Line 1330: GO SUB 7000: GO SUB 2: PRINT AT 21,0;: LET S$="Which examination ?": LET R=22: LET T=1: GO SUB 8: GO SUB 9: GO SUB 3.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8180,7 +8265,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8b90"></span>8B90</td>
 <td class="instruction">DEFB $05,$3C,$4E,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="11">Line 1340.</td>
+<td class="comment-1" rowspan="11">Line 1340: LET Z$="UTO": GO SUB 4: LET P0=P: LET Z$="ERA": GO SUB 4: IF P&gt;0 AND P0&gt;0 THEN GO TO 1360.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8236,7 +8321,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8be2"></span>8BE2</td>
 <td class="instruction">DEFB $05,$46,$5E,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="13">Line 1350.</td>
+<td class="comment-1" rowspan="13">Line 1350: LET Z$="RITI": GO SUB 4: LET P0=P: LET Z$="GRAP": GO SUB 4: IF (P&gt;0 OR P0&gt;0) AND EC=1 THEN GO TO 1370.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8302,7 +8387,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8c44"></span>8C44</td>
 <td class="instruction">DEFB $05,$4B,$0C,$00,$EC,$31,$33,$31</td>
-<td class="comment-1" rowspan="2">Line 1355.</td>
+<td class="comment-1" rowspan="2">Line 1355: GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8313,7 +8398,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8c54"></span>8C54</td>
 <td class="instruction">DEFB $05,$50,$E9,$00,$ED,$32,$0E,$00</td>
-<td class="comment-1" rowspan="30">Line 1360.</td>
+<td class="comment-1" rowspan="30">Line 1360: GO SUB 2: PRINT AT 21,0;: LET S$="RESULT OF AUTOPSY:The death of Vera CRUZ was due to the         perforation of the left lung and the heart by a missile         of great calibre fired at point blank range.": GO SUB 8: GO TO 1320.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8464,7 +8549,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8d41"></span>8D41</td>
 <td class="instruction">DEFB $05,$5A,$82,$00,$ED,$37,$30,$30</td>
-<td class="comment-1" rowspan="17">Line 1370.</td>
+<td class="comment-1" rowspan="17">Line 1370: GO SUB 7000: GO SUB 2: PRINT AT 21,0;: LET S$="Whose handwriting ?": GO SUB 8: GO SUB 9: GO SUB 7000: GO SUB 2: PRINT AT 21,0;.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8550,7 +8635,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8dc7"></span>8DC7</td>
 <td class="instruction">DEFB $05,$64,$A3,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="21">Line 1380.</td>
+<td class="comment-1" rowspan="21">Line 1380: LET Z$="GIL": GO SUB 4: IF P&gt;0 AND GI=1 THEN LET GR=1: LET S$="The handwriting of Gilles BLANC matches that                    on the letter.": GO SUB 8: GO TO 1320.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8656,7 +8741,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8e6e"></span>8E6E</td>
 <td class="instruction">DEFB $05,$6E,$91,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="19">Line 1390.</td>
+<td class="comment-1" rowspan="19">Line 1390: LET Z$="ERA": GO SUB 4: IF P&gt;0 THEN LET S$="The handwriting of Vera CRUZ does not match                     that on the letter.": GO SUB 8: GO TO 1320.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8752,7 +8837,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8f03"></span>8F03</td>
 <td class="instruction">DEFB $05,$73,$0C,$00,$EC,$31,$33,$31</td>
-<td class="comment-1" rowspan="2">Line 1395.</td>
+<td class="comment-1" rowspan="2">Line 1395: GO TO 1310.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8763,7 +8848,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8f13"></span>8F13</td>
 <td class="instruction">DEFB $05,$78,$9A,$00,$ED,$37,$30,$30</td>
-<td class="comment-1" rowspan="20">Line 1400.</td>
+<td class="comment-1" rowspan="20">Line 1400: GO SUB 7000: GO SUB 2: PRINT AT 21,0;: LET S$="Who do you suspect ?": GO SUB 8: LET R=22: LET T=1: GO SUB 9: GO SUB 7000: GO SUB 2: PRINT AT 21,0;.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8864,7 +8949,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8fb1"></span>8FB1</td>
 <td class="instruction">DEFB $05,$82,$42,$00,$F1,$5A,$24,$3D</td>
-<td class="comment-1" rowspan="9">Line 1410.</td>
+<td class="comment-1" rowspan="9">Line 1410: LET Z$="IPPE": GO SUB 4: IF P&gt;0 AND GA=1 AND PH1=1 THEN GO TO 1430.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -8910,7 +8995,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8ff7"></span>8FF7</td>
 <td class="instruction">DEFB $05,$8C,$99,$00,$F1,$53,$24,$3D</td>
-<td class="comment-1" rowspan="20">Line 1420.</td>
+<td class="comment-1" rowspan="20">Line 1420: LET S$="YOU LACK CERTAIN ELEMENTS TO SUPPORT YOUR SUSPICIONS.": GO SUB 8: PRINT : LET s$="A MISCARRIAGE OF JUSTICE WOULD BE INADMISSIBLE": GO SUB 8: GO TO 1320.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9011,7 +9096,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9094"></span>9094</td>
 <td class="instruction">DEFB $05,$96,$6D,$00,$F1,$53,$24,$3D</td>
-<td class="comment-1" rowspan="15">Line 1430.</td>
+<td class="comment-1" rowspan="15">Line 1430: LET S$="BRAVO! It was Philippe BLANC who cold-bloodedly": GO SUB 8: PRINT : LET s$="assassinated Vera.": GO SUB 8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9087,7 +9172,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9105"></span>9105</td>
 <td class="instruction">DEFB $05,$9B,$35,$00,$ED,$32,$33,$30</td>
-<td class="comment-1" rowspan="8">Line 1435.</td>
+<td class="comment-1" rowspan="8">Line 1435: GO SUB 2300: GO SUB 7000: GO SUB 2: PRINT AT 21,0;.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9128,7 +9213,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="913e"></span>913E</td>
 <td class="instruction">DEFB $05,$A0,$F9,$00,$F1,$53,$24,$3D</td>
-<td class="comment-1" rowspan="32">Line 1440.</td>
+<td class="comment-1" rowspan="32">Line 1440: LET S$="Your relentless pursuit of the villain merits my congratulationsI hope that this investigation will give you the desire to      follow others.  Goodbye for now...      Gilles BLANCON.": GO SUB 8: GO SUB 2200: PAUSE 100: PAUSE 0: GO TO 1325.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9289,7 +9374,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="923b"></span>923B</td>
 <td class="instruction">DEFB $05,$AA,$52,$00,$E4,$34,$0E,$00</td>
-<td class="comment-1" rowspan="11">Line 1450.</td>
+<td class="comment-1" rowspan="11">Line 1450: DATA 4,"SEAT 6151 SZ 42","BLANCON GILLES","GENDARMERIE","ST-JUST-ST-RAMBERT 42".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9345,7 +9430,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9291"></span>9291</td>
 <td class="instruction">DEFB $05,$B4,$4B,$00,$20,$E4,$34,$0E</td>
-<td class="comment-1" rowspan="10">Line 1460.</td>
+<td class="comment-1" rowspan="10">Line 1460: DATA 4,"BMW 9111 CD 69","BLANC PHILIPPE","32 TERREAUX SQUARE","LYON 69".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9396,7 +9481,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="92e0"></span>92E0</td>
 <td class="instruction">DEFB $05,$BE,$5E,$00,$E4,$34,$0E,$00</td>
-<td class="comment-1" rowspan="13">Line 1470.</td>
+<td class="comment-1" rowspan="13">Line 1470: DATA 4,"ABDOULAH HOCINE","SENTENCED 3/1/80 TO TWO","YEARS IMPRISONMENT FOR","DRUG PUSHING.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9462,7 +9547,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9342"></span>9342</td>
 <td class="instruction">DEFB $05,$C8,$E4,$00,$E4,$39,$0E,$00</td>
-<td class="comment-1" rowspan="29">Line 1480.</td>
+<td class="comment-1" rowspan="29">Line 1480: DATA 9,"ZIEGLER PHILIBERT","SENTENCED 9/9/82 TO TWO","YEARS IMPRISONMENT FOR","POSSESSION OF ARMS OF","4TH CATEGORY AND ADMITT","ED ASSAULT AND BATTERY","(AFF HANDLED BY GIE","ST-GALMIER 42). IMPRISON","ED NEAR ST-PAUL LYON.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9608,7 +9693,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="942a"></span>942A</td>
 <td class="instruction">DEFB $05,$D2,$8E,$00,$E4,$36,$0E,$00</td>
-<td class="comment-1" rowspan="19">Line 1490.</td>
+<td class="comment-1" rowspan="19">Line 1490: DATA 6,"KOWALSKI STANISLAS","NO PREVIOUS CONVICTION.","WAS SUSPECTED OF HOUSE-","BREAKING IN 1983","(CASE HANDLED BY GIE","MONTBRISON 42).".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9704,7 +9789,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="94bc"></span>94BC</td>
 <td class="instruction">DEFB $05,$DC,$8A,$00,$E4,$31,$31,$0E</td>
-<td class="comment-1" rowspan="18">Line 1500.</td>
+<td class="comment-1" rowspan="18">Line 1500: DATA 11,"LAFEUILLE Nadine","born 1/2/56 in VALENCE (26)","residing at 2 Balay Street in","ST-ETIENNE","","...I'm a childhood friend of".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9795,7 +9880,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="954a"></span>954A</td>
 <td class="instruction">DEFB $05,$E6,$91,$00,$E4,$22,$56,$65</td>
-<td class="comment-1" rowspan="19">Line 1510.</td>
+<td class="comment-1" rowspan="19">Line 1510: DATA "Vera CRUZ. I met her the day","before her death. She said she","knew too much about a nasty","business and was afraid of a","certain 'gypsy'.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -9891,7 +9976,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="95df"></span>95DF</td>
 <td class="instruction">DEFB $05,$F0,$C1,$00,$E4,$38,$0E,$00</td>
-<td class="comment-1" rowspan="25">Line 1520.</td>
+<td class="comment-1" rowspan="25">Line 1520: DATA 8,"PISTOL MAC 50 No G56743","STOLEN ON 11/1/85 FROM","THE BARRACKS OF GUNSMITH","92 IR CLERMONT-FERRAND","63 WITH A BATCH OF","AMMUNITION 9mm TE9F3-79","(AFF HANDLED BY GIE","CLERMONT)".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -10017,7 +10102,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="96a4"></span>96A4</td>
 <td class="instruction">DEFB $05,$FA,$28,$01,$20,$E4,$31,$32</td>
-<td class="comment-1" rowspan="38">Line 1530.</td>
+<td class="comment-1" rowspan="38">Line 1530: DATA 12,"CONC. THEFT OF MAC 50 NO","G56743 - UNPRODUCTIVE","ENQUIRY. A BMW CAR,","REGISTRATION ENDING IN","'CD 69', HAD BEEN SEEN","ON THE SITE. NO FURTHER","ACCURATE INFORMATION.","TAKING INTO ACCOUNT","THE KNOWLEDGE OF THESE","PLACES THE SUSPECT IS","PROBABLY AN EX-SOLDIER","OF THE 92 IR.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -10208,7 +10293,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="97d0"></span>97D0</td>
 <td class="instruction">DEFB $06,$04,$BB,$00,$E4,$38,$0E,$00</td>
-<td class="comment-1" rowspan="24">Line 1540.</td>
+<td class="comment-1" rowspan="24">Line 1540: DATA 8,"BLANC GILLES","SENTENCED IN 1981 TO TWO","YEARS IMPRISONMENT FOR","RECEIVING STOLEN JEWELS,","SUSPECTED OF PARTICIPA-","TION IN 2 BANK HOLD-UPS","(AFF HANDLED BY CIAT","LYON).".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -10329,7 +10414,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="988f"></span>988F</td>
 <td class="instruction">DEFB $06,$0E,$62,$00,$E4,$34,$0E,$00</td>
-<td class="comment-1" rowspan="13">Line 1550.</td>
+<td class="comment-1" rowspan="13">Line 1550: DATA 4,"BLANC PHILIPPE","NO PREVIOUS CONVICTION,","SEE BDRJ - MADE THE","SUBJECT OF AN ENQUIRY".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -10395,7 +10480,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="98f5"></span>98F5</td>
 <td class="instruction">DEFB $06,$18,$3C,$01,$E4,$31,$34,$0E</td>
-<td class="comment-1" rowspan="40">Line 1560.</td>
+<td class="comment-1" rowspan="40">Line 1560: DATA 14,"THE OFFENCE OF RECEIVING","STOLEN JEWELS WAS COMMIT","TED BY BLANC GILLES ON","22/6/81. IT WAS PROVEN","THAT HIS ONLY INTEREST","WAS IN JEWELS, WHICH HE","SOLD OFF IN SWITZERLAND","THROUGH A LINE OF CON","TACTS WHICH NO ONE HAS","BEEN ABLE TO BREAK. ONE","OF THE RUNNERS HAD THE","NICKNAME 'STAN'. IT IS".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -10596,7 +10681,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9a35"></span>9A35</td>
 <td class="instruction">DEFB $06,$22,$2D,$00,$E4,$22,$54,$48</td>
-<td class="comment-1" rowspan="7">Line 1570.</td>
+<td class="comment-1" rowspan="7">Line 1570: DATA "THOUGHT THAT THEY ALWAYS","WORK TOGETHER.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -10632,7 +10717,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9a66"></span>9A66</td>
 <td class="instruction">DEFB $06,$2C,$E4,$00,$E4,$31,$34,$0E</td>
-<td class="comment-1" rowspan="29">Line 1580.</td>
+<td class="comment-1" rowspan="29">Line 1580: DATA 14,"KOWALSKI STANISLAS WAS","APPREHENDED THROUGH OUR","COMBINED ACTION 30/2/83","FOLLOWING THE BURGLARY","OF A LARGE HOUSE.","RELEASED THROUGH LACK OF","EVIDENCE THE STOLEN","JEWELS WERE DISPOSED OF","BEFORE HIS ARREST.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -10778,7 +10863,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9b4e"></span>9B4E</td>
 <td class="instruction">DEFB $06,$36,$7F,$00,$E4,$22,$53,$45</td>
-<td class="comment-1" rowspan="17">Line 1590.</td>
+<td class="comment-1" rowspan="17">Line 1590: DATA "SEEMS ONLY TO BE INTERES","TED IN VALUABLE JEWELS.","CONSIDERED TO BE A VERY","GOOD SAFE CRACKER IN THE","DISTRICT OF LYON.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -10864,7 +10949,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9bd1"></span>9BD1</td>
 <td class="instruction">DEFB $06,$40,$DA,$00,$20,$E4,$31,$34</td>
-<td class="comment-1" rowspan="28">Line 1600.</td>
+<td class="comment-1" rowspan="28">Line 1600: DATA 14,"DUPLAT Simone","born 21/4/51 ST-ETIENNE","caretaker for the FOREZ Residen","ce,Bergson Street,ST-ETIENNE.","","...I returned home at about","11.00pm. In the hall I passed","two men who ran down the stairs".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -11005,7 +11090,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9caf"></span>9CAF</td>
 <td class="instruction">DEFB $06,$4A,$B5,$00,$20,$E4,$22,$61</td>
-<td class="comment-1" rowspan="24">Line 1610.</td>
+<td class="comment-1" rowspan="24">Line 1610: DATA "and got into a BMW. The first","registration numbers were 9111.","One of the men was dark haired","and had a thick moustache. I","couldn't see the other one very","well at all.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -11126,7 +11211,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d68"></span>9D68</td>
 <td class="instruction">DEFB $06,$54,$17,$01,$E4,$31,$34,$0E</td>
-<td class="comment-1" rowspan="36">Line 1620.</td>
+<td class="comment-1" rowspan="36">Line 1620: DATA 14,"MARTIN Nestor - born 30/2/37","LYON. Lives at the FOREZ","Residence, Bergson Street,","ST-ETIENNE","","...I am the next door neighbour","of Miss Cruz, but I don't know","her very well. On the 5/10/85","towards 10.30pm I heard banging","coming from her appartment but".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -11307,7 +11392,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e83"></span>9E83</td>
 <td class="instruction">DEFB $06,$5E,$79,$00,$20,$E4,$22,$61</td>
-<td class="comment-1" rowspan="16">Line 1630.</td>
+<td class="comment-1" rowspan="16">Line 1630: DATA "at the time I didn't realise","that it was the sound of a gun","shot. I can recall having heard","the nickname Phil.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -11388,7 +11473,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f00"></span>9F00</td>
 <td class="instruction">DEFB $06,$68,$E2,$00,$E4,$31,$35,$0E</td>
-<td class="comment-1" rowspan="29">Line 1640.</td>
+<td class="comment-1" rowspan="29">Line 1640: DATA 15,"DELROCHE Hubert - born 21/4/30","in LYON - jeweller - residing","People Square in ST-ETIENNE.","","...I used to be with Miss Vera","rather frequently, but since the","murder of my wife I've not seen","her anymore.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -11534,7 +11619,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fe6"></span>9FE6</td>
 <td class="instruction">DEFB $06,$72,$D2,$00,$E4,$22,$2E,$2E</td>
-<td class="comment-1" rowspan="27">Line 1650.</td>
+<td class="comment-1" rowspan="27">Line 1650: DATA "...I was attacked myself on","2/10/85 by 3 men, one of whom","killed my wife who was trying to","call for help. The criminals","took flight. The Police station","in ST-ETIENNE is dealing with","this affair.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -11670,7 +11755,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0bc"></span>A0BC</td>
 <td class="instruction">DEFB $06,$7C,$DF,$00,$E4,$31,$33,$0E</td>
-<td class="comment-1" rowspan="29">Line 1660.</td>
+<td class="comment-1" rowspan="29">Line 1660: DATA 13,"THE HOLD-UP OF DELROCHE","JEWELLERS HAS NOT BEEN","SOLVED AT PRESENT.","MURDERER OF Mme DEL-","ROCHE ANSWERS TO THE","NICKNAME PHIL. A 9MM","CARTRIDGE CASE MARKED","TE 9 F 3-79 WAS FOUND.","THE MASKED CRIMINALS".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -11816,7 +11901,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a19f"></span>A19F</td>
 <td class="instruction">DEFB $06,$86,$54,$00,$E4,$22,$45,$53</td>
-<td class="comment-1" rowspan="11">Line 1670.</td>
+<td class="comment-1" rowspan="11">Line 1670: DATA "ESCAPED IN A BMW. THE","PERPETRATORS WERE WELL","INFORMED ABOUT THE","JEWELLERS.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -11872,7 +11957,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1f7"></span>A1F7</td>
 <td class="instruction">DEFB $06,$90,$FE,$00,$E4,$31,$34,$0E</td>
-<td class="comment-1" rowspan="33">Line 1680.</td>
+<td class="comment-1" rowspan="33">Line 1680: DATA 14,"ZIEGLER Philibert - born 17/8/59","in LYON - residing at 51 Carnot","Square in ST-ETIENNE","- unemployed.","","...I knew Vera as a friend. I","know that she made her living by","prostitution. She was never my","protegee even if from time to ".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -12038,7 +12123,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a2f9"></span>A2F9</td>
 <td class="instruction">DEFB $06,$9A,$73,$00,$E4,$22,$74,$69</td>
-<td class="comment-1" rowspan="15">Line 1690.</td>
+<td class="comment-1" rowspan="15">Line 1690: DATA "time she gave me a little money.","","...I know nothing about her","death and I have nothing more to","declare.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -12114,7 +12199,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a370"></span>A370</td>
 <td class="instruction">DEFB $06,$A4,$FF,$00,$E4,$31,$35,$0E</td>
-<td class="comment-1" rowspan="33">Line 1700.</td>
+<td class="comment-1" rowspan="33">Line 1700: DATA 15,"ABDOULAH HOCINE","Born 23/4/55 in MEKNES(Morrocco)","- no fixed abode; UNEMPLOYED.","","...I admit that I supplied Vera","with a little heroin but if you","forget that I can perhaps give","you some information.","","...She was a prostitute of".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -12280,7 +12365,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a473"></span>A473</td>
 <td class="instruction">DEFB $06,$AE,$A0,$00,$20,$E4,$22,$14</td>
-<td class="comment-1" rowspan="21">Line 1710.</td>
+<td class="comment-1" rowspan="21">Line 1710: DATA "Philibert ZIEGLER who nobody","has seen since Vera's death.","It appears he is afraid of being","killed by someone called Blanc.","I don't know any more.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -12386,7 +12471,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a517"></span>A517</td>
 <td class="instruction">DEFB $06,$B8,$EB,$00,$E4,$31,$30,$0E</td>
-<td class="comment-1" rowspan="30">Line 1720.</td>
+<td class="comment-1" rowspan="30">Line 1720: DATA 10,"ON THE 08/06/82 OUR","ORGANISATION ARRESTED","ZIEGLER PHILIBERT WHO","HAD BEATEN A CLIENT OF","PROSTITUTE EVA DELARUE","WHO WOULDN'T PAY.","BECAUSE OF INSUFFICIENT","EVIDENCE ZIEGLER COULD","NOT BE CHARGED WITH ","PIMPING.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -12537,7 +12622,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a606"></span>A606</td>
 <td class="instruction">DEFB $06,$C2,$D4,$00,$E4,$31,$34,$0E</td>
-<td class="comment-1" rowspan="27">Line 1730.</td>
+<td class="comment-1" rowspan="27">Line 1730: DATA 14,"DELARUE Eva - born 23/1/57 in","PARIS - unemployed - residing","110 cours Fauriel, ST-ETIENNE.","","...Vera didn't commit suicide.","...I have heard locally that she","knew too much about a burglary,".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -12673,7 +12758,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6de"></span>A6DE</td>
 <td class="instruction">DEFB $06,$CC,$C5,$00,$E4,$22,$61,$6E</td>
-<td class="comment-1" rowspan="26">Line 1740.</td>
+<td class="comment-1" rowspan="26">Line 1740: DATA "and that she had a jeweller","among her customers, a Mr","Hubert DELROCHE of St Etienne","and that it was his property","which was broken into recently;","draw your own conclusions from","that.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -12804,7 +12889,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a7a7"></span>A7A7</td>
 <td class="instruction">DEFB $06,$D6,$18,$00,$20,$E4,$31,$0E</td>
-<td class="comment-1" rowspan="4">Line 1750.</td>
+<td class="comment-1" rowspan="4">Line 1750: DATA 1,"DELARUE EVA".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -12825,7 +12910,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a7c3"></span>A7C3</td>
 <td class="instruction">DEFB $06,$E0,$87,$00,$E4,$35,$0E,$00</td>
-<td class="comment-1" rowspan="18">Line 1760.</td>
+<td class="comment-1" rowspan="18">Line 1760: DATA 5,"NOTORIOUS PROSTITUTE","APPREHENDED MANY TIMES","FOR SOLICITING ON PUBLIC","STREETS. HAS NEVER GIVEN","THE NAME OF HER PIMP.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -12916,7 +13001,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a84e"></span>A84E</td>
 <td class="instruction">DEFB $06,$EA,$15,$00,$E4,$31,$0E,$00</td>
-<td class="comment-1" rowspan="4">Line 1770.</td>
+<td class="comment-1" rowspan="4">Line 1770: DATA 1,"VERA CRUZ".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -12937,7 +13022,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a867"></span>A867</td>
 <td class="instruction">DEFB $06,$F4,$B5,$00,$E4,$39,$0E,$00</td>
-<td class="comment-1" rowspan="24">Line 1780.</td>
+<td class="comment-1" rowspan="24">Line 1780: DATA 9,"BLANC PHILIPPE","BORN 21/7/62 CLERMONT 63","","WANTED FOR ATTEMPTED","HOMICIDE OF BRIGADIER","LEROUX 12/4/84 (DEALT","WITH BY CIAT PARIS).","VERY DANGEROUS","INDIVIDUAL.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -13058,7 +13143,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a920"></span>A920</td>
 <td class="instruction">DEFB $06,$FE,$CC,$00,$E4,$38,$0E,$00</td>
-<td class="comment-1" rowspan="26">Line 1790.</td>
+<td class="comment-1" rowspan="26">Line 1790: DATA 8,"WHILE ON NIGHT PATROL ON","12/4/84 BRIGADIER LEROUX","WAS SERIOUSLY INJURED BY","A HIT AND RUN DRIVER.","IT WAS ESTABLISHED WITH-","OUT DOUBT THAT IT HAD TO","BE BLANC PHILIPPE","- RESEARCH -.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -13189,7 +13274,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9f0"></span>A9F0</td>
 <td class="instruction">DEFB $07,$08,$B0,$00,$E4,$38,$0E,$00</td>
-<td class="comment-1" rowspan="23">Line 1800.</td>
+<td class="comment-1" rowspan="23">Line 1800: DATA 8,"DURING HIS IMPRISONMENT","ZIEGLER PHILIBERT HAD","FOR HIS CELL MATES LERAT","GEORGES AND BLANC GILLES","","ADDRESS GIVEN ON RELEASE","- CARNOT SQUARE,","ST-ETIENNE.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -13305,7 +13390,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aaa4"></span>AAA4</td>
 <td class="instruction">DEFB $07,$12,$FB,$00,$20,$E4,$31,$34</td>
-<td class="comment-1" rowspan="32">Line 1810.</td>
+<td class="comment-1" rowspan="32">Line 1810: DATA 14,"BLANC Gilles - born 2/11/60 in","LYON (69). - no fixed abode.","","...I had no part in this","business. I have never set foot","inside Vera's home and I haven't","got a BMW.","...Furthermore on 5/10/85 I","spent the whole evening playing".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -13466,7 +13551,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aba3"></span>ABA3</td>
 <td class="instruction">DEFB $07,$1C,$94,$00,$E4,$22,$63,$61</td>
-<td class="comment-1" rowspan="19">Line 1820.</td>
+<td class="comment-1" rowspan="19">Line 1820: DATA "cards at the home of a friend;","Stanislas KOWALSKI, who lives at","310 bis cours, E.Zola in","VILLEURBANNE 69.","...I have nothing more to say.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -13562,7 +13647,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ac3b"></span>AC3B</td>
 <td class="instruction">DEFB $07,$26,$F2,$00,$E4,$31,$31,$0E</td>
-<td class="comment-1" rowspan="31">Line 1830.</td>
+<td class="comment-1" rowspan="31">Line 1830: DATA 11,"BLANC Philippe - born 21/7/62","in CLERMONT-FERRAND (63)","- residing 32 Terreaux Square,","LYON 69","","...I have nothing to gain from","Vera Cruz's death, I don't even","know her. I therefore have","nothing more to say, so long".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -13718,7 +13803,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ad31"></span>AD31</td>
 <td class="instruction">DEFB $07,$30,$2A,$00,$E4,$22,$61,$73</td>
-<td class="comment-1" rowspan="6">Line 1840.</td>
+<td class="comment-1" rowspan="6">Line 1840: DATA "as you have no more facts than","that.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -13749,7 +13834,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ad5f"></span>AD5F</td>
 <td class="instruction">DEFB $07,$3A,$E8,$00,$E4,$31,$32,$0E</td>
-<td class="comment-1" rowspan="30">Line 1850.</td>
+<td class="comment-1" rowspan="30">Line 1850: DATA 12,"KOWALSKI Stanislas - born","14/12/52 WARSAW (Poland).","- residing 310 bis cours, ","E. Zola, VILLEURBANNE 69","","...I assure you I have nothing","to do with the death of Vera","Cruz. Besides, I didn't even","know her.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -13900,7 +13985,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ae4b"></span>AE4B</td>
 <td class="instruction">DEFB $07,$44,$5C,$00,$E4,$22,$2E,$2E</td>
-<td class="comment-1" rowspan="12">Line 1860.</td>
+<td class="comment-1" rowspan="12">Line 1860: DATA "...On 5/10/85 I played cards at","my residence all night, with my","friend Gilles BLANC.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -13961,7 +14046,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aeab"></span>AEAB</td>
 <td class="instruction">DEFB $07,$4E,$01,$01,$E4,$31,$34,$0E</td>
-<td class="comment-1" rowspan="33">Line 1870.</td>
+<td class="comment-1" rowspan="33">Line 1870: DATA 14,"KOWALSKI STANISLAS","","...As you have arrested Philippe","I admit I took part in the","burglary of the Delroche","jewellers, together with the","Blanc brothers. It was Philippe","who used the gun. I know nothing","about Vera's death except the".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -14127,7 +14212,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="afb0"></span>AFB0</td>
 <td class="instruction">DEFB $07,$58,$9B,$00,$E4,$22,$42,$6C</td>
-<td class="comment-1" rowspan="20">Line 1880.</td>
+<td class="comment-1" rowspan="20">Line 1880: DATA "Blanc brothers went to her house","on the 5/10/85. I don't know","what went on down there. It was","Gilles who asked me to provide","him with an alibi.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -14228,7 +14313,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b04f"></span>B04F</td>
 <td class="instruction">DEFB $07,$62,$E9,$00,$E4,$31,$36,$0E</td>
-<td class="comment-1" rowspan="30">Line 1890.</td>
+<td class="comment-1" rowspan="30">Line 1890: DATA 16,"ZIEGLER PHILIBERT","","...I admit to being Vera's pimp.","She had information on the","Delroche Jewellers courtesy of","some pillow talk and she told me","about it. Knowing Gilles Blanc I","proposed the idea but I didn't".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -14379,7 +14464,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b13c"></span>B13C</td>
 <td class="instruction">DEFB $07,$6C,$E4,$00,$E4,$22,$70,$61</td>
-<td class="comment-1" rowspan="29">Line 1900.</td>
+<td class="comment-1" rowspan="29">Line 1900: DATA "participate in the burglary and","that went wrong when Philippe","killed Mme Delroche. When Vera","found out she phoned me and","threatened to tell everything to","the cops. I therefore warned","Gilles, but I don't know what".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -14525,7 +14610,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b224"></span>B224</td>
 <td class="instruction">DEFB $07,$76,$19,$00,$E4,$22,$68,$61</td>
-<td class="comment-1" rowspan="4">Line 1910.</td>
+<td class="comment-1" rowspan="4">Line 1910: DATA "happened at her home.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -14546,7 +14631,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b241"></span>B241</td>
 <td class="instruction">DEFB $07,$80,$DD,$00,$20,$E4,$31,$36</td>
-<td class="comment-1" rowspan="29">Line 1920.</td>
+<td class="comment-1" rowspan="29">Line 1920: DATA 16,"BLANC GILLES","","...I admit that I took part in","the burglary of the Delroche","Jewellers but I don't know who","used the gun, not me in any case","-I was with my brother Philippe","and Stanislas Kowalski.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -14692,7 +14777,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b322"></span>B322</td>
 <td class="instruction">DEFB $07,$8A,$ED,$00,$20,$E4,$22,$2E</td>
-<td class="comment-1" rowspan="31">Line 1930.</td>
+<td class="comment-1" rowspan="31">Line 1930: DATA "...When Gypsy told me that Vera","wanted to inform the cops I went","to her place with my brother to","reason with her. She was very","understanding and when we left","she was still alive.","...In my opinion she committed","suicide.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -14848,7 +14933,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b413"></span>B413</td>
 <td class="instruction">DEFB $07,$94,$F4,$00,$E4,$31,$36,$0E</td>
-<td class="comment-1" rowspan="31">Line 1940.</td>
+<td class="comment-1" rowspan="31">Line 1940: DATA 16,"BLANC PHILIPPE","","It was I who fired the Mac 50 in","the jewellers which I stole from","the 92 IR.","...When my brother told me that","Vera wanted to turn us in we","went to her house. Gilles wanted","only to scare her but I pre-".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15004,7 +15089,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b50b"></span>B50B</td>
 <td class="instruction">DEFB $07,$9E,$E5,$00,$E4,$22,$66,$65</td>
-<td class="comment-1" rowspan="30">Line 1950.</td>
+<td class="comment-1" rowspan="30">Line 1950: DATA "ferred to eliminate her .","I shot her at point blank range;","she clung to my shirt ripping it","It was then that Gilles had the","idea of making it look like a","suicide. So he wrote the letter","and I left the gun on site.".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15155,13 +15240,13 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5f4"></span>B5F4</td>
 <td class="instruction">DEFB $07,$D0,$02,$00,$EA,$0D</td>
-<td class="comment-1" rowspan="1">Line 2000.</td>
+<td class="comment-1" rowspan="1">Line 2000: REM.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5fa"></span>B5FA</td>
 <td class="instruction">DEFB $07,$DA,$42,$01,$F1,$53,$24,$3D</td>
-<td class="comment-1" rowspan="41">Line 2010.</td>
+<td class="comment-1" rowspan="41">Line 2010: LET S$="": LET ZO=0: LET GA=0: LET PH1=0: LET AR=0: LET I=0: LET ID=0: LET NA=0: LET HU=0: LET MA=0: LET DU=0: LET ZI=0: LET PH=0: LET ZI1=0: LET ME=0: LET DE=0: LET GI=0: LET KO1=0: LET GI1=0: LET P1=0: LET OG=0: LET DO=0: LET BO=0: LET RO=0: LET EC=0: LET KO=0: LET GR=0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15367,7 +15452,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b740"></span>B740</td>
 <td class="instruction">DEFB $07,$E4,$2F,$00,$F4,$32,$33,$36</td>
-<td class="comment-1" rowspan="7">Line 2020.</td>
+<td class="comment-1" rowspan="7">Line 2020: POKE 23624,BIN 00111000: INK 0: BRIGHT 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15403,7 +15488,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b773"></span>B773</td>
 <td class="instruction">DEFB $07,$EE,$1A,$00,$F1,$57,$24,$3D</td>
-<td class="comment-1" rowspan="4">Line 2030.</td>
+<td class="comment-1" rowspan="4">Line 2030: LET W$="DEST GIE ST-ETIENNE".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15421,10 +15506,20 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="instruction">DEFB $45,$4E,$4E,$45,$22,$0D</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b791"></span>
+<div class="comments">
+<div class="paragraph">
+Line 2040 POKEs two small routines into <a href="FC00.html">DisableInterrupts</a>, and sets the frame layout from <a href="FB02.html#fb03">DisplayFrame_PerRow</a> to <a href="FB02.html#fb07">DisplayFrame_Row</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b791"></span>B791</td>
 <td class="instruction">DEFB $07,$F8,$C7,$00,$F4,$36,$34,$35</td>
-<td class="comment-1" rowspan="26">Line 2040.</td>
+<td class="comment-1" rowspan="26">Line 2040: POKE 64512,243: POKE 64513,201: POKE 64514,251: POKE 64515,201: POKE 64259,4: POKE 64260,7: POKE 64261,10: POKE 64262,24: POKE 64263,2.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15555,13 +15650,13 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b85c"></span>B85C</td>
 <td class="instruction">DEFB $08,$02,$02,$00,$FE,$0D</td>
-<td class="comment-1" rowspan="1">Line 2050.</td>
+<td class="comment-1" rowspan="1">Line 2050: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b862"></span>B862</td>
 <td class="instruction">DEFB $08,$34,$11,$00,$F1,$54,$24,$3D</td>
-<td class="comment-1" rowspan="3">Line 2100.</td>
+<td class="comment-1" rowspan="3">Line 2100: LET T$=S$: GO SUB 50.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15577,7 +15672,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b877"></span>B877</td>
 <td class="instruction">DEFB $08,$3E,$13,$00,$F1,$52,$3D,$30</td>
-<td class="comment-1" rowspan="3">Line 2110.</td>
+<td class="comment-1" rowspan="3">Line 2110: LET R=0: LET T1=LEN T$.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15593,7 +15688,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b88e"></span>B88E</td>
 <td class="instruction">DEFB $08,$48,$20,$00,$F1,$54,$32,$3D</td>
-<td class="comment-1" rowspan="5">Line 2120.</td>
+<td class="comment-1" rowspan="5">Line 2120: LET T2=R*12+1: IF T2&gt;=T1 THEN RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15619,7 +15714,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b8b2"></span>B8B2</td>
 <td class="instruction">DEFB $08,$52,$1E,$00,$F1,$53,$24,$3D</td>
-<td class="comment-1" rowspan="5">Line 2130.</td>
+<td class="comment-1" rowspan="5">Line 2130: LET S$=""+T$(T2 TO T2+11).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15645,7 +15740,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b8d4"></span>B8D4</td>
 <td class="instruction">DEFB $08,$5C,$38,$00,$F5,$AC,$52,$2B</td>
-<td class="comment-1" rowspan="8">Line 2140.</td>
+<td class="comment-1" rowspan="8">Line 2140: PRINT AT R+2,17;: GO SUB 8: LET R=R+1: GO TO 2120.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15686,7 +15781,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b910"></span>B910</td>
 <td class="instruction">DEFB $08,$98,$19,$00,$EB,$52,$3D,$31</td>
-<td class="comment-1" rowspan="4">Line 2200.</td>
+<td class="comment-1" rowspan="4">Line 2200: FOR R=1 TO 60: NEXT R: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15707,7 +15802,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b92d"></span>B92D</td>
 <td class="instruction">DEFB $08,$FC,$66,$00,$F1,$53,$24,$3D</td>
-<td class="comment-1" rowspan="14">Line 2300.</td>
+<td class="comment-1" rowspan="14">Line 2300: LET S$="NEXT==&gt;": PRINT AT 22,28;: GO SUB 2: GO SUB 8: GO SUB 3: GO SUB 2200: PAUSE 100: PAUSE 0: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15775,10 +15870,25 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="instruction">DEFB $FE,$0D</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b997"></span>
+<div class="comments">
+<div class="paragraph">
+Line 3000 is never used; nothing in the program jumps to it.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/unused.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/unused.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b997"></span>B997</td>
 <td class="instruction">DEFB $0B,$B8,$2F,$00,$EB,$41,$3D,$31</td>
-<td class="comment-1" rowspan="7">Line 3000.</td>
+<td class="comment-1" rowspan="7">Line 3000: FOR A=1 TO 100: BEEP .005,-5: NEXT A: STOP.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -15814,7 +15924,7 @@ Line 2040 POKEs DI/RET and EI/RET into <a href="FC00.html">DisableInterrupts</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b9ca"></span>B9CA</td>
 <td class="instruction">DEFB $1B,$58,$8D,$00,$ED,$32,$0E,$00</td>
-<td class="comment-1" rowspan="19">Line 7000.</td>
+<td class="comment-1" rowspan="19">Line 7000: GO SUB 2: PRINT AT 21,0;" ";: GO SUB 3: RETURN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Sidewalk: Routine at CA6E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Sidewalk: Routine at CA6E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Sidewalk: Routine at CA6E" />
+<meta property="og:description" content="Sidewalk: Routine at CA6E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/asm/CA6E.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/asm/CA6E.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Sidewalk: Routine at CA6E",
+"name": "Sidewalk: Routine at CA6E",
+"description": "Sidewalk: Routine at CA6E. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Sidewalk",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/asm/CA6E.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Adventure game disassemblies",
+"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Sidewalk"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/"
+}
+,{
+"@type": "ListItem",
+"position": 4,
+"name": "Routine at CA6E"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/asm/CA6E.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CA27.html">CA27</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ca6e">Map</a></td>
+<td class="next">
+Next: <a href="CAF7.html">CAF7</a>
+</td>
+</tr>
+</table>
+<div class="description">CA6E: Draw Fighter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="C800.html">GameEntryPoint</a>, <a href="CCB4.html">Enter_Room</a> and <a href="EAA9.html">Update_Fight</a>.
+</div>
+<div class="paragraph">
+Draws the player or the opponent on to the strip at <a href="F200.html#fb40">Buffer_Fighters</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the fighter's state</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Fighter</td>
+<td class="address-2"><span id="ca6e"></span>CA6E</td>
+<td class="instruction">LD BC,$FFF0</td>
+<td class="comment-1" rowspan="1">The opponent's action is 10, so this offset makes it use the ninth entry in <a href="D555.html#d583">Table_Actions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca71"></span>CA71</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CA6E.html#ca7f">Draw_Fighter_FindFrame</a> if this is the opponent.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca74"></span>CA74</td>
+<td class="instruction">CP $10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca76"></span>CA76</td>
+<td class="instruction">JR Z,<a href="CA6E.html#ca7f">Draw_Fighter_FindFrame</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca78"></span>CA78</td>
+<td class="instruction">CP $08</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CA27.html">Draw_LargePlayer</a> if the player is facing the front or the back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca7a"></span>CA7A</td>
+<td class="instruction">JR NC,<a href="CA27.html">Draw_LargePlayer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca7c"></span>CA7C</td>
+<td class="instruction">LD BC,$0000</td>
+<td class="comment-1" rowspan="1">No offset is needed for the player.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Fighter_FindFrame</td>
+<td class="address-2"><span id="ca7f"></span>CA7F</td>
+<td class="instruction">LD HL,$D583</td>
+<td class="comment-1" rowspan="10">Fetch the list of frames for this action into <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca82"></span>CA82</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca83"></span>CA83</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca84"></span>CA84</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca85"></span>CA85</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca87"></span>CA87</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca88"></span>CA88</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca89"></span>CA89</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8a"></span>CA8A</td>
+<td class="instruction">LD H,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8b"></span>CA8B</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8c"></span>CA8C</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="6">Point <span class="register">HL</span> at the entry for the current frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8f"></span>CA8F</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca90"></span>CA90</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca91"></span>CA91</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca92"></span>CA92</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca93"></span>CA93</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca94"></span>CA94</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="5">Fetch the frame address into <span class="register">DE</span>, and its width into <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca95"></span>CA95</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca96"></span>CA96</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca97"></span>CA97</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca98"></span>CA98</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca99"></span>CA99</td>
+<td class="instruction">LD C,$04</td>
+<td class="comment-1" rowspan="3">Write the size to the fighter's state. Every frame is 04 characters high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca9b"></span>CA9B</td>
+<td class="instruction">LD (IX+$04),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca9e"></span>CA9E</td>
+<td class="instruction">LD (IX+$05),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa1"></span>CAA1</td>
+<td class="instruction">LD A,($FF06)</td>
+<td class="comment-1" rowspan="2">Write the row from *<a href="FF00.html#ff06">CurrentRoom_FighterRow</a> to the fighter's state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa4"></span>CAA4</td>
+<td class="instruction">LD (IX+$07),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa7"></span>CAA7</td>
+<td class="instruction">LD L,(IX+$03)</td>
+<td class="comment-1" rowspan="4">Write the column within the backdrop to the fighter's state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caaa"></span>CAAA</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caab"></span>CAAB</td>
+<td class="instruction">SUB $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caad"></span>CAAD</td>
+<td class="instruction">LD (IX+$06),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab0"></span>CAB0</td>
+<td class="instruction">LD A,(IX+$02)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CA6E.html#cacb">Draw_Fighter_Mirrored</a> if the fighter is facing left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab3"></span>CAB3</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab4"></span>CAB4</td>
+<td class="instruction">JP NZ,<a href="CA6E.html#cacb">Draw_Fighter_Mirrored</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cab7"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the frame facing right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab7"></span>CAB7</td>
+<td class="instruction">CALL <a href="CB79.html">Get_StripAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CB79.html">Get_StripAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caba"></span>CABA</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="5">Set a counter for the number of bytes in the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cabb"></span>CABB</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cabc"></span>CABC</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cabd"></span>CABD</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cabe"></span>CABE</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Fighter_Loop</td>
+<td class="address-2"><span id="cabf"></span>CABF</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="7">Mask the byte in the strip, then merge the picture byte with it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac0"></span>CAC0</td>
+<td class="instruction">AND (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac1"></span>CAC1</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac2"></span>CAC2</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac3"></span>CAC3</td>
+<td class="instruction">OR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac4"></span>CAC4</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac5"></span>CAC5</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac6"></span>CAC6</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Move on to the next byte, and jump to <a href="CA6E.html#cabf">Draw_Fighter_Loop</a> until the frame is complete.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac7"></span>CAC7</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac8"></span>CAC8</td>
+<td class="instruction">DJNZ <a href="CA6E.html#cabf">Draw_Fighter_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caca"></span>CACA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cacb"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the frame facing left, starting with its last column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Fighter_Mirrored</td>
+<td class="address-2"><span id="cacb"></span>CACB</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="5">Put the frame address in <span class="register">HL'</span>, and point <span class="register">DE'</span> at <a href="C700.html">Mirror_Table</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cacc"></span>CACC</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cacd"></span>CACD</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cace"></span>CACE</td>
+<td class="instruction">LD DE,$C700</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad1"></span>CAD1</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad2"></span>CAD2</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="5">Find the last column, then call <a href="CB79.html">Get_StripAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad3"></span>CAD3</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad4"></span>CAD4</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad5"></span>CAD5</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad6"></span>CAD6</td>
+<td class="instruction">CALL <a href="CB79.html">Get_StripAddress</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad9"></span>CAD9</td>
+<td class="instruction">LD DE,$FFE0</td>
+<td class="comment-1" rowspan="1">Each column is 20 bytes before the last.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Fighter_MirroredColumn</td>
+<td class="address-2"><span id="cadc"></span>CADC</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="2">Stash the width and the strip address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cadd"></span>CADD</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cade"></span>CADE</td>
+<td class="instruction">LD B,$20</td>
+<td class="comment-1" rowspan="1">Set a counter for the 20 lines in a column.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Fighter_MirroredLine</td>
+<td class="address-2"><span id="cae0"></span>CAE0</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the byte from the strip.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae1"></span>CAE1</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="12">Mask it with the mirror image of the mask, then merge the mirror image of the picture byte with it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae2"></span>CAE2</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae3"></span>CAE3</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae4"></span>CAE4</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae5"></span>CAE5</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae6"></span>CAE6</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae7"></span>CAE7</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae8"></span>CAE8</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae9"></span>CAE9</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caea"></span>CAEA</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caeb"></span>CAEB</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caec"></span>CAEC</td>
+<td class="instruction">EXX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caed"></span>CAED</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Write it back, and jump to <a href="CA6E.html#cae0">Draw_Fighter_MirroredLine</a> until the column is complete.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caee"></span>CAEE</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caef"></span>CAEF</td>
+<td class="instruction">DJNZ <a href="CA6E.html#cae0">Draw_Fighter_MirroredLine</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caf1"></span>CAF1</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Move back a column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caf2"></span>CAF2</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caf3"></span>CAF3</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="2">Restore the width from the stack, and jump to <a href="CA6E.html#cadc">Draw_Fighter_MirroredColumn</a> until the frame is complete.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caf4"></span>CAF4</td>
+<td class="instruction">DJNZ <a href="CA6E.html#cadc">Draw_Fighter_MirroredColumn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caf6"></span>CAF6</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CA27.html">CA27</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ca6e">Map</a></td>
+<td class="next">
+Next: <a href="CAF7.html">CAF7</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Infogrames<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/adventure-games/tree/main/sources/sidewalk/">Source code</a>.</div>
+<div><a href="../dec/asm/51822.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

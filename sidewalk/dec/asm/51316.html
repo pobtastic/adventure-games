@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Sidewalk: Routine at 51316</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Sidewalk: Routine at 51316. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Sidewalk: Routine at 51316" />
+<meta property="og:description" content="Sidewalk: Routine at 51316. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/asm/51316.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/asm/51316.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Sidewalk: Routine at 51316",
+"name": "Sidewalk: Routine at 51316",
+"description": "Sidewalk: Routine at 51316. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Sidewalk",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/asm/51316.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Adventure game disassemblies",
+"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Sidewalk"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/"
+}
+,{
+"@type": "ListItem",
+"position": 4,
+"name": "Routine at 51316"
+,"item": "https://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/asm/51316.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51200.html">51200</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51316">Map</a></td>
+<td class="next">
+Next: <a href="51377.html">51377</a>
+</td>
+</tr>
+</table>
+<div class="description">51316: Unpack Item Picture</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="52134.html">Draw_EnergyMeters</a>, <a href="52300.html">Draw_ItemsPanel</a> and <a href="52367.html">Draw_Item</a>.
+</div>
+<div class="paragraph">
+Unpacks the picture of an item, and works out where to draw it.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Item number (0-12)</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">The item's state (zero if it's held)</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Width in characters</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Height in characters</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Address of the unpacked picture</td>
+</tr>
+<tr>
+<td class="register">H</td>
+<td class="register-desc">Row</td>
+</tr>
+<tr>
+<td class="register">L</td>
+<td class="register-desc">Column</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Unpack_ItemPicture</td>
+<td class="address-2"><span id="51316"></span>51316</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="9">Point <span class="register">IX</span> at the nine-byte record for this item in <a href="53549.html#53681">Table_Items</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51317"></span>51317</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51318"></span>51318</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51319"></span>51319</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51320"></span>51320</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51321"></span>51321</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51322"></span>51322</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51324"></span>51324</td>
+<td class="instruction">LD IX,53681</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51328"></span>51328</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51330"></span>51330</td>
+<td class="instruction">CALL <a href="51377.html">Get_ItemPictureAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51377.html">Get_ItemPictureAddress</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51333"></span>51333</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="4">Fetch the unpacked size into <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51334"></span>51334</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51335"></span>51335</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51336"></span>51336</td>
+<td class="instruction">LD B,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51337"></span>51337</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="3">Unpack the picture to <a href="61952.html#63360">Buffer_Picture</a> using <a href="51577.html">Unpack_Picture</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51338"></span>51338</td>
+<td class="instruction">LD DE,63360</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51341"></span>51341</td>
+<td class="instruction">CALL <a href="51577.html">Unpack_Picture</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51344"></span>51344</td>
+<td class="instruction">LD DE,63360</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the unpacked picture.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51347"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="51393.html">Erase_Item</a>.
+</div>
+<div class="paragraph">
+The parts of the bike are drawn fitted together once the player has the spanner.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Get_ItemPosition</td>
+<td class="address-2"><span id="51347"></span>51347</td>
+<td class="instruction">LD B,(IX+0)</td>
+<td class="comment-1" rowspan="2">Load the width and height into <span class="register">B</span> and <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51350"></span>51350</td>
+<td class="instruction">LD C,(IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51353"></span>51353</td>
+<td class="instruction">LD A,(53707)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="51316.html#51370">Get_ItemPosition_Apart</a> if the player doesn't have the spanner (*<a href="53549.html#53681">53707</a> is non-zero), with the item's state in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51356"></span>51356</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51357"></span>51357</td>
+<td class="instruction">LD A,(IX+8)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51360"></span>51360</td>
+<td class="instruction">JP NZ,<a href="51316.html#51370">Get_ItemPosition_Apart</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51363"></span>51363</td>
+<td class="instruction">LD H,(IX+3)</td>
+<td class="comment-1" rowspan="2">Load the first position into <span class="register">H</span> and <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51366"></span>51366</td>
+<td class="instruction">LD L,(IX+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51369"></span>51369</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="asm-label">Get_ItemPosition_Apart</td>
+<td class="address-2"><span id="51370"></span>51370</td>
+<td class="instruction">LD H,(IX+5)</td>
+<td class="comment-1" rowspan="2">Load the second position into <span class="register">H</span> and <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51373"></span>51373</td>
+<td class="instruction">LD L,(IX+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51376"></span>51376</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51200.html">51200</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51316">Map</a></td>
+<td class="next">
+Next: <a href="51377.html">51377</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Infogrames<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/adventure-games/tree/main/sources/sidewalk/">Source code</a>.</div>
+<div><a href="../../asm/C874.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

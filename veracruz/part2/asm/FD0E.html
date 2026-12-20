@@ -120,85 +120,90 @@ Prints the BASIC string "s$" at the current print position in a 64-column font. 
 <td class="asm-label">PrintString</td>
 <td class="address-2"><span id="fd0e"></span>FD0E</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="FD94.html#fd97">PrintString_HalfFlag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd0f"></span>FD0F</td>
 <td class="instruction">LD ($FD97),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd12"></span>FD12</td>
 <td class="instruction">LD A,$02</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Open channel 02 (the upper screen) using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/1601.html">CHAN_OPEN</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd14"></span>FD14</td>
 <td class="instruction">CALL $1601</td>
-<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fd17"></span>
+<div class="comments">
+<div class="paragraph">
+Find the string. The ROM reads the name of the variable from the address in <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C5D.html">CH_ADD</a>, so point this at the name for a moment.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd17"></span>FD17</td>
 <td class="instruction">LD HL,($5C5D)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Stash *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C5D.html">CH_ADD</a> on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd1a"></span>FD1A</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd1b"></span>FD1B</td>
 <td class="instruction">LD HL,$FD94</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Point <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C5D.html">CH_ADD</a> at <a href="FD94.html">PrintString_VariableName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd1e"></span>FD1E</td>
 <td class="instruction">LD ($5C5D),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd21"></span>FD21</td>
 <td class="instruction">CALL $28B2</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/28B2.html">LOOK-VARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd24"></span>FD24</td>
 <td class="instruction">EX (SP),HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Restore <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C5D.html">CH_ADD</a> from the stack, and leave the address of the variable there instead.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd25"></span>FD25</td>
 <td class="instruction">LD ($5C5D),HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd28"></span>FD28</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Restore the address of the variable from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd29"></span>FD29</td>
-<td class="instruction">JR NC,<a href="FD0E.html#fd2d">PrintString_0</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR NC,<a href="FD0E.html#fd2d">PrintString_Found</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FD0E.html#fd2d">PrintString_Found</a> if the variable was found.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd2b"></span>FD2B</td>
 <td class="instruction">RST $08</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Else stop with the error "Variable not found".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -207,160 +212,178 @@ Prints the BASIC string "s$" at the current print position in a 64-column font. 
 <td class="comment-1" rowspan="1">Error code for the RST 08 above.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_0</td>
+<td class="asm-label">PrintString_Found</td>
 <td class="address-2"><span id="fd2d"></span>FD2D</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4"><span class="register">BC</span>=the length of the string.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd2e"></span>FD2E</td>
 <td class="instruction">LD C,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd2f"></span>FD2F</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd30"></span>FD30</td>
 <td class="instruction">LD B,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd31"></span>FD31</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="FD0E.html#fd4a">PrintString_LastHalf</a> if the string is empty.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd32"></span>FD32</td>
 <td class="instruction">OR C</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd33"></span>FD33</td>
-<td class="instruction">JR Z,<a href="FD0E.html#fd4a">PrintString_4</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="FD0E.html#fd4a">PrintString_LastHalf</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_1</td>
+<td class="routine-comment" colspan="5">
+<span id="fd35"></span>
+<div class="comments">
+<div class="paragraph">
+Print each character of the string.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintString_Loop</td>
 <td class="address-2"><span id="fd35"></span>FD35</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2"><span class="register">A</span>=the next character of the string.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd36"></span>FD36</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd37"></span>FD37</td>
 <td class="instruction">CP $90</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="FD0E.html#fd45">PrintString_NextCharacter</a> to skip the character if its code is 90 or above.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd39"></span>FD39</td>
-<td class="instruction">JR NC,<a href="FD0E.html#fd45">PrintString_3</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR NC,<a href="FD0E.html#fd45">PrintString_NextCharacter</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd3b"></span>FD3B</td>
 <td class="instruction">CP $20</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="FD0E.html#fd42">PrintString_Printable</a> if its code is 20 or above.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd3d"></span>FD3D</td>
-<td class="instruction">JR NC,<a href="FD0E.html#fd42">PrintString_2</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR NC,<a href="FD0E.html#fd42">PrintString_Printable</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd3f"></span>FD3F</td>
 <td class="instruction">RST $10</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Else send the control code straight to the ROM.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd40"></span>FD40</td>
-<td class="instruction">JR <a href="FD0E.html#fd45">PrintString_3</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR <a href="FD0E.html#fd45">PrintString_NextCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FD0E.html#fd45">PrintString_NextCharacter</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_2</td>
+<td class="asm-label">PrintString_Printable</td>
 <td class="address-2"><span id="fd42"></span>FD42</td>
 <td class="instruction">CALL <a href="FD56.html">PrintString_Character</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="FD56.html">PrintString_Character</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_3</td>
+<td class="asm-label">PrintString_NextCharacter</td>
 <td class="address-2"><span id="fd45"></span>FD45</td>
 <td class="instruction">DEC BC</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Decrease the length of the string by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd46"></span>FD46</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump back to <a href="FD0E.html#fd35">PrintString_Loop</a> until the length is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd47"></span>FD47</td>
 <td class="instruction">OR C</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd48"></span>FD48</td>
-<td class="instruction">JR NZ,<a href="FD0E.html#fd35">PrintString_1</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="FD0E.html#fd35">PrintString_Loop</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_4</td>
+<td class="routine-comment" colspan="5">
+<span id="fd4a"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing appears on the screen until both halves of a pair are ready, so print a space to finish off an odd number of characters. After an even number the space is not seen, as it only fills the first half of a new pair.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintString_LastHalf</td>
 <td class="address-2"><span id="fd4a"></span>FD4A</td>
 <td class="instruction">LD A,($FD97)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="FD0E.html#fd55">PrintString_Return</a> if *<a href="FD94.html#fd97">PrintString_HalfFlag</a> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd4d"></span>FD4D</td>
 <td class="instruction">OR A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd4e"></span>FD4E</td>
-<td class="instruction">JR Z,<a href="FD0E.html#fd55">PrintString_5</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="FD0E.html#fd55">PrintString_Return</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd50"></span>FD50</td>
 <td class="instruction">LD A,$20</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Call <a href="FD56.html">PrintString_Character</a> with a space.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fd52"></span>FD52</td>
 <td class="instruction">CALL <a href="FD56.html">PrintString_Character</a></td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label">PrintString_5</td>
+<td class="asm-label">PrintString_Return</td>
 <td class="address-2"><span id="fd55"></span>FD55</td>
 <td class="instruction">RET</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="/adventure-games/sidneyaffair/part1/asm/FC86.html">The Sidney Affair</a></li>
+</ul>
+</div>
+</div>
+</td>
 </tr>
 </table>
 <table class="asm-navigation">
