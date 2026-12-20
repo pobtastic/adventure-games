@@ -10,7 +10,7 @@ OPTIONS += $(HTML_OPTS)
 usage:
 	@echo "Targets:"
 	@echo "  usage                         show this help"
-	@echo "  index                         copy the main index page into the build"
+	@echo "  index                         copy the main index and landing pages into the build"
 	@echo "  aftershock                    build the After Shock disassembly"
 	@echo "  blizzardpass                  build the Blizzard Pass disassembly"
 	@echo "  forestatworldsend             build the Forest At World's End disassembly"
@@ -35,13 +35,20 @@ usage:
 clean:
 	-rm -rf $(BUILDDIR)/*
 
-# Every game also refreshes the main index page.
+# Games in several parts, each with a landing page at sources/<game>/index.html.
+MULTIPART = sidneyaffair theinheritancepanicinlasvegas veracruz
+
+# Every game (and "all") also refreshes the main index and the landing pages.
 aftershock blizzardpass forestatworldsend heroesofkarn hobbit jewelsofbabylon kentilla messagefromandromeda sherlock sidewalk sidneyaffair theinheritancepanicinlasvegas velnorslair veracruz warlord: index
 
 .PHONY: index
 index:
 	mkdir -p $(BUILDDIR)/html/adventure-games
 	cp sources/index.html $(BUILDDIR)/html/adventure-games/index.html
+	for game in $(MULTIPART); do \
+		mkdir -p $(BUILDDIR)/html/adventure-games/$$game && \
+		cp sources/$$game/index.html $(BUILDDIR)/html/adventure-games/$$game/index.html || exit 1; \
+	done
 
 .PHONY: aftershock
 aftershock:
@@ -142,7 +149,6 @@ sidneyaffair:
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/sidneyaffair/part1/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffairpart1.skool sources/sidneyaffair/sidneyaffairpart1.ref
 	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/sidneyaffair/part2 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffairpart2.skool sources/sidneyaffair/sidneyaffairpart2.ref
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/sidneyaffair/part2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffairpart2.skool sources/sidneyaffair/sidneyaffairpart2.ref
-	cp sources/sidneyaffair/index.html $(BUILDDIR)/html/adventure-games/sidneyaffair/index.html
 
 .PHONY: theinheritancepanicinlasvegas
 theinheritancepanicinlasvegas:
@@ -165,7 +171,6 @@ theinheritancepanicinlasvegas:
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart2.skool sources/theinheritancepanicinlasvegas/theinheritancepart2.ref
 	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part3 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart3.skool sources/theinheritancepanicinlasvegas/theinheritancepart3.ref
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part3/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart3.skool sources/theinheritancepanicinlasvegas/theinheritancepart3.ref
-	cp sources/theinheritancepanicinlasvegas/index.html $(BUILDDIR)/html/adventure-games/theinheritancepanicinlasvegas/index.html
 
 .PHONY: velnorslair
 velnorslair:
@@ -190,7 +195,6 @@ veracruz:
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/veracruz/part1/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruzpart1.skool sources/veracruz/veracruzpart1.ref
 	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/veracruz/part2 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruzpart2.skool sources/veracruz/veracruzpart2.ref
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/veracruz/part2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruzpart2.skool sources/veracruz/veracruzpart2.ref
-	cp sources/veracruz/index.html $(BUILDDIR)/html/adventure-games/veracruz/index.html
 
 .PHONY: warlord
 warlord:
@@ -200,6 +204,6 @@ warlord:
 	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/warlord --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/warlord/warlord.skool sources/warlord/warlord.ref
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/warlord/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/warlord/warlord.skool sources/warlord/warlord.ref
 
-all:
+all: index
 	utils/mkhtml.py $(OPTIONS)
 .PHONY: all
