@@ -142,6 +142,7 @@ sidneyaffair:
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/sidneyaffair/part1/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffairpart1.skool sources/sidneyaffair/sidneyaffairpart1.ref
 	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/sidneyaffair/part2 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffairpart2.skool sources/sidneyaffair/sidneyaffairpart2.ref
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/sidneyaffair/part2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffairpart2.skool sources/sidneyaffair/sidneyaffairpart2.ref
+	cp sources/sidneyaffair/index.html $(BUILDDIR)/html/adventure-games/sidneyaffair/index.html
 
 .PHONY: theinheritancepanicinlasvegas
 theinheritancepanicinlasvegas:
@@ -164,6 +165,7 @@ theinheritancepanicinlasvegas:
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart2.skool sources/theinheritancepanicinlasvegas/theinheritancepart2.ref
 	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part3 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart3.skool sources/theinheritancepanicinlasvegas/theinheritancepart3.ref
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part3/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart3.skool sources/theinheritancepanicinlasvegas/theinheritancepart3.ref
+	cp sources/theinheritancepanicinlasvegas/index.html $(BUILDDIR)/html/adventure-games/theinheritancepanicinlasvegas/index.html
 
 .PHONY: velnorslair
 velnorslair:
@@ -188,6 +190,7 @@ veracruz:
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/veracruz/part1/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruzpart1.skool sources/veracruz/veracruzpart1.ref
 	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/veracruz/part2 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruzpart2.skool sources/veracruz/veracruzpart2.ref
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/veracruz/part2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruzpart2.skool sources/veracruz/veracruzpart2.ref
+	cp sources/veracruz/index.html $(BUILDDIR)/html/adventure-games/veracruz/index.html
 
 .PHONY: warlord
 warlord:
