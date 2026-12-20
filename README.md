@@ -71,21 +71,23 @@ Browse the latest release:
 * [Sidewalk disassembly](https://pobtastic.github.io/adventure-games/sidewalk/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/))
 * [Sidewalk disassembly](https://pobtastic.github.io/adventure-games/sidewalk/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/sidewalk/dec/))
 
-* [The Sidney Affair (side 1) disassembly](https://pobtastic.github.io/adventure-games/sidneyaffair/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/))
-* [The Sidney Affair (side 1) disassembly](https://pobtastic.github.io/adventure-games/sidneyaffair/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/dec/))
-* [The Sidney Affair (side 2) disassembly](https://pobtastic.github.io/adventure-games/sidneyaffair/side2/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/side2/))
-* [The Sidney Affair (side 2) disassembly](https://pobtastic.github.io/adventure-games/sidneyaffair/side2/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/side2/dec/))
+* [The Sidney Affair (part 1) disassembly](https://pobtastic.github.io/adventure-games/sidneyaffair/part1/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part1/))
+* [The Sidney Affair (part 1) disassembly](https://pobtastic.github.io/adventure-games/sidneyaffair/part1/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part1/dec/))
+* [The Sidney Affair (part 2) disassembly](https://pobtastic.github.io/adventure-games/sidneyaffair/part2/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part2/))
+* [The Sidney Affair (part 2) disassembly](https://pobtastic.github.io/adventure-games/sidneyaffair/part2/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/sidneyaffair/part2/dec/))
 
 * [The Inheritance: Panic in Las Vegas (part 1) disassembly](https://pobtastic.github.io/adventure-games/theinheritancepanicinlasvegas/part1/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part1/))
 * [The Inheritance: Panic in Las Vegas (part 1) disassembly](https://pobtastic.github.io/adventure-games/theinheritancepanicinlasvegas/part1/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part1/dec/))
 * [The Inheritance: Panic in Las Vegas (part 2) disassembly](https://pobtastic.github.io/adventure-games/theinheritancepanicinlasvegas/part2/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/))
 * [The Inheritance: Panic in Las Vegas (part 2) disassembly](https://pobtastic.github.io/adventure-games/theinheritancepanicinlasvegas/part2/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part2/dec/))
+* [The Inheritance: Panic in Las Vegas (part 3) disassembly](https://pobtastic.github.io/adventure-games/theinheritancepanicinlasvegas/part3/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part3/))
+* [The Inheritance: Panic in Las Vegas (part 3) disassembly](https://pobtastic.github.io/adventure-games/theinheritancepanicinlasvegas/part3/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part3/dec/))
 
 * [Velnor's Lair disassembly](https://pobtastic.github.io/adventure-games/velnorslair/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/velnorslair/))
 * [Velnor's Lair disassembly](https://pobtastic.github.io/adventure-games/velnorslair/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/velnorslair/dec/))
 
-* [Vera Cruz (part 1) disassembly](https://pobtastic.github.io/adventure-games/veracruz/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/))
-* [Vera Cruz (part 1) disassembly](https://pobtastic.github.io/adventure-games/veracruz/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/dec/))
+* [Vera Cruz (part 1) disassembly](https://pobtastic.github.io/adventure-games/veracruz/part1/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part1/))
+* [Vera Cruz (part 1) disassembly](https://pobtastic.github.io/adventure-games/veracruz/part1/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part1/dec/))
 * [Vera Cruz (part 2) disassembly](https://pobtastic.github.io/adventure-games/veracruz/part2/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part2/))
 * [Vera Cruz (part 2) disassembly](https://pobtastic.github.io/adventure-games/veracruz/part2/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/adventure-games/veracruz/part2/dec/))
 

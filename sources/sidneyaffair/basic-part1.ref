@@ -1,0 +1,172 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Page:Basic]
+PageContent=#INCLUDE(BasicBody)
+
+[Titles+]
+Basic=BASIC Listing
+
+[PageHeaders+]
+Basic=BASIC Listing
+
+[Links+]
+Basic=BASIC Listing
+
+[Paths+]
+Basic=reference/basic.html
+
+[Index:Reference:Reference]
+Changelog
+Facts
+Bugs
+Basic
+Pokes
+
+[BasicBody]
+#HTML^<p>The Sidney Affair is written in Sinclair BASIC, with machine code
+routines for the graphics, the sound and the 64-column text. This page is a
+<code>LIST</code> of the tokenised program in the snapshot (140 lines), from
+<code>PROG</code> at #R$5CCB up to <code>VARS</code> at #R$7883. The inverse
+video control codes are left out.</p>
+<pre class="basic" style="white-space:pre; overflow:auto; font-size:12px; line-height:1.35">
+   5 LET t=PEEK 65409: POKE 23659,t
+  10 GO TO 30
+  15 RANDOMIZE USR ion
+  16 POKE 23658,8: LET a$=INKEY$: IF a$=&amp;quot;&amp;quot; THEN GO TO 16
+  17 RANDOMIZE USR iof: RETURN
+  18 IF PEEK 65409&amp;lt;&amp;gt;0 THEN LOAD *&amp;quot;m&amp;quot;;1;&amp;quot;SIDSCR2&amp;quot;CODE : GO TO 21
+  19 LOAD &amp;quot;&amp;quot;CODE
+  21 POKE 23659,2: CLEAR 49999: LET t=PEEK 65409: POKE 23659,t
+  22 GO SUB 45: LET lib=50000
+  23 INK 7: PAPER 7: BORDER 7: BRIGHT 0: POKE 23624,BIN 00111000: GO SUB 47: POKE lib+2,2: RANDOMIZE USR iof: RANDOMIZE USR lib
+  24 PRINT AT 5,19; INK 0;&amp;quot;THE SIDNEY&amp;quot;;AT 7,21;&amp;quot;AFFAIR&amp;quot;
+  25 INK 0: PAPER 0
+  27 IF PEEK 65409&amp;lt;&amp;gt;0 THEN LOAD *&amp;quot;m&amp;quot;;1;&amp;quot;sid2&amp;quot;
+  28 PRINT AT 21,0;: LOAD &amp;quot;&amp;quot;CODE
+  29 RETURN
+  30 LET s$=&amp;quot;&amp;quot;: LET zz=0: LET att=0: LET clef=0: PAPER 0: INK 0: BORDER 0: POKE 23624,0: GO SUB 47
+  40 LET adpho=65400: LET adem=adpho+1: LET adme=adem+1: LET addo=adme+1
+  42 GO SUB 45: GO TO 50
+  45 LET ins=64265: LET noi=64455: LET scr=64510: LET prn=64646: LET iof=65363: LET ion=65365: LET ref=65367: LET lib=32768: RETURN
+  47 POKE 23659,2: CLS : LET t=PEEK 65409: POKE 23659,t: RETURN
+  50 GO SUB 700: GO SUB 800
+  60 POKE ins-8,224: POKE ins-6,2: POKE ins-5,16: POKE ins-4,8: POKE ins-3,1: POKE ins-2,15: POKE ins-1,16
+  70 FOR n=1 TO 4: BEEP .35,26: BEEP .35,10: NEXT n: RANDOMIZE USR iof: GO TO 90
+  80 LET z1=INT (z/10): LET z2=z-(10*z1): IF z1=zz THEN GO TO 86
+  84 LET zz=z1: POKE lib+2,z1: POKE lib+123,224: POKE lib+196,248: RANDOMIZE USR iof: RANDOMIZE USR lib: POKE lib+123,64: POKE lib+196,88
+  86 POKE ins-7,z2: RANDOMIZE USR ins: RETURN
+  90 BORDER 2: PAPER 2: INK 0: BRIGHT 0: GO SUB 47: BRIGHT 1: LET fene=0: LET aa=3: LET x=13: LET y=6
+ 100 PAPER 8: INK 8: OVER 1
+ 105 POKE 32770,aa: POKE 32891,192: POKE 32964,216: RANDOMIZE USR iof: RANDOMIZE USR 32768: POKE 32891,64: POKE 32964,88: GO SUB 200
+ 110 GO SUB 15
+ 120 IF (a$=CHR$ 9 OR a$=&amp;quot;8&amp;quot;) AND ((y&amp;lt;11 AND x&amp;lt;23) OR x&amp;lt;20) THEN LET x=x+1: GO SUB 200: GO TO 110
+ 130 IF (a$=CHR$ 8 OR a$=&amp;quot;5&amp;quot;) AND x&amp;gt;2 THEN LET x=x-1: GO SUB 200: GO TO 110
+ 140 IF (a$=CHR$ 11 OR a$=&amp;quot;7&amp;quot;) AND y&amp;gt;1 THEN LET y=y-1: GO SUB 200: GO TO 110
+ 150 IF (a$=CHR$ 10 OR a$=&amp;quot;6&amp;quot;) AND ((x&amp;lt;21 AND y&amp;lt;12) OR y&amp;lt;10) THEN LET y=y+1: GO SUB 200: GO TO 110
+ 160 IF a$=&amp;quot; &amp;quot; THEN GO TO 320
+ 170 IF a$&amp;lt;&amp;gt;CHR$ 13 THEN GO TO 110
+ 172  IF fene=1 THEN GO TO 900
+ 174 LET fene=1: BORDER 6: PAPER 6: BRIGHT 0: GO SUB 47: BRIGHT 1: LET aa=4: LET x=19: LET y=6
+ 180 GO TO 100
+ 190 CLS : STOP
+ 200 RANDOMIZE USR ref: PRINT AT y,x;e$;AT y+1,x;f$: RETURN
+ 210 READ a$: LET a=LEN a$: LET a1=a-16*(INT (a/16))
+ 220 FOR t=0 TO INT (a/16)-1
+ 230 LET s$=a$(16*t+1 TO 16*t+16)
+ 240 PRINT AT 13+t,24;: RANDOMIZE USR prn
+ 250 NEXT t: IF a1=0 THEN GO TO 310
+ 260 LET s$=a$(16*t+1 TO )
+ 270 PRINT AT 13+t,24;: RANDOMIZE USR prn
+ 310 RETURN
+ 320 IF fene=1 THEN GO TO 360
+ 325 IF x=18 AND y=9 THEN GO TO 400
+ 330 IF x=20 AND y=7 THEN GO TO 410
+ 340 IF x=15 AND y=1 THEN GO TO 420
+ 350 IF x&amp;gt;=10 AND x&amp;lt;=11 AND y=9 THEN GO TO 430
+ 355 GO TO 110
+ 360 IF x=4 AND y=6 THEN GO TO 470
+ 370 IF x=14 AND y=9 THEN GO TO 480
+ 380 IF x=10 AND y=12 THEN GO TO 490
+ 390 GO TO 110
+ 400 LET z=52: GO SUB 80: LET clef=1: RESTORE 510: GO SUB 210: GO TO 110
+ 410 LET z=55: GO SUB 80: RESTORE 520: GO SUB 210: GO TO 110
+ 420 LET z=56: GO SUB 80: RESTORE 530: GO SUB 210: GO TO 110
+ 430 IF att=0 OR clef=0 THEN LET z=51: GO SUB 80: RESTORE 540: LET att=1: GO SUB 210: GO TO 110
+ 440 GO SUB 200: LET z=53: GO SUB 80: RESTORE 550: GO SUB 210
+ 450 GO SUB 15
+ 455 IF a$&amp;lt;&amp;gt;&amp;quot; &amp;quot; THEN GO TO 120
+ 460 GO SUB 200: LET z=54: GO SUB 80: RESTORE 560: GO SUB 210: POKE adpho,1: GO TO 110
+ 470 LET z=61: GO SUB 80: RESTORE 570: GO SUB 210: POKE adem,1: GO TO 110
+ 480 LET z=62: GO SUB 80: RESTORE 580: GO SUB 210: POKE adme,1: GO TO 110
+ 490 LET z=63: GO SUB 80: RESTORE 590: GO SUB 210: POKE addo,1: GO TO 110
+ 510 DATA &amp;quot;A key with the  initials SJ.&amp;quot;
+ 520 DATA &amp;quot;Wallet with     driving licence,ID and Visa     cards of James  Sidney, married with 2 children and living at 5 St James Square,Clermont.&amp;quot;
+ 530 DATA &amp;quot;A bullet hole   in the house    wall.&amp;quot;
+ 540 DATA &amp;quot;A locked brief- case, marked SJ.&amp;quot;
+ 550 DATA &amp;quot;Contents include a diary with   entries:        Maitre Decol,   Jade Place,     Clermont                        J.Renard,       (7) 803 1846&amp;quot;
+ 560 DATA &amp;quot;Black and white photograph,     impossible to   identify the    kissing couple.&amp;quot;
+ 570 DATA &amp;quot;A fingerprint   on the window.&amp;quot;
+ 580 DATA &amp;quot;Cigarette butt, marked CAMEL,   stubbed out in  the plant-pot.&amp;quot;
+ 590 DATA &amp;quot;Spent cartridge, 7x64, still    smelling of     cordite.&amp;quot;
+ 700 RESTORE 790: FOR i=79 TO 84
+ 710 FOR j=0 TO 7: READ a: POKE (USR CHR$ i)+j,a: NEXT j
+ 720 NEXT i
+ 730 LET e$=CHR$ 158+CHR$ 159+CHR$ 160
+ 735 LET f$=CHR$ 161+CHR$ 162+CHR$ 163
+ 740 RETURN
+ 790 DATA 3,15,28,48,96,97,192,192
+ 791 DATA 224,248,28,6,3,131,65,33
+ 792 DATA 0,0,0,0,0,0,128,255
+ 793 DATA 192,192,224,96,112,60,15,3
+ 794 DATA 1,1,3,3,7,30,248,224
+ 795 DATA 255,255,128,0,0,0,0,0
+ 800 REM
+ 810 POKE 32770,1: RANDOMIZE USR iof: RANDOMIZE USR 32768
+ 820 POKE ins-6,4: POKE ins-5,8: POKE ins-4,10: POKE ins-3,22: POKE ins-2,3: POKE ins-1,7
+ 830 LET z=21: GO SUB 80
+ 840 FOR i=1 TO 200: NEXT i
+ 845 BEEP .01,20: RANDOMIZE USR noi
+ 850 FOR z=22 TO 28: GO SUB 80: FOR i=1 TO 15: NEXT i: NEXT z
+ 860 FOR i=1 TO 100: NEXT i
+ 880 RETURN
+ 900 PAPER 7: INK 2: BRIGHT 1: OVER 0: LET b$=CHR$ 143
+ 905 RANDOMIZE USR ref: PRINT AT 3,4;b$;: FOR t=0 TO 23: PRINT b$;: NEXT t
+ 910 FOR t=4 TO 20: PRINT AT t,4;b$: PRINT AT t,28;b$: NEXT t
+ 915 PRINT AT 21,4;b$;: FOR t=0 TO 23: PRINT b$;: NEXT t
+ 920 INK 2
+ 930 PRINT AT 4,5;&amp;quot; All evidence must be  &amp;quot;
+ 935 PRINT AT 5,5;&amp;quot; examined every time   &amp;quot;
+ 940 PRINT AT 6,5;&amp;quot; before you leave the  &amp;quot;
+ 945 PRINT AT 7,5;&amp;quot; scene of the crime.   &amp;quot;
+ 950 PRINT AT 8,5;&amp;quot; The course of the     &amp;quot;
+ 955 PRINT AT 9,5;&amp;quot; investigation depends &amp;quot;
+ 960 PRINT AT 10,5;&amp;quot; on your care....      &amp;quot;
+ 962 PRINT AT 11,5;&amp;quot; _____________________ &amp;quot;
+ 964 PRINT AT 12,5;&amp;quot;                       &amp;quot;
+ 965 PRINT AT 13,5;&amp;quot; To leave this part of &amp;quot;
+ 970 PRINT AT 14,5;&amp;quot; the investigation,    &amp;quot;
+ 975 PRINT AT 15,5;&amp;quot;    press  &amp;#x27;ENTER&amp;#x27;.    &amp;quot;
+ 977 PRINT AT 16,5;&amp;quot;                       &amp;quot;
+ 980 PRINT AT 17,5;&amp;quot; Otherwise, if you wish&amp;quot;
+ 985 PRINT AT 18,5;&amp;quot; to review the scenes  &amp;quot;
+ 990 PRINT AT 19,5;&amp;quot; of crime, press &amp;#x27;R&amp;#x27;.  &amp;quot;
+ 995 PRINT AT 20,5;&amp;quot;                       &amp;quot;
+1000 GO SUB 15
+1010 PAPER 7: INK 2
+1020 IF a$=CHR$ 13 THEN GO TO 1050
+1030 IF a$=&amp;quot;R&amp;quot; THEN GO TO 90
+1040 GO TO 1000
+1050 FOR t=4 TO 20: PRINT AT t,5;&amp;quot;                       &amp;quot;: NEXT t
+1060 PRINT AT 6,7;&amp;quot;POSITION  TAPE AT&amp;quot;;AT 7,8;&amp;quot;START OF SIDE 2&amp;quot;
+1070 PRINT AT 11,8;&amp;quot;NOW PRESS ANY KEY&amp;quot;;AT 12,10;&amp;quot;AND START TAPE&amp;quot;;AT 13,7;&amp;quot;TO LOAD SECOND PART&amp;quot;
+1080 PRINT AT 16,7;&amp;quot;GOOD LUCK WITH YOUR&amp;quot;;AT 17,10;&amp;quot;INVESTIGATIONS!&amp;quot;
+1090 GO SUB 15
+1100 FOR t=1 TO 80: NEXT t: INK 7: PRINT AT 18,5;
+1110 RANDOMIZE USR ion: GO TO 18
+4000 LET st=256*PEEK 23654 + PEEK 23653
+4010 SAVE &amp;quot; &amp;quot;CODE 32768,11500
+4020 SAVE &amp;quot; &amp;quot;CODE 64256,1154
+4030 SAVE &amp;quot; &amp;quot;CODE 23552,st-23500
+4040 RANDOMIZE USR 65380
+4060 GO TO 5
+</pre>^

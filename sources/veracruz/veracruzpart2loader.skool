@@ -1,0 +1,570 @@
+@start
+@rom
+@remote=main:$4000
+@remote=main:$FB00
+@remote=main:$FCA0
+@remote=main:$FD0E
+@expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
+@expand=#IF({asm})(#DEF(#VERACRUZ(addr)(link=Vera Cruz)$link))
+@expand=#IF({asm})(#DEF(#SIDNEY(addr)(link=The Sidney Affair)$link))
+@set-handle-unsupported-macros=1
+
+; BASIC Loader
+;
+; The BASIC program "Vera Cruz" on the part 2 tape. It autostarts at line
+; 10.
+@label=BasicLoader
+b$5CCB DEFB $00,$0A,$5C,$00,$F4,$32,$33,$36 ; {Line 10: POKE 23659,2: CLEAR 49999: PAPER 7: BRIGHT 1: POKE
+ $5CD3 DEFB $35,$39,$0E,$00,$00,$6B,$5C,$00 ; 23624,BIN 01111111: INK 7: CLS
+ $5CDB DEFB $2C,$32,$0E,$00,$00,$02,$00,$00 ;
+ $5CE3 DEFB $3A,$FD,$34,$39,$39,$39,$39,$0E ;
+ $5CEB DEFB $00,$00,$4F,$C3,$00,$3A,$DA,$37 ;
+ $5CF3 DEFB $0E,$00,$00,$07,$00,$00,$3A,$DC ;
+ $5CFB DEFB $31,$0E,$00,$00,$01,$00,$00,$3A ;
+ $5D03 DEFB $F4,$32,$33,$36,$32,$34,$0E,$00 ;
+ $5D0B DEFB $00,$48,$5C,$00,$2C,$C4,$30,$31 ;
+ $5D13 DEFB $31,$31,$31,$31,$31,$31,$0E,$00 ;
+ $5D1B DEFB $00,$7F,$00,$00,$3A,$D9,$37,$0E ;
+ $5D23 DEFB $00,$00,$07,$00,$00,$3A,$FB,$0D ; }
+; Line 20 loads the first CODE block, which holds #R$C350 and #R$C47C.
+ $5D2B DEFB $00,$14,$05,$00,$EF,$22,$22,$AF ; {Line 20: LOAD ""CODE
+ $5D33 DEFB $0D                             ; }
+; Line 30 draws the title card with #R$C350. The finished screen is shown
+; at #R$4000@main(Loading).
+ $5D34 DEFB $00,$1E,$23,$00,$F4,$35,$30,$30 ; {Line 30: POKE 50002,1: RANDOMIZE
+ $5D3C DEFB $30,$32,$0E,$00,$00,$52,$C3,$00 ; USR 50000
+ $5D44 DEFB $2C,$31,$0E,$00,$00,$01,$00,$00 ;
+ $5D4C DEFB $3A,$F9,$C0,$35,$30,$30,$30,$30 ;
+ $5D54 DEFB $0E,$00,$00,$50,$C3,$00,$0D     ; }
+; Line 40 prints "Second Part" over it.
+ $5D5B DEFB $00,$28,$32,$00,$F5,$AC,$34,$0E ; {Line 40: PRINT AT 4,3; INK 2;
+ $5D63 DEFB $00,$00,$04,$00,$00,$2C,$33,$0E ; BRIGHT 1;"Second Part"
+ $5D6B DEFB $00,$00,$03,$00,$00,$3B,$D9,$32 ;
+ $5D73 DEFB $0E,$00,$00,$02,$00,$00,$3B,$DC ;
+ $5D7B DEFB $31,$0E,$00,$00,$01,$00,$00,$3B ;
+ $5D83 DEFB $22,$53,$65,$63,$6F,$6E,$64,$20 ;
+ $5D8B DEFB $50,$61,$72,$74,$22,$0D         ; }
+; Line 50 loads the main code block at #N($C350,$04,$04).
+ $5D91 DEFB $00,$32,$18,$00,$F5,$AC,$30,$0E ; {Line 50: PRINT AT 0,0;: LOAD
+ $5D99 DEFB $00,$00,$00,$00,$00,$2C,$30,$0E ; ""CODE
+ $5DA1 DEFB $00,$00,$00,$00,$00,$3B,$3A,$EF ;
+ $5DA9 DEFB $22,$22,$AF,$0D                 ; }
+; Line 60 loads the code block at #N($FB00,$04,$04); see
+; #R$FB00@main(DisplayFrame).
+ $5DAD DEFB $00,$3C,$18,$00,$F5,$AC,$30,$0E ; {Line 60: PRINT AT 0,0;: LOAD
+ $5DB5 DEFB $00,$00,$00,$00,$00,$2C,$30,$0E ; ""CODE
+ $5DBD DEFB $00,$00,$00,$00,$00,$3B,$3A,$EF ;
+ $5DC5 DEFB $22,$22,$AF,$0D                 ; }
+; Line 70 loads the code block at #N($FCA0,$04,$04); see
+; #R$FCA0@main(ScrollWindow).
+ $5DC9 DEFB $00,$46,$18,$00,$F5,$AC,$30,$0E ; {Line 70: PRINT AT 0,0;: LOAD
+ $5DD1 DEFB $00,$00,$00,$00,$00,$2C,$30,$0E ; ""CODE
+ $5DD9 DEFB $00,$00,$00,$00,$00,$3B,$3A,$EF ;
+ $5DE1 DEFB $22,$22,$AF,$0D                 ; }
+; Line 80 loads the code block at #N($FD0E,$04,$04); see
+; #R$FD0E@main(PrintString).
+ $5DE5 DEFB $00,$50,$18,$00,$F5,$AC,$30,$0E ; {Line 80: PRINT AT 0,0;: LOAD
+ $5DED DEFB $00,$00,$00,$00,$00,$2C,$30,$0E ; ""CODE
+ $5DF5 DEFB $00,$00,$00,$00,$00,$3B,$3A,$EF ;
+ $5DFD DEFB $22,$22,$AF,$0D                 ; }
+ $5E01 DEFB $00,$5A,$16,$00,$F4,$32,$33,$36 ; {Line 90: POKE 23689,25
+ $5E09 DEFB $38,$39,$0E,$00,$00,$89,$5C,$00 ;
+ $5E11 DEFB $2C,$32,$35,$0E,$00,$00,$19,$00 ;
+ $5E19 DEFB $00,$0D                         ; }
+; Line 100 loads the game itself, which is written in BASIC.
+ $5E1B DEFB $00,$64,$17,$00,$F5,$AC,$30,$0E ; {Line 100: PRINT AT 0,0;: LOAD ""
+ $5E23 DEFB $00,$00,$00,$00,$00,$2C,$30,$0E ;
+ $5E2B DEFB $00,$00,$00,$00,$00,$3B,$3A,$EF ;
+ $5E33 DEFB $22,$22,$0D                     ; }
+; View the equivalent code in;
+; #LIST
+; { #SIDNEY$5CCB }
+; { #VERACRUZ$5CCB(Vera Cruz: Part 1) }
+; LIST#
+
+i$5E36
+
+; Draw Picture
+;
+; Draws picture number *#R$C352 from the picture list that starts at
+; #R$C47C. The loader only uses it to draw the title card. It is the same
+; routine as #R$C350@main(DrawPicture), which is loaded over the top of it
+; afterwards.
+;
+; .
+;
+; Each picture record is laid out as follows:
+; #TABLE(default,centre,centre,centre)
+; { =h Offset | =h Bytes | =h Contents }
+; { #N$00 | #N$02 | The length of the record, less one }
+; { #N$02 | #N$01 | The screen third to start at }
+; { #N$03 | #N$01 | The number of thirds to draw }
+; { #N$04 | #N$01 | Flags; see #R$C355 }
+; { #N$05 | Varies | Pixel data, then attribute data }
+; TABLE#
+; .
+; Both lots of data are run-length encoded. A non-zero byte is written
+; as it is. A zero byte is followed by a count and a value, and the value is
+; written that many times (a count of zero writes it 256 times).
+; .
+; When bit 0 of the flags is clear, the pixel data is in column order:
+; each column is written from the top of the picture to the bottom, one byte
+; for each pixel line, and then the next column to the right follows. When
+; bit 0 is set, the pixel data is in row order: each pixel line is written
+; from left to right, from the top of the picture to the bottom. The
+; attribute data is always in the same order as the attribute file.
+; .
+; The routine works out its own address as it runs, so the same code
+; works in both parts of the game.
+@label=DrawPicture
+c$C350 JR $C356      ; Jump over the parameters to #R$C356.
+; View the equivalent code in;
+; #LIST
+; { #SIDNEY$8000 }
+; { #VERACRUZ$8000(Vera Cruz: Part 1) }
+; LIST#
+
+; Draw Picture Parameters
+;
+; Parameters for #R$C350, read and written through #REGiy. BASIC only
+; POKEs the picture number here; *#R$C353 and *#R$C354
+; are always #N$FF in the snapshot, so the routine takes the screen third and
+; the number of thirds from the picture record.
+;
+; .
+;
+; The flags at #R$C355:
+; #TABLE(default,centre,centre)
+; { =h Bit | =h Relating To }
+; { #N$00 | Pixel data order (set: rows; clear: columns) }
+; { #N$02 | Set while a run of repeated bytes is being written }
+; { #N$03 | Set while the attributes are being drawn }
+; TABLE#
+@label=DrawPicture_Number
+g$C352 DEFB $01      ; Picture number (#N$01 for the first picture in the
+                     ; list).
+@label=DrawPicture_Third
+ $C353 DEFB $FF      ; Screen third to start at, from #N$00 (top) to #N$02 (bottom).
+                     ; #N$FF means use the value in the picture record.
+@label=DrawPicture_Thirds
+ $C354 DEFB $FF      ; Number of thirds to draw, from #N$01 to #N$03. #N$FF means use the
+                     ; value in the picture record.
+@label=DrawPicture_Flags
+ $C355 DEFB $0C      ; Flags, copied from the picture record.
+; View the equivalent code in;
+; #LIST
+; { #SIDNEY$8002 }
+; { #VERACRUZ$8002(Vera Cruz: Part 1) }
+; LIST#
+
+; Draw Picture: Unpack
+;
+; Used by the routine at #R$C350.
+; .
+; Continues from #R$C350.
+;
+; .
+;
+; Find out where this code is in memory. The call leaves its return
+; address (#R$C359) just below the stack pointer. An interrupt at this point
+; would overwrite it. The game disables interrupts before drawing a picture, but
+; the loader does not, so there is a very small chance of this going wrong.
+@label=DrawPicture_Unpack
+c$C356 CALL $007C      ; Call the RET instruction at #N($007C,$04,$04), at the end of
+                       ; #SKOOLKID$0074,$007C(CH_ADD+1), which returns straight away.
+@label=DrawPicture_ReturnAddress
+ $C359 DEC SP          ; {Move the stack pointer back down to the return
+ $C35A DEC SP          ; address.}
+ $C35B EX (SP),HL      ; Swap it into #REGhl, so #REGhl=#R$C359.
+ $C35C INC SP          ; {Move the stack pointer back up again.
+ $C35D INC SP          ; }
+ $C35E AND A           ; Clear the carry flag ready for the subtraction.
+ $C35F LD DE,$0007     ; {#REGhl=#R$C352 (#R$C359 less #N($0007,$04,$04)).
+ $C362 SBC HL,DE       ; }
+ $C364 PUSH HL         ; Stash the address of the parameters on the stack.
+ $C365 POP IY          ; Restore the address of the parameters from the stack
+                       ; into #REGiy.
+ $C367 LD DE,$012A     ; {#REGhl=#R$C47C (#R$C352 plus #N($012A,$04,$04)), the first picture
+ $C36A ADD HL,DE       ; record.}
+ $C36B LD A,(IY+$00)   ; #REGa=the picture number from *#R$C352.
+; Skip over the records before the requested picture.
+@label=DrawPicture_FindPicture
+*$C36E DEC A           ; Decrease the picture number by one.
+ $C36F JR Z,$C377      ; Jump to #R$C377 if #REGhl points to the requested
+                       ; picture.
+ $C371 LD E,(HL)       ; {#REGde=the length of this record, less one.
+ $C372 INC HL          ;
+ $C373 LD D,(HL)       ; }
+ $C374 ADD HL,DE       ; Add it to #REGhl, so #REGhl points to the next record.
+ $C375 JR $C36E        ; Jump to #R$C36E.
+@label=DrawPicture_Found
+*$C377 LD DE,$4000     ; #REGde=#N($4000,$04,$04). This value is never used, as #REGd and
+                       ; #REGe are both set again before they are needed.
+ $C37A INC HL          ; {Move #REGhl past the length, to the record's screen
+ $C37B INC HL          ; third.}
+ $C37C LD A,(IY+$01)   ; #REGa=*#R$C353.
+ $C37F INC A           ; Increment #REGa by one, so that #N$FF becomes zero.
+ $C380 JR NZ,$C386     ; Jump to #R$C386 if *#R$C353 is not #N$FF.
+ $C382 LD A,(HL)       ; {Else write the record's screen third to *#R$C353.
+ $C383 LD (IY+$01),A   ; }
+*$C386 INC HL          ; Move on to the record's number of thirds.
+ $C387 LD A,(IY+$02)   ; #REGa=*#R$C354.
+ $C38A INC A           ; Increment #REGa by one, so that #N$FF becomes zero.
+ $C38B JR NZ,$C391     ; Jump to #R$C391 if *#R$C354 is not #N$FF.
+ $C38D LD A,(HL)       ; {Else write the record's number of thirds to *#R$C354.
+ $C38E LD (IY+$02),A   ; }
+*$C391 INC HL          ; Move on to the record's flags.
+ $C392 LD A,(HL)       ; {Copy the record's flags to *#R$C355.
+ $C393 LD (IY+$03),A   ; }
+; Make sure the picture fits on the screen.
+ $C396 LD A,(IY+$01)   ; #REGa=*#R$C353.
+ $C399 CP $03          ; {Jump to #R$C3A1 if the screen third is less than
+ $C39B JR C,$C3A1      ; #N$03.}
+ $C39D LD (IY+$01),$00 ; Else start at the top third (write #N$00 to *#R$C353).
+*$C3A1 LD A,(IY+$02)   ; #REGa=*#R$C354.
+ $C3A4 CP $04          ; {Jump to #R$C3AC if the number of thirds is less than
+ $C3A6 JR C,$C3AC      ; #N$04.}
+ $C3A8 LD (IY+$02),$01 ; Else draw one third (write #N$01 to *#R$C354).
+*$C3AC ADD A,(IY+$01)  ; Add the screen third to #REGa. #REGa still holds the number of
+                       ; thirds read at #R$C3A1, even when it has just been changed.
+ $C3AF CP $04          ; {Jump to #R$C3B7 if the picture ends on the screen (the total is
+ $C3B1 JR C,$C3B7      ; less than #N$04).}
+ $C3B3 LD (IY+$02),$01 ; Else draw one third (write #N$01 to *#R$C354).
+*$C3B7 LD A,(IY+$02)   ; #REGa=*#R$C354.
+ $C3BA AND A           ; {Jump to #R$C3C1 if the number of thirds is not zero.
+ $C3BB JR NZ,$C3C1     ; }
+ $C3BD LD (IY+$02),$01 ; Else draw one third (write #N$01 to *#R$C354).
+; Draw the pixels.
+@label=DrawPicture_Pixels
+*$C3C1 INC HL          ; Move #REGhl on to the start of the picture data.
+ $C3C2 LD E,$00        ; #REGe=#N$00 (the left-hand column).
+ $C3C4 LD A,(IY+$01)   ; #REGa=*#R$C353.
+ $C3C7 ADD A,A         ; {Multiply it by #N($08), as each third of the screen is #N$08 pages
+ $C3C8 ADD A,A         ; long.
+ $C3C9 ADD A,A         ; }
+@label=DrawPicture_PixelsHighByte
+ $C3CA ADD A,$40       ; Add the high byte of the start of the screen (#N$40). The game POKEs
+                       ; this byte in its own copy to draw into a buffer instead.
+ $C3CC LD D,A          ; {Set #REGd and #REGc to the high byte of the top pixel line of the
+ $C3CD LD C,A          ; picture, so #REGde holds its screen address.}
+ $C3CE LD B,$01        ; #REGb=#N$01 (one pass, for row order).
+ $C3D0 BIT 0,(IY+$03)  ; {Jump to #R$C3D8 if bit 0 of *#R$C355 is set (row
+ $C3D4 JR NZ,$C3D8     ; order).}
+ $C3D6 LD B,$20        ; Else #REGb=#N$20 (one pass for each column).
+@label=DrawPicture_PassLoop
+*$C3D8 PUSH BC         ; Stash the pass counter on the stack.
+ $C3D9 LD B,(IY+$02)   ; #REGb=the number of thirds from *#R$C354.
+@label=DrawPicture_ThirdLoop
+*$C3DC PUSH BC         ; Stash the thirds counter on the stack.
+ $C3DD LD B,$08        ; #REGb=#N$08 (character rows in a third).
+@label=DrawPicture_RowLoop
+*$C3DF PUSH BC         ; Stash the character row counter on the stack.
+ $C3E0 LD B,$08        ; #REGb=#N$08 (pixel lines in a character row).
+@label=DrawPicture_LineLoop
+*$C3E2 PUSH BC         ; Stash the pixel line counter on the stack.
+ $C3E3 LD B,$01        ; #REGb=#N$01 (one byte, for column order).
+ $C3E5 BIT 0,(IY+$03)  ; {Jump to #R$C3ED if bit 0 of *#R$C355 is clear (column
+ $C3E9 JR Z,$C3ED      ; order).}
+ $C3EB LD B,$20        ; Else #REGb=#N$20 (a whole pixel line, for row order).
+*$C3ED PUSH DE         ; Stash the screen address of this pixel line on the
+                       ; stack.
+@label=DrawPicture_ByteLoop
+*$C3EE PUSH BC         ; Stash the byte counter on the stack.
+ $C3EF JR $C434        ; Jump to #R$C434 to write the next byte; it comes back
+                       ; to #R$C3F1.
+@label=DrawPicture_NextByte
+*$C3F1 POP BC          ; Restore the byte counter from the stack.
+ $C3F2 INC DE          ; Move right to the next screen byte.
+ $C3F3 DJNZ $C3EE      ; Decrease the byte counter by one and loop back to #R$C3EE until
+                       ; it is zero.
+ $C3F5 POP DE          ; Restore the screen address of this pixel line from the
+                       ; stack.
+ $C3F6 POP BC          ; Restore the pixel line counter from the stack.
+ $C3F7 INC D           ; Move down to the next pixel line.
+ $C3F8 DJNZ $C3E2      ; Decrease the pixel line counter by one and loop back to #R$C3E2
+                       ; until all #N$08 pixel lines are done.
+ $C3FA LD A,D          ; {Move #REGd back up to the top pixel line of this character row
+ $C3FB SUB $08         ; (subtract #N$08).
+ $C3FD LD D,A          ; }
+ $C3FE LD A,E          ; {Move down to the next character row (add #N$20 to
+ $C3FF ADD A,$20       ; #REGe).
+ $C401 LD E,A          ; }
+ $C402 POP BC          ; Restore the character row counter from the stack.
+ $C403 DJNZ $C3DF      ; Decrease the character row counter by one and loop back to
+                       ; #R$C3DF until all #N$08 character rows are done.
+ $C405 LD A,D          ; {Move down to the next third (add #N$08 to #REGd). #REGe has gone
+ $C406 ADD A,$08       ; back round to the same column.
+ $C408 LD D,A          ; }
+ $C409 POP BC          ; Restore the thirds counter from the stack.
+ $C40A DJNZ $C3DC      ; Decrease the thirds counter by one and loop back to #R$C3DC until
+                       ; all the thirds are done.
+ $C40C LD D,C          ; Move #REGd back up to the top of the picture
+                       ; (#REGd=#REGc).
+ $C40D INC E           ; Move right to the next column.
+ $C40E POP BC          ; Restore the pass counter from the stack.
+ $C40F DJNZ $C3D8      ; Decrease the pass counter by one and loop back to #R$C3D8 until
+                       ; all the passes are done.
+; Draw the attributes.
+@label=DrawPicture_Attributes
+ $C411 LD E,$00        ; #REGe=#N$00.
+@label=DrawPicture_AttributesHighByte
+ $C413 LD A,$58        ; #REGa=#N($58), the high byte of the start of the attribute file. The
+                       ; game POKEs this byte in its own copy to draw into a buffer instead.
+ $C415 ADD A,(IY+$01)  ; Add the screen third.
+ $C418 LD D,A          ; #REGd=#REGa, so #REGde holds the address of the first attribute
+                       ; of the picture.
+ $C419 LD B,(IY+$02)   ; {#REGbc=the number of attributes to draw: 256 for each third
+ $C41C LD C,E          ; (#REGb=*#R$C354 and #REGc=#N$00).}
+ $C41D SET 3,(IY+$03)  ; Set bit 3 of *#R$C355, so that #R$C434 comes back to
+                       ; #R$C424.
+@label=DrawPicture_AttributesLoop
+*$C421 PUSH BC         ; Stash the attribute counter on the stack.
+ $C422 JR $C434        ; Jump to #R$C434 to write the next attribute; it comes back to
+                       ; #R$C424.
+@label=DrawPicture_NextAttribute
+*$C424 POP BC          ; Restore the attribute counter from the stack.
+ $C425 DEC BC          ; Decrease the attribute counter by one.
+ $C426 INC DE          ; Move on to the next attribute.
+ $C427 LD A,B          ; {Jump back to #R$C421 until the attribute counter is
+ $C428 OR C            ; zero.
+ $C429 JR NZ,$C421     ; }
+ $C42B LD (IY+$01),$FF ; {Write #N$FF to *#R$C353 and *#R$C354. BASIC never POKEs these
+ $C42F LD (IY+$02),$FF ; bytes, so the next picture again takes its screen third and number of
+                       ; thirds from its own record.}
+ $C433 RET             ; Return.
+; Write the next byte of picture data to *#REGde. While a run of
+; repeated bytes is being written, bit 2 of *#R$C355 is set, #REGb' holds the
+; count and #REGc' holds the value.
+@label=DrawPicture_FetchByte
+*$C434 BIT 2,(IY+$03)  ; {Jump to #R$C447 if no run is in progress.
+ $C438 JR Z,$C447      ; }
+ $C43A EXX             ; Switch to the shadow registers.
+ $C43B DEC B           ; Decrease the run count in #REGb' by one.
+ $C43C LD A,C          ; #REGa=the run value from #REGc'.
+ $C43D EXX             ; Switch back to the normal registers.
+ $C43E JR Z,$C443      ; Jump to #R$C443 if the run has finished.
+ $C440 LD (DE),A       ; Write the run value to *#REGde.
+ $C441 JR $C45B        ; Jump to #R$C45B.
+@label=DrawPicture_EndRun
+*$C443 RES 2,(IY+$03)  ; Clear bit 2 of *#R$C355, as the run has finished.
+@label=DrawPicture_ReadByte
+*$C447 LD A,(HL)       ; {#REGa=the next byte of picture data, and move #REGhl
+ $C448 INC HL          ; on.}
+ $C449 AND A           ; {Jump to #R$C45A if it is not zero, to write it as it
+ $C44A JR NZ,$C45A     ; is.}
+ $C44C LD A,(HL)       ; {A zero byte starts a run. #REGb'=the count.
+ $C44D EXX             ;
+ $C44E LD B,A          ;
+ $C44F EXX             ; }
+ $C450 INC HL          ; Move #REGhl on to the value.
+ $C451 LD A,(HL)       ; {#REGc'=the value (#REGa holds it too).
+ $C452 EXX             ;
+ $C453 LD C,A          ;
+ $C454 EXX             ; }
+ $C455 INC HL          ; Move #REGhl on to the next byte of picture data.
+ $C456 SET 2,(IY+$03)  ; Set bit 2 of *#R$C355, as a run is in progress.
+@label=DrawPicture_WriteByte
+*$C45A LD (DE),A       ; Write the byte to *#REGde.
+@label=DrawPicture_Continue
+*$C45B BIT 3,(IY+$03)  ; {Jump back to #R$C424 if the attributes are being
+ $C45F JR NZ,$C424     ; drawn.}
+ $C461 JR $C3F1        ; Else jump back to #R$C3F1.
+; View the equivalent code in;
+; #LIST
+; { #SIDNEY$8006 }
+; { #VERACRUZ$8006(Vera Cruz: Part 1) }
+; LIST#
+
+; Unused
+;
+; These bytes follow the picture routine; nothing reads them.
+u$C463 DEFB $08,$10,$11,$12,$12,$14,$00,$03,$00,$01,$02,$01,$00,$03,$00,$0F
+ $C473 DEFB $19,$0E,$00,$04,$00,$08,$18,$22,$22
+
+; Graphics: Title Card
+;
+; The title card for the game. The box is empty, as BASIC prints "Second
+; Part" in it.
+;
+; .
+;
+; #PUSHS
+; #UDGTABLE
+; { =h Vera Cruz Title Card }
+; { #SIM(start=$C350,stop=$C433,sp=$C340)#SCR$02(title-card) }
+; UDGTABLE#
+; #POPS
+@label=Graphics_TitleCard
+b$C47C DEFW $08C6                                                           ; Length of this record, less one (#N($08C6,$04,$04)). This is the
+                                                                            ; only record in the list.
+ $C47E DEFB $00                                                             ; Screen
+                                                                            ; third to
+                                                                            ; start at
+                                                                            ; (#N$00).
+ $C47F DEFB $03                                                             ; Number of
+                                                                            ; thirds to
+                                                                            ; draw
+                                                                            ; (#N$03).
+ $C480 DEFB $00                                                             ; Flags
+                                                                            ; (#N$00):
+                                                                            ; bit 0 is
+                                                                            ; clear, so
+                                                                            ; the pixel
+                                                                            ; data is in
+                                                                            ; column
+                                                                            ; order.
+@label=Graphics_TitleCard_Pixels
+ $C481 DEFB $00,$00,$00,$00,$97,$00,$00,$1A,$01,$00,$6E,$00,$0F,$19,$19,$1F ; {Compressed
+ $C491 DEFB $19,$19,$00,$05,$00,$1F,$19,$1F,$19,$19,$1F,$00,$27,$00,$FF,$00 ; pixel
+ $C4A1 DEFB $18,$00,$FF,$00,$6E,$00,$33,$00,$04,$B3,$9E,$00,$05,$00,$30,$B0 ; data.
+ $C4B1 DEFB $30,$B0,$B0,$3F,$00,$05,$00,$03,$06,$03,$00,$01,$00,$06,$03,$00 ;
+ $C4C1 DEFB $1C,$00,$FF,$00,$18,$00,$FF,$00,$6E,$00,$7E,$00,$05,$18,$00,$05 ;
+ $C4D1 DEFB $00,$3C,$66,$66,$7E,$66,$66,$00,$05,$00,$C0,$0F,$CD,$6D,$6F,$CC ;
+ $C4E1 DEFB $0C,$00,$1B,$00,$FF,$00,$18,$00,$FF,$00,$6E,$00,$CC,$CD,$FD,$CD ;
+ $C4F1 DEFB $CD,$CC,$00,$05,$00,$CC,$CD,$ED,$DD,$CD,$CC,$00,$06,$00,$1C,$B6 ;
+ $C501 DEFB $BC,$30,$1E,$00,$1C,$00,$FF,$00,$18,$00,$FF,$00,$6E,$00,$F3,$00 ;
+ $C511 DEFB $04,$9B,$F3,$00,$05,$00,$F1,$9B,$83,$83,$9B,$F1,$00,$06,$00,$39 ;
+ $C521 DEFB $60,$60,$60,$38,$00,$1C,$00,$FF,$00,$18,$00,$FF,$00,$6E,$00,$E0 ;
+ $C531 DEFB $30,$31,$E0,$60,$31,$00,$05,$00,$E6,$36,$37,$36,$36,$E6,$00,$05 ;
+ $C541 DEFB $00,$C0,$E3,$C6,$C6,$C6,$66,$00,$1C,$00,$FF,$00,$18,$00,$FF,$00 ;
+ $C551 DEFB $79,$00,$60,$60,$60,$E0,$60,$60,$00,$06,$00,$B6,$36,$36,$36,$1C ;
+ $C561 DEFB $00,$1C,$00,$FF,$00,$18,$00,$FF,$00,$79,$00,$07,$0C,$0C,$0D,$0C ;
+ $C571 DEFB $07,$00,$06,$00,$EC,$00,$04,$D4,$00,$1C,$00,$FF,$00,$18,$00,$FF ;
+ $C581 DEFB $00,$79,$00,$86,$C0,$0E,$C6,$C6,$8F,$00,$06,$00,$03,$03,$01,$01 ;
+ $C591 DEFB $00,$1D,$00,$FF,$00,$18,$00,$FF,$00,$79,$00,$00,$05,$18,$0C,$00 ;
+ $C5A1 DEFB $06,$00,$67,$6D,$CF,$CC,$87,$00,$1C,$00,$FF,$00,$18,$00,$FF,$00 ;
+ $C5B1 DEFB $79,$00,$60,$63,$66,$67,$66,$33,$00,$06,$00,$0E,$98,$18,$18,$98 ;
+ $C5C1 DEFB $00,$1C,$00,$FF,$00,$18,$00,$FF,$00,$25,$00,$0F,$0F,$0F,$07,$07 ;
+ $C5D1 DEFB $03,$03,$01,$01,$00,$02,$00,$03,$00,$06,$02,$03,$04,$08,$10,$20 ;
+ $C5E1 DEFB $40,$40,$40,$20,$10,$08,$04,$03,$00,$36,$00,$8E,$D8,$8E,$03,$DE ;
+ $C5F1 DEFB $00,$06,$00,$70,$C1,$70,$18,$F1,$00,$1C,$00,$00,$1A,$C0,$00,$23 ;
+ $C601 DEFB $00,$01,$07,$00,$0C,$FF,$07,$03,$01,$00,$01,$00,$0E,$19,$19,$9F ;
+ $C611 DEFB $4E,$20,$10,$08,$04,$02,$01,$00,$04,$00,$80,$40,$20,$10,$0C,$02 ;
+ $C621 DEFB $01,$00,$39,$00,$C0,$07,$CD,$CD,$CD,$E7,$00,$46,$00,$01,$01,$03 ;
+ $C631 DEFB $03,$07,$07,$0F,$0F,$1F,$1F,$00,$04,$3F,$00,$04,$7F,$00,$13,$FF ;
+ $C641 DEFB $7F,$1F,$07,$01,$00,$07,$00,$80,$40,$20,$10,$08,$04,$02,$01,$00 ;
+ $C651 DEFB $03,$00,$80,$40,$30,$08,$06,$01,$00,$0C,$00,$00,$05,$01,$00,$17 ;
+ $C661 DEFB $00,$01,$00,$04,$02,$01,$00,$06,$00,$3C,$B6,$B6,$B6,$36,$00,$39 ;
+ $C671 DEFB $00,$01,$03,$07,$07,$0F,$1F,$1F,$3F,$3F,$7F,$7F,$FF,$FF,$FE,$FE ;
+ $C681 DEFB $FC,$FC,$F8,$F8,$F0,$F0,$E0,$E0,$C0,$C0,$00,$13,$80,$C0,$E0,$F0 ;
+ $C691 DEFB $F8,$FC,$FE,$00,$04,$FF,$7F,$1F,$03,$00,$0C,$00,$80,$40,$20,$10 ;
+ $C6A1 DEFB $08,$04,$02,$01,$80,$7F,$3C,$1C,$1C,$0F,$02,$04,$04,$04,$39,$49 ;
+ $C6B1 DEFB $91,$33,$53,$53,$49,$3C,$A3,$4F,$5F,$57,$53,$51,$53,$54,$49,$2A ;
+ $C6C1 DEFB $1A,$00,$05,$0A,$09,$04,$02,$01,$00,$02,$00,$F0,$08,$64,$84,$84 ;
+ $C6D1 DEFB $64,$08,$F0,$00,$1E,$00,$00,$1E,$01,$03,$07,$0F,$1F,$3F,$7F,$00 ;
+ $C6E1 DEFB $05,$FF,$FD,$F9,$F1,$E1,$C1,$81,$81,$00,$28,$01,$81,$C1,$F1,$FD ;
+ $C6F1 DEFB $FF,$FF,$1F,$03,$01,$00,$0B,$00,$38,$64,$64,$7C,$38,$00,$01,$00 ;
+ $C701 DEFB $80,$FF,$3D,$39,$39,$F9,$61,$C1,$C1,$C1,$81,$C1,$E1,$E1,$E1,$A1 ;
+ $C711 DEFB $21,$61,$E1,$C0,$C0,$80,$C0,$E0,$F0,$70,$F8,$78,$3C,$3C,$1C,$1C ;
+ $C721 DEFB $1C,$24,$4F,$DF,$5C,$DF,$00,$07,$50,$48,$24,$12,$08,$00,$03,$00 ;
+ $C731 DEFB $21,$33,$3F,$33,$33,$33,$00,$14,$00,$FF,$00,$11,$00,$0F,$1F,$1F ;
+ $C741 DEFB $18,$19,$1E,$1C,$11,$12,$27,$E7,$E7,$E3,$F1,$F8,$FC,$FF,$F8,$FF ;
+ $C751 DEFB $DF,$8F,$00,$35,$00,$FF,$FF,$FC,$E0,$00,$0A,$00,$70,$DF,$8F,$DF ;
+ $C761 DEFB $70,$00,$03,$00,$01,$FF,$00,$07,$3F,$3E,$3C,$3C,$38,$00,$05,$00 ;
+ $C771 DEFB $FF,$00,$0F,$00,$C0,$E0,$30,$98,$4C,$26,$00,$01,$00,$F3,$00,$04 ;
+ $C781 DEFB $63,$F3,$00,$06,$00,$38,$0C,$3C,$6C,$3C,$00,$14,$00,$FF,$00,$02 ;
+ $C791 DEFB $00,$CE,$A8,$CC,$A8,$AE,$00,$0A,$00,$8F,$CF,$CC,$CC,$EC,$1C,$06 ;
+ $C7A1 DEFB $E1,$10,$C8,$E8,$E8,$F0,$E0,$00,$02,$00,$FF,$CC,$CC,$CF,$8F,$00 ;
+ $C7B1 DEFB $2F,$00,$01,$02,$04,$08,$10,$20,$C0,$00,$06,$00,$0E,$19,$19,$1F ;
+ $C7C1 DEFB $0E,$00,$05,$00,$01,$03,$07,$1E,$7C,$FC,$F8,$F0,$E0,$C0,$C0,$80 ;
+ $C7D1 DEFB $00,$02,$00,$01,$03,$03,$07,$00,$05,$00,$FF,$3F,$3F,$00,$14,$00 ;
+ $C7E1 DEFB $37,$36,$B7,$76,$36,$36,$00,$05,$00,$60,$61,$63,$63,$63,$31,$00 ;
+ $C7F1 DEFB $14,$00,$FF,$00,$02,$00,$CA,$AA,$CA,$8A,$8E,$00,$0A,$00,$CC,$CC ;
+ $C801 DEFB $0E,$0E,$0F,$0F,$0F,$8D,$7D,$0F,$01,$00,$05,$00,$E0,$18,$0E,$CD ;
+ $C811 DEFB $CC,$00,$1E,$00,$01,$01,$01,$02,$02,$02,$04,$04,$08,$08,$10,$10 ;
+ $C821 DEFB $20,$20,$40,$40,$80,$00,$0D,$00,$01,$01,$01,$02,$04,$08,$10,$20 ;
+ $C831 DEFB $40,$C0,$80,$00,$01,$00,$01,$01,$03,$07,$07,$0F,$1F,$3F,$3F,$7F ;
+ $C841 DEFB $00,$05,$FF,$FE,$00,$05,$00,$FF,$FF,$FF,$00,$14,$00,$E7,$0C,$CC ;
+ $C851 DEFB $0C,$0C,$07,$00,$06,$00,$CE,$1B,$1B,$1B,$CE,$00,$14,$00,$FF,$00 ;
+ $C861 DEFB $02,$00,$C8,$A8,$C8,$A8,$CE,$00,$0A,$00,$00,$09,$33,$B3,$B3,$73 ;
+ $C871 DEFB $0F,$03,$00,$05,$00,$80,$60,$10,$10,$00,$10,$08,$10,$10,$10,$20 ;
+ $C881 DEFB $20,$20,$40,$40,$40,$80,$80,$80,$00,$06,$00,$01,$01,$01,$03,$03 ;
+ $C891 DEFB $03,$07,$07,$07,$0F,$0F,$0F,$1F,$1E,$1C,$3C,$38,$30,$60,$40,$40 ;
+ $C8A1 DEFB $80,$80,$80,$01,$01,$03,$07,$07,$07,$1F,$1F,$3F,$7F,$7F,$00,$04 ;
+ $C8B1 DEFB $FF,$FE,$FE,$FC,$F8,$F0,$F0,$E0,$C0,$80,$00,$01,$00,$7B,$4A,$42 ;
+ $C8C1 DEFB $4B,$7A,$00,$03,$00,$FF,$FF,$FF,$00,$14,$00,$8F,$D9,$D8,$DB,$D9 ;
+ $C8D1 DEFB $8F,$00,$05,$00,$18,$00,$04,$19,$0D,$00,$14,$00,$FF,$00,$02,$00 ;
+ $C8E1 DEFB $E4,$4A,$4A,$4A,$E6,$00,$0A,$00,$E0,$F0,$F9,$39,$00,$0A,$19,$99 ;
+ $C8F1 DEFB $59,$39,$19,$09,$09,$05,$04,$04,$00,$0F,$02,$00,$04,$04,$08,$09 ;
+ $C901 DEFB $13,$13,$17,$2F,$3F,$3F,$00,$04,$7F,$00,$04,$FF,$FE,$FC,$FC,$F8 ;
+ $C911 DEFB $F0,$F0,$E0,$C0,$C0,$80,$00,$02,$00,$01,$03,$03,$07,$0F,$0F,$1F ;
+ $C921 DEFB $3F,$3F,$7F,$00,$04,$FF,$FE,$FE,$FC,$F8,$F8,$F0,$E0,$E0,$C0,$80 ;
+ $C931 DEFB $80,$00,$0B,$00,$DE,$52,$52,$DC,$52,$00,$03,$00,$FF,$FF,$FF,$00 ;
+ $C941 DEFB $14,$00,$3E,$B3,$33,$BE,$B6,$33,$00,$06,$00,$D8,$00,$04,$A8,$00 ;
+ $C951 DEFB $14,$00,$FF,$00,$02,$00,$AE,$A8,$AC,$A8,$EE,$00,$0A,$00,$70,$F8 ;
+ $C961 DEFB $DC,$00,$06,$8C,$FC,$FC,$00,$0A,$8C,$00,$0A,$00,$01,$03,$03,$07 ;
+ $C971 DEFB $0F,$0F,$1F,$3F,$3F,$7F,$00,$05,$FF,$FE,$FE,$FC,$F8,$F8,$F0,$E0 ;
+ $C981 DEFB $E0,$C0,$80,$00,$02,$00,$01,$01,$03,$07,$0F,$0F,$1F,$3F,$3F,$7F ;
+ $C991 DEFB $00,$05,$FF,$FE,$FC,$FC,$F8,$F0,$F0,$E0,$C0,$80,$80,$00,$17,$00 ;
+ $C9A1 DEFB $EF,$48,$4E,$48,$4F,$00,$03,$00,$FF,$FF,$FF,$00,$14,$00,$3C,$66 ;
+ $C9B1 DEFB $66,$7E,$66,$66,$00,$08,$00,$06,$06,$03,$00,$14,$00,$FF,$00,$02 ;
+ $C9C1 DEFB $00,$0E,$08,$0C,$08,$08,$00,$0A,$00,$F8,$FC,$FE,$00,$06,$C6,$FC ;
+ $C9D1 DEFB $FC,$CE,$00,$09,$C6,$00,$02,$00,$07,$0F,$1F,$1F,$3F,$7F,$7F,$00 ;
+ $C9E1 DEFB $04,$FF,$FE,$FE,$FC,$F8,$F8,$F0,$E0,$E0,$C0,$80,$80,$00,$01,$00 ;
+ $C9F1 DEFB $01,$FF,$80,$9C,$B6,$A2,$A2,$B6,$9C,$80,$80,$80,$00,$10,$81,$00 ;
+ $CA01 DEFB $10,$80,$81,$87,$9F,$FF,$FD,$FA,$F7,$ED,$FD,$FD,$F8,$FD,$FF,$FF ;
+ $CA11 DEFB $80,$80,$90,$B1,$90,$90,$91,$BD,$80,$FF,$00,$03,$00,$FF,$FF,$00 ;
+ $CA21 DEFB $12,$00,$85,$CD,$FD,$CD,$CD,$CD,$00,$05,$00,$00,$05,$60,$C0,$00 ;
+ $CA31 DEFB $14,$00,$FF,$00,$02,$00,$C4,$AA,$CA,$AE,$AA,$00,$0A,$00,$61,$61 ;
+ $CA41 DEFB $00,$05,$73,$7F,$6D,$6D,$6D,$00,$0A,$61,$00,$02,$00,$FE,$FC,$FC ;
+ $CA51 DEFB $F8,$F0,$F0,$E0,$C0,$C0,$80,$00,$02,$00,$01,$03,$03,$07,$0F,$1F ;
+ $CA61 DEFB $1F,$3F,$7F,$7F,$FF,$FF,$FF,$00,$03,$00,$1F,$3F,$7F,$00,$04,$FF ;
+ $CA71 DEFB $FD,$F9,$F8,$F0,$E0,$E0,$C0,$40,$4F,$50,$47,$43,$40,$40,$20,$20 ;
+ $CA81 DEFB $B0,$E8,$28,$20,$20,$22,$23,$20,$10,$10,$18,$14,$12,$11,$20,$70 ;
+ $CA91 DEFB $CC,$C3,$C0,$E0,$E0,$E0,$70,$B8,$FD,$FE,$00,$04,$FF,$00,$02,$00 ;
+ $CAA1 DEFB $E7,$14,$17,$E0,$04,$F3,$00,$01,$00,$FF,$00,$03,$00,$FF,$FF,$00 ;
+ $CAB1 DEFB $12,$00,$F9,$83,$F1,$80,$83,$F9,$00,$05,$00,$33,$33,$3F,$33,$33 ;
+ $CAC1 DEFB $33,$00,$14,$00,$FF,$00,$02,$00,$A4,$EA,$E8,$EA,$A4,$00,$06,$00 ;
+ $CAD1 DEFB $01,$03,$07,$00,$01,$00,$9F,$9F,$00,$07,$98,$9F,$9F,$00,$08,$98 ;
+ $CAE1 DEFB $9F,$9F,$00,$02,$00,$01,$03,$03,$07,$0F,$0F,$1F,$3F,$3F,$7F,$00 ;
+ $CAF1 DEFB $05,$FF,$FE,$FC,$F8,$F8,$F0,$E0,$E0,$C0,$80,$FF,$00,$01,$00,$3F ;
+ $CB01 DEFB $00,$0B,$FF,$7F,$01,$00,$03,$00,$83,$44,$08,$89,$08,$00,$03,$00 ;
+ $CB11 DEFB $08,$08,$08,$3C,$38,$FE,$FF,$FF,$00,$01,$00,$7E,$00,$03,$00,$10 ;
+ $CB21 DEFB $FF,$00,$02,$00,$01,$C6,$38,$38,$7C,$7E,$B9,$38,$10,$38,$38,$FF ;
+ $CB31 DEFB $FF,$00,$02,$00,$DF,$01,$81,$42,$44,$84,$00,$01,$00,$FF,$00,$03 ;
+ $CB41 DEFB $00,$FF,$FF,$00,$12,$00,$E0,$00,$01,$00,$E0,$31,$30,$E0,$00,$06 ;
+ $CB51 DEFB $00,$38,$6C,$78,$60,$3C,$00,$14,$00,$FF,$00,$02,$00,$4E,$A4,$A4 ;
+ $CB61 DEFB $E4,$AE,$00,$01,$00,$1F,$3F,$7F,$7F,$FF,$FF,$FF,$FE,$00,$01,$00 ;
+ $CB71 DEFB $3E,$3F,$3F,$00,$06,$31,$3F,$3F,$33,$00,$09,$31,$00,$02,$00,$FF ;
+ $CB81 DEFB $FF,$FF,$FE,$FC,$FC,$F8,$F0,$F0,$E0,$C0,$C0,$80,$00,$0B,$00,$FF ;
+ $CB91 DEFB $00,$01,$00,$80,$E0,$F8,$FC,$FE,$00,$09,$FF,$1F,$07,$03,$F2,$0A ;
+ $CBA1 DEFB $E2,$C2,$02,$02,$04,$04,$0D,$16,$14,$04,$04,$44,$C4,$04,$08,$08 ;
+ $CBB1 DEFB $18,$28,$48,$88,$04,$1E,$67,$87,$07,$0F,$0F,$0E,$1D,$1B,$BF,$7F ;
+ $CBC1 DEFB $FE,$FF,$FF,$FF,$00,$02,$00,$08,$19,$29,$49,$7D,$08,$00,$01,$00 ;
+ $CBD1 DEFB $FF,$00,$03,$00,$FF,$FF,$00,$13,$00,$01,$00,$01,$00,$F0,$00,$01 ;
+ $CBE1 DEFB $00,$01,$00,$06,$00,$70,$C3,$C6,$C6,$C3,$00,$14,$00,$FF,$FF,$FF ;
+ $CBF1 DEFB $91,$77,$B3,$D7,$31,$FF,$F8,$F0,$F0,$E0,$C0,$80,$00,$03,$00,$19 ;
+ $CC01 DEFB $19,$00,$07,$99,$19,$19,$00,$0A,$99,$00,$02,$00,$80,$00,$17,$00 ;
+ $CC11 DEFB $FF,$00,$07,$01,$00,$09,$81,$01,$01,$00,$08,$81,$00,$10,$01,$81 ;
+ $CC21 DEFB $E1,$F9,$FF,$7F,$BF,$D9,$6E,$7B,$71,$31,$7B,$FF,$FF,$00,$02,$00 ;
+ $CC31 DEFB $F1,$1A,$28,$48,$88,$F3,$00,$01,$00,$FF,$00,$03,$00,$FF,$FF,$00 ;
+ $CC41 DEFB $12,$00,$C7,$CC,$CC,$C7,$C0,$E7,$00,$05,$00,$00,$06,$C0,$00,$14 ;
+ $CC51 DEFB $00,$FF,$00,$08,$00,$04,$0C,$0C,$1C,$3C,$3C,$7C,$FC,$00,$01,$00 ;
+ $CC61 DEFB $F0,$F0,$00,$07,$80,$F0,$F0,$00,$08,$80,$F0,$F0,$00,$52,$00,$FF ;
+ $CC71 DEFB $07,$07,$00,$05,$87,$E7,$07,$FF,$00,$03,$00,$FF,$FF,$00,$12,$00 ;
+ $CC81 DEFB $8F,$D9,$CF,$D9,$D9,$8F,$00,$1F,$00,$80,$80,$80,$00,$84,$F0,$00 ;
+ $CC91 DEFB $14,$00,$3F,$B0,$3E,$83,$B3,$1E,$00,$D0,$00                     ; }
+@label=Graphics_TitleCard_Attributes
+ $CC9C DEFB $00,$42,$78,$00,$0D,$7A,$00,$0D,$78,$79,$00,$05,$78,$00,$0D,$7A ; {Compressed
+ $CCAC DEFB $00,$0B,$78,$79,$79,$79,$7A,$00,$04,$78,$00,$0D,$7A,$00,$13,$78 ; attribute
+ $CCBC DEFB $00,$0D,$7A,$00,$13,$78,$00,$0D,$7A,$00,$13,$78,$00,$0D,$7A,$00 ; data.
+ $CCCC DEFB $09,$78,$79,$79,$7A,$7A,$7A,$00,$1A,$78,$79,$79,$00,$04,$7A,$00 ;
+ $CCDC DEFB $17,$78,$79,$78,$78,$79,$79,$7A,$7A,$7A,$00,$18,$78,$79,$78,$79 ;
+ $CCEC DEFB $79,$00,$05,$38,$00,$18,$78,$79,$79,$7A,$00,$05,$38,$00,$18,$78 ;
+ $CCFC DEFB $79,$79,$7A,$00,$05,$38,$00,$18,$78,$79,$7A,$7A,$00,$05,$38,$00 ;
+ $CD0C DEFB $18,$78,$7A,$7A,$7A,$00,$05,$38,$00,$16,$78,$79,$79,$7A,$7A,$7A ;
+ $CD1C DEFB $00,$05,$38,$00,$15,$78,$79,$79,$7A,$7A,$7A,$78,$00,$05,$38,$00 ;
+ $CD2C DEFB $15,$78,$79,$7A,$7A,$78,$78,$78,$00,$06,$47,$00,$1A,$78,$00,$06 ;
+ $CD3C DEFB $47,$00,$A2,$78                                                 ; }
+ $CD40 DEFB $00,$01,$00                                                     ; Never
+                                                                            ; read: the
+                                                                            ; attributes
+                                                                            ; are
+                                                                            ; complete
+                                                                            ; before
+                                                                            ; these
+                                                                            ; bytes.
+
+; Unused
+u$CD43 DEFS $04
+

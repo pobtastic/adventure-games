@@ -6,10 +6,11 @@ OPTIONS  = -d build/html -t
 OPTIONS += $(foreach theme,$(THEMES),-T $(theme))
 OPTIONS += $(HTML_OPTS)
 
-.PHONY: usage clean aftershock blizzardpass forestatworldsend heroesofkarn hobbit jewelsofbabylon kentilla messagefromandromeda sherlock sidewalk sidneyaffair sidneyaffairside2 theinheritancepanicinlasvegas velnorslair veracruz veracruzpart2 warlord
+.PHONY: usage clean index aftershock blizzardpass forestatworldsend heroesofkarn hobbit jewelsofbabylon kentilla messagefromandromeda sherlock sidewalk sidneyaffair theinheritancepanicinlasvegas velnorslair veracruz warlord
 usage:
 	@echo "Targets:"
 	@echo "  usage                         show this help"
+	@echo "  index                         copy the main index page into the build"
 	@echo "  aftershock                    build the After Shock disassembly"
 	@echo "  blizzardpass                  build the Blizzard Pass disassembly"
 	@echo "  forestatworldsend             build the Forest At World's End disassembly"
@@ -21,11 +22,9 @@ usage:
 	@echo "  sherlock                      build the Sherlock disassembly"
 	@echo "  sidewalk                      build the Sidewalk disassembly"
 	@echo "  sidneyaffair                  build The Sidney Affair disassembly"
-	@echo "  sidneyaffairside2             build The Sidney Affair (side 2) disassembly"
 	@echo "  theinheritancepanicinlasvegas build The Inheritance: Panic in Las Vegas disassembly"
 	@echo "  velnorslair                   build the Velnor's Lair disassembly"
 	@echo "  veracruz                      build the Vera Cruz disassembly"
-	@echo "  veracruzpart2                 build the Vera Cruz (part 2) disassembly"
 	@echo "  warlord                       build the Warlord disassembly"
 	@echo ""
 	@echo "Variables:"
@@ -35,6 +34,14 @@ usage:
 .PHONY: clean
 clean:
 	-rm -rf $(BUILDDIR)/*
+
+# Every game also refreshes the main index page.
+aftershock blizzardpass forestatworldsend heroesofkarn hobbit jewelsofbabylon kentilla messagefromandromeda sherlock sidewalk sidneyaffair theinheritancepanicinlasvegas velnorslair veracruz warlord: index
+
+.PHONY: index
+index:
+	mkdir -p $(BUILDDIR)/html/adventure-games
+	cp sources/index.html $(BUILDDIR)/html/adventure-games/index.html
 
 .PHONY: aftershock
 aftershock:
@@ -124,31 +131,39 @@ sidewalk:
 
 .PHONY: sidneyaffair
 sidneyaffair:
-	if [ ! -f SidneyAffairSide1.z80 ]; then tap2sna.py @sidneyaffair-side1.t2s; fi
-	sna2skool.py -H --ini ListRefs=2 -c sources/sidneyaffair/sidneyaffair.ctl SidneyAffairSide1.z80 > sources/sidneyaffair/sidneyaffair.skool
+	if [ ! -f SidneyAffairPart1.z80 ]; then tap2sna.py @sidneyaffair-part1.t2s; fi
+	if [ ! -f SidneyAffairPart1-loader.z80 ]; then tap2sna.py @sidneyaffair-part1-loader.t2s; fi
+	if [ ! -f SidneyAffairPart2.z80 ]; then tap2sna.py @sidneyaffair-part2.t2s; fi
+	sna2skool.py -H --ini ListRefs=2 -c sources/sidneyaffair/sidneyaffairpart1.ctl SidneyAffairPart1.z80 > sources/sidneyaffair/sidneyaffairpart1.skool
+	sna2skool.py -H --ini ListRefs=2 -c sources/sidneyaffair/sidneyaffairpart1loader.ctl SidneyAffairPart1-loader.z80 > sources/sidneyaffair/sidneyaffairpart1loader.skool
+	sna2skool.py -H --ini ListRefs=2 -c sources/sidneyaffair/sidneyaffairpart2.ctl SidneyAffairPart2.z80 > sources/sidneyaffair/sidneyaffairpart2.skool
 	@python -c "import art; art.tprint('The Sidney Affair')"
-	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/sidneyaffair --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffair.skool sources/sidneyaffair/sidneyaffair.ref
-	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/sidneyaffair/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffair.skool sources/sidneyaffair/sidneyaffair.ref
-
-.PHONY: sidneyaffairside2
-sidneyaffairside2:
-	if [ ! -f SidneyAffairSide2.z80 ]; then tap2sna.py @sidneyaffair-side2.t2s; fi
-	sna2skool.py -H --ini ListRefs=2 -c sources/sidneyaffair/side2.ctl SidneyAffairSide2.z80 > sources/sidneyaffair/side2.skool
-	@python -c "import art; art.tprint('The Sidney Affair 2')"
-	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/sidneyaffair/side2 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/side2.skool sources/sidneyaffair/side2.ref
-	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/sidneyaffair/side2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/side2.skool sources/sidneyaffair/side2.ref
+	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/sidneyaffair/part1 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffairpart1.skool sources/sidneyaffair/sidneyaffairpart1.ref
+	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/sidneyaffair/part1/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffairpart1.skool sources/sidneyaffair/sidneyaffairpart1.ref
+	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/sidneyaffair/part2 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffairpart2.skool sources/sidneyaffair/sidneyaffairpart2.ref
+	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/sidneyaffair/part2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/sidneyaffair/sidneyaffairpart2.skool sources/sidneyaffair/sidneyaffairpart2.ref
 
 .PHONY: theinheritancepanicinlasvegas
 theinheritancepanicinlasvegas:
 	if [ ! -f TheInheritancePart1.z80 ]; then tap2sna.py @theinheritance-part1.t2s; fi
+	if [ ! -f TheInheritancePart1-loader.z80 ]; then tap2sna.py @theinheritance-part1-loader.t2s; fi
 	if [ ! -f TheInheritancePart2.z80 ]; then tap2sna.py @theinheritance-part2.t2s; fi
+	if [ ! -f TheInheritancePart2-loader.z80 ]; then tap2sna.py @theinheritance-part2-loader.t2s; fi
+	if [ ! -f TheInheritancePart3.z80 ]; then tap2sna.py @theinheritance-part3.t2s; fi
+	if [ ! -f TheInheritancePart3-loader.z80 ]; then tap2sna.py @theinheritance-part3-loader.t2s; fi
 	sna2skool.py -H --ini ListRefs=2 -c sources/theinheritancepanicinlasvegas/theinheritancepart1.ctl TheInheritancePart1.z80 > sources/theinheritancepanicinlasvegas/theinheritancepart1.skool
+	sna2skool.py -H --ini ListRefs=2 -c sources/theinheritancepanicinlasvegas/theinheritancepart1loader.ctl TheInheritancePart1-loader.z80 > sources/theinheritancepanicinlasvegas/theinheritancepart1loader.skool
 	sna2skool.py -H --ini ListRefs=2 -c sources/theinheritancepanicinlasvegas/theinheritancepart2.ctl TheInheritancePart2.z80 > sources/theinheritancepanicinlasvegas/theinheritancepart2.skool
+	sna2skool.py -H --ini ListRefs=2 -c sources/theinheritancepanicinlasvegas/theinheritancepart2loader.ctl TheInheritancePart2-loader.z80 > sources/theinheritancepanicinlasvegas/theinheritancepart2loader.skool
+	sna2skool.py -H --ini ListRefs=2 -c sources/theinheritancepanicinlasvegas/theinheritancepart3.ctl TheInheritancePart3.z80 > sources/theinheritancepanicinlasvegas/theinheritancepart3.skool
+	sna2skool.py -H --ini ListRefs=2 -c sources/theinheritancepanicinlasvegas/theinheritancepart3loader.ctl TheInheritancePart3-loader.z80 > sources/theinheritancepanicinlasvegas/theinheritancepart3loader.skool
 	@python -c "import art; art.tprint('The Inheritance: Panic in Las Vegas')"
 	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part1 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart1.skool sources/theinheritancepanicinlasvegas/theinheritancepart1.ref
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part1/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart1.skool sources/theinheritancepanicinlasvegas/theinheritancepart1.ref
 	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part2 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart2.skool sources/theinheritancepanicinlasvegas/theinheritancepart2.ref
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart2.skool sources/theinheritancepanicinlasvegas/theinheritancepart2.ref
+	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part3 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart3.skool sources/theinheritancepanicinlasvegas/theinheritancepart3.ref
+	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/theinheritancepanicinlasvegas/part3/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/theinheritancepanicinlasvegas/theinheritancepart3.skool sources/theinheritancepanicinlasvegas/theinheritancepart3.ref
 
 .PHONY: velnorslair
 velnorslair:
@@ -161,18 +176,18 @@ velnorslair:
 .PHONY: veracruz
 veracruz:
 	if [ ! -f VeraCruzPart1.z80 ]; then tap2sna.py @veracruz-part1.t2s; fi
-	sna2skool.py -H --ini ListRefs=2 -c sources/veracruz/veracruz.ctl VeraCruzPart1.z80 > sources/veracruz/veracruz.skool
-	@python -c "import art; art.tprint('Vera Cruz')"
-	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/veracruz --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruz.skool sources/veracruz/veracruz.ref
-	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/veracruz/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruz.skool sources/veracruz/veracruz.ref
-
-.PHONY: veracruzpart2
-veracruzpart2:
+	if [ ! -f VeraCruzPart1-loader.z80 ]; then tap2sna.py @veracruz-part1-loader.t2s; fi
 	if [ ! -f VeraCruzPart2.z80 ]; then tap2sna.py @veracruz-part2.t2s; fi
-	sna2skool.py -H --ini ListRefs=2 -c sources/veracruz/part2.ctl VeraCruzPart2.z80 > sources/veracruz/part2.skool
-	@python -c "import art; art.tprint('Vera Cruz 2')"
-	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/veracruz/part2 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/part2.skool sources/veracruz/part2.ref
-	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/veracruz/part2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/part2.skool sources/veracruz/part2.ref
+	if [ ! -f VeraCruzPart2-loader.z80 ]; then tap2sna.py @veracruz-part2-loader.t2s; fi
+	sna2skool.py -H --ini ListRefs=2 -c sources/veracruz/veracruzpart1.ctl VeraCruzPart1.z80 > sources/veracruz/veracruzpart1.skool
+	sna2skool.py -H --ini ListRefs=2 -c sources/veracruz/veracruzpart1loader.ctl VeraCruzPart1-loader.z80 > sources/veracruz/veracruzpart1loader.skool
+	sna2skool.py -H --ini ListRefs=2 -c sources/veracruz/veracruzpart2.ctl VeraCruzPart2.z80 > sources/veracruz/veracruzpart2.skool
+	sna2skool.py -H --ini ListRefs=2 -c sources/veracruz/veracruzpart2loader.ctl VeraCruzPart2-loader.z80 > sources/veracruz/veracruzpart2loader.skool
+	@python -c "import art; art.tprint('Vera Cruz')"
+	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/veracruz/part1 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruzpart1.skool sources/veracruz/veracruzpart1.ref
+	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/veracruz/part1/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruzpart1.skool sources/veracruz/veracruzpart1.ref
+	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/veracruz/part2 --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruzpart2.skool sources/veracruz/veracruzpart2.ref
+	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/veracruz/part2/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/veracruz/veracruzpart2.skool sources/veracruz/veracruzpart2.ref
 
 .PHONY: warlord
 warlord:

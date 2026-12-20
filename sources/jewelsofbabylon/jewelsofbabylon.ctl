@@ -93,7 +93,8 @@ b $5CCB BASIC Program
 @ $5CCB label=BasicProgram
 D $5CCB BASIC left below the game. Line 30 runs the tape loader at #R$5B00 and
 . line 40 runs the game at #R$BA50. Line 20 clears up to #N($607B), the byte
-. before the graphics.
+. before the graphics. See the recovered listing on the
+. #LINK(Basic)(BASIC listing) page.
 B $5CCB,$1E Line 10: REM, inverse "BABYLON MAIN BASIC".
 B $5CE9,$96 Line 20: CLEAR 24699: BORDER 0: PAPER 0: INK 0: CLS: PRINT #0; AT
 . 0,0; INK 0; and a row of spaces.

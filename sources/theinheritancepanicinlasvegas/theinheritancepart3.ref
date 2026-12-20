@@ -1,0 +1,127 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+;
+; SkoolKit ref file for The Inheritance: Panic in Las Vegas
+;
+; To build the HTML disassembly, run these commands:
+;   tap2sna.py @theinheritance-part3.t2s
+;   tap2sna.py @theinheritance-part3-loader.t2s
+;   sna2skool.py -H -c sources/theinheritancepanicinlasvegas/theinheritancepart3.ctl TheInheritancePart3.z80 > sources/theinheritancepanicinlasvegas/theinheritancepart3.skool
+;   sna2skool.py -H -c sources/theinheritancepanicinlasvegas/theinheritancepart3loader.ctl TheInheritancePart3-loader.z80 > sources/theinheritancepanicinlasvegas/theinheritancepart3loader.skool
+;   skool2html.py -H sources/theinheritancepanicinlasvegas/theinheritancepart3.skool -T dark -T wide -toOa
+
+[Config]
+Expand=#INCLUDE(Expand)
+RefFiles=../analytics.ref;../bases.ref;changelog.ref;data.ref;pokes.ref;sounds-part3.ref
+HtmlWriterClass=sources:linking.AdventureGamesHtmlWriter
+GameDir=adventure-games/theinheritancepanicinlasvegas/part3
+
+[skool2ctl]
+ListRefs=2
+
+[Game]
+Game=The Inheritance: Panic in Las Vegas
+Logo=#PUSHS #LOADER #SIM(start=$B003,stop=$B02C,sp=$FFF0) #SCR$01(/images/logo) #POPS
+Copyright=&copy; 1987 Infogrames<br />&copy; 2026 ArcadeGeek LTD.
+Repository=https://github.com/pobtastic/adventure-games/tree/main/sources/theinheritancepanicinlasvegas/
+Canonical=https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part3/
+GameIndexUrl=https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part3/
+OgImage=https://skoolkit.arcadegeek.co.uk/adventure-games/theinheritancepanicinlasvegas/part3/images/logo.png
+LinkInternalOperands=1
+AddressAnchor={address#IF({base}==16)(:04x)}
+
+[Titles]
+loader-Index=Loading Code
+
+[OtherCode:loader]
+Source=theinheritancepart3loader.skool
+
+[Paths]
+Sound=sound/sounds.html
+
+[Page:Sound]
+SectionPrefix=Audio
+
+[PageHeaders]
+GameIndex=The complete<>RAM disassembly
+
+[Index:Graphics:Graphics And Sounds]
+Sound
+
+[Bug:roulettefive:Roulette Pays Out On Five]
+Five is meant to lose for every roulette bet except a bet on the number itself,
+but it pays out for bets on black, even and low numbers. One number on the other
+side of each of these bets always loses instead:
+
+#TABLE(default,centre,centre,centre)
+{ =h Bet | =h Wins on | =h Should win on }
+{ Black | 1, 3, 5, 6, 8 | 1, 3, 6, 8 }
+{ Red | 4, 7, 9 | 2, 4, 7, 9 }
+{ Even | 2, 4, 5, 6, 8 | 2, 4, 6, 8 }
+{ Odd | 3, 7, 9 | 1, 3, 7, 9 }
+{ Low | 1, 2, 3, 4, 5 | 1, 2, 3, 4 }
+{ High | 7, 8, 9 | 6, 7, 8, 9 }
+TABLE#
+
+The winning number is picked from a table such as #R$7666, where the five is the
+fifth entry. The entries are counted from zero, so this is number four, but the
+code at #R$6251 looks for number five.
+
+This makes black, even and low the best bets on the table. They win five times
+out of nine, and the others only win three times out of nine.
+
+[Fact:unusedpictures:Unused Pictures]
+The game contains pictures which nothing draws. Several look like parts of a
+casino scene, in which a croupier uses a rake to pull in banknotes:
+
+#UDGTABLE(default,centre,centre)
+{ #PICTURE($F3A6) | #PICTURE($F444) }
+{ #R$F3A6(Rake with banknotes) | #R$F444(Banknotes) }
+{ #PICTURE($F32E) | #PICTURE($F36A) }
+{ #R$F32E(Rake head) | #R$F36A(Rake handle) }
+{ #PICTURE($F2F8) | #PICTURE($9B4A) }
+{ #R$F2F8(Chips) | #R$9B4A(Croupier's hand) }
+UDGTABLE#
+
+There are also eleven sets of eyes looking in different directions, starting
+at #R$F0CA, and a yellow version of the loan office door at #R$B02C. The door
+which is used has red panels, and is at #R$FDAC.
+
+[Expand]
+#DEF(#COLOUR(id)
+  #LET(ink=$id&$07)#IF({ink}>=$00)(INK:
+    #MAP({ink})(
+      UNKNOWN,
+      0:BLACK,
+      1:BLUE,
+      2:RED,
+      3:MAGENTA,
+      4:GREEN,
+      5:CYAN,
+      6:YELLOW,
+      7:WHITE)),
+  #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:
+    #MAP({paper})(
+      UNKNOWN,
+      0:BLACK,
+      1:BLUE,
+      2:RED,
+      3:MAGENTA,
+      4:GREEN,
+      5:CYAN,
+      6:YELLOW,
+      7:WHITE))
+  #LET(bright=$id&$40)#IF({bright}>$00)((BRIGHT))
+  #LET(flash=$id&$80)#IF({flash}>$00)(FLASH: ON))
+#DEF(#CELLCOLOUR(id)
+  #COLOUR(#PEEK($7EC1+$id/$10)+#PEEK($7EB1+$id%$10)))
+#DEF(#SCENE(id)
+  #PUSHS
+  #POKES$4000,$00,$1B00;$7EE3,$00,$09
+  #SIM(start=$5C9E,stop=$5CA8,sp=$FFF0)
+  #SIM(start=$81AE,stop=$820C,a=$id)
+  #SCR$02(scene-#EVAL($id,$10,$02))
+  #POPS)
+#DEF(#PICTURE(addr)
+  #LET(cells=#PEEK($addr)*#PEEK($addr+$01))
+  #UDGARRAY#(#PEEK($addr)(#FOR($00,{cells}-$01)||n|#EVAL($addr+$02+{cells}*$02+#PEEK($addr+$03+n*$02)*$08),#EVAL(#PEEK($7EC1+#PEEK($addr+$02+n*$02)/$10)+#PEEK($7EB1+#PEEK($addr+$02+n*$02)%$10))|;||))(picture-#EVAL($addr,$10,$04)))

@@ -1,0 +1,1082 @@
+@start
+@org=$8000
+@remote=main:$5B00,$5B02
+@expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
+@expand=#IF({asm})(#DEF(#INHERITANCE(part,addr) The Inheritance: Panic in Las Vegas: Part $part))
+
+@rom
+; Show Title Pictures
+;
+; Draws the Infogrames picture, waits, then draws the title picture over
+; it with the name of this part of the game underneath. Finishes by running
+; the code which loads the game.
+;
+; .
+;
+; Clear the screen.
+@label=Show_Title_Pictures
+c$8000 DI            ; Disable interrupts.
+ $8001 PUSH IY       ; Stash #REGiy on the stack.
+ $8003 XOR A         ; {Set the border to black.
+ $8004 OUT ($FE),A   ; }
+ $8006 LD HL,$4000   ; {Write #N$00 to every byte from #N$4000 (screen buffer)
+ $8009 LD DE,$4001   ; to #N$5B00.
+ $800C LD BC,$1B00   ;
+ $800F LD (HL),$00   ;
+ $8011 LDIR          ; }
+; Show the first picture.
+ $8013 CALL $811D    ; Call #R$811D.
+ $8016 LD HL,$FF00   ; {Call #R$81BB with a delay of #N($FF00).
+ $8019 CALL $81BB    ; }
+; Show the title picture.
+ $801C LD HL,$A000   ; {Call #R$827A to draw the picture at #R$A000.
+ $801F CALL $827A    ; }
+; Print the name of this part.
+ $8022 LD A,$07      ; {Write #N$07 (white ink on black paper) to *#R$8329.
+ $8024 LD ($8329),A  ; }
+ $8027 LD A,$02      ; {Call #R$81D6 to print message #N$02.
+ $8029 CALL $81D6    ; }
+; #PUSHS #SIM(start=$8003,stop=$802C,sp=$FFF0)
+; #UDGTABLE(default,centre)
+; { #SCR$02(loading) }
+; UDGTABLE#
+; #POPS
+ $802C POP IY        ; Restore #REGiy from the stack.
+; Copy the code which loads the game into place, and run it.
+ $802E LD HL,$803C   ; {Copy #N($00E1,$04,$04) bytes from #R$803C to
+ $8031 LD DE,$5B00   ; #R$5B00@main(Load_Game).
+ $8034 LD BC,$00E1   ;
+ $8037 LDIR          ; }
+ $8039 JP $5B02      ; Jump to #R$5B02@main(Load_Game_Main_Block).
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B000 }
+; { #INHERITANCE3,$B000 }
+; LIST#
+
+; Game Loading Code
+;
+; Copied to #R$5B00@main(Load_Game), where it is documented.
+@label=Game_Loading_Code
+b$803C DEFB $18,$37,$DD,$21,$00,$5D,$11,$80
+ $8044 DEFB $A2,$31,$F0,$FF,$AF,$37,$CD,$56
+ $804C DEFB $05,$21,$00,$40,$11,$01,$40,$01
+ $8054 DEFB $FF,$1A,$36,$00,$ED,$B0,$DD,$21
+ $805C DEFB $00,$40,$11,$00,$01,$AF,$37,$CD
+ $8064 DEFB $56,$05,$21,$00,$40,$11,$00,$5C
+ $806C DEFB $01,$00,$01,$ED,$B0,$F3,$C3,$00
+ $8074 DEFB $5C,$DD,$21,$00,$40,$11,$11,$00
+ $807C DEFB $AF,$37,$CD,$56,$05,$DD,$21,$00
+ $8084 DEFB $40,$DD,$7E,$00,$FE,$03,$20,$E9
+ $808C DEFB $DD,$5E,$0B,$DD,$56,$0C,$DD,$6E
+ $8094 DEFB $0D,$DD,$66,$0E,$E5,$E5,$DD,$E1
+ $809C DEFB $3E,$FF,$37,$CD,$56,$05,$E1,$E9
+ $80A4 DEFB $61,$64,$61,$70,$74,$61,$74,$69
+ $80AC DEFB $6F,$6E,$20,$45,$48,$20,$53,$65
+ $80B4 DEFB $72,$76,$69,$63,$65,$73,$2F,$46
+ $80BC DEFB $52,$41,$4E,$43,$45,$20,$73,$75
+ $80C4 DEFB $72,$20,$6D,$61,$74,$65,$72,$69
+ $80CC DEFB $65,$6C,$20,$64,$65,$20,$64,$65
+ $80D4 DEFB $76,$65,$6C,$6F,$70,$70,$65,$6D
+ $80DC DEFB $65,$6E,$74,$49,$57,$41,$53,$41
+ $80E4 DEFB $4B,$49,$20,$50,$52,$4F,$49,$43
+ $80EC DEFB $45,$20,$5A,$38,$30,$2E,$43,$6F
+ $80F4 DEFB $6E,$74,$61,$63,$74,$3A,$4D,$72
+ $80FC DEFB $20,$47,$69,$6C,$20,$45,$53,$50
+ $8104 DEFB $45,$43,$48,$45,$20,$74,$65,$6C
+ $810C DEFB $3A,$28,$31,$29,$20,$34,$35,$20
+ $8114 DEFB $30,$39,$20,$32,$31,$20,$34,$30
+ $811C DEFB $00
+
+; Unpack Picture
+;
+; Used by the routine at #R$8000.
+; .
+; Unpacks the Infogrames picture straight onto the screen. The pixels are
+; stored as pairs of bytes: a count, then the byte to repeat. They fill each
+; character cell from top to bottom before moving to the next cell.
+;
+; .
+;
+; #PUSHS #SIM(start=$8003,stop=$8016,sp=$FFF0)
+; #UDGTABLE(default,centre)
+; { #SCR$02(presents) }
+; UDGTABLE#
+; #POPS
+@label=Unpack_Picture
+c$811D LD HL,$4000   ; Point #REGhl at #N$4000 (screen buffer).
+ $8120 LD DE,$9000   ; Point #REGde at #R$9000.
+@label=Unpack_Picture_Pixels_Loop
+*$8123 LD A,(DE)     ; {Fetch the next count, and move the data pointer on.
+ $8124 INC DE        ; }
+ $8125 OR A          ; {Jump to #R$8149 if this is the end of the pixel data.
+ $8126 JR Z,$8149    ; }
+ $8128 LD B,A        ; Store the count in #REGb.
+ $8129 LD A,(DE)     ; {Fetch the byte to repeat, and move the data pointer on.
+ $812A INC DE        ; }
+; Write the byte to the screen, and find the address of the next one.
+@label=Unpack_Picture_Write_Byte
+*$812B PUSH AF       ; Stash the byte on the stack.
+ $812C LD (HL),A     ; Write the byte to the screen buffer.
+ $812D INC H         ; Move down one pixel row.
+ $812E LD A,H        ; Fetch the high byte of the screen address.
+ $812F AND %00000111 ; Keep only bits 0-2.
+ $8131 JR NZ,$8144   ; Jump to #R$8144 if this is still the same character
+                     ; cell.
+ $8133 LD A,H        ; {Move back to the top of the cell.
+ $8134 SUB $08       ;
+ $8136 LD H,A        ; }
+ $8137 INC L         ; {Move to the next cell, and jump to #R$8144 if it is in the same
+ $8138 JR NZ,$8144   ; third of the screen.}
+ $813A LD A,$08      ; {Move to the next third of the screen.
+ $813C ADD A,H       ;
+ $813D LD H,A        ; }
+ $813E CP $58        ; {Jump to #R$8144 unless this is the end of the screen
+ $8140 JR NZ,$8144   ; buffer.}
+ $8142 LD H,$40      ; Go back to the start of the screen buffer.
+@label=Unpack_Picture_Next_Byte
+*$8144 POP AF        ; Restore the byte from the stack.
+ $8145 DJNZ $812B    ; Decrease the count and loop back to #R$812B until it is
+                     ; zero.
+ $8147 JR $8123      ; Jump to #R$8123.
+; Unpack the colours. Each pair of bytes holds a count in the top five
+; bits of the first byte, and the colours in the second.
+@label=Unpack_Picture_Colours
+*$8149 EX DE,HL      ; Point #REGhl at the colour data.
+ $814A LD DE,$5800   ; Point #REGde at #N$5800 (attribute buffer).
+@label=Unpack_Picture_Colours_Loop
+*$814D LD A,(HL)     ; {Fetch the next count, and move the data pointer on.
+ $814E INC HL        ; }
+ $814F OR A          ; {Return if this is the end of the colour data.
+ $8150 RET Z         ; }
+ $8151 SRL A         ; {Move the count down into bits 0-4.
+ $8153 SRL A         ;
+ $8155 SRL A         ; }
+ $8157 JR NC,$815A   ; {This has no effect, as both paths continue at #R$815A.
+ $8159 NOP           ; }
+@label=Unpack_Picture_Get_Colours
+*$815A LD B,A        ; Store the count in #REGb.
+ $815B CALL $816B    ; Call #R$816B.
+ $815E INC HL        ; Move the data pointer on.
+@label=Unpack_Picture_Write_Colours
+*$815F LD (DE),A     ; {Write the colours to the attribute buffer, and move to the next
+ $8160 INC DE        ; cell.}
+ $8161 EX AF,AF'     ; Switch to the shadow #REGaf register.
+ $8162 LD A,D        ; {Return if this is the end of the attribute buffer.
+ $8163 CP $5B        ;
+ $8165 RET Z         ; }
+ $8166 EX AF,AF'     ; Switch back to the normal #REGaf register.
+ $8167 DJNZ $815F    ; Decrease the count and loop back to #R$815F until it is
+                     ; zero.
+ $8169 JR $814D      ; Jump to #R$814D.
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B074 }
+; { #INHERITANCE3,$B074 }
+; LIST#
+
+; Convert Colours
+;
+; Used by the routine at #R$811D.
+; .
+; Converts the two colour numbers in one byte of picture data into an
+; attribute byte.
+;
+;   HL Address of the colour numbers
+; O:A Attribute byte
+@label=Convert_Colours
+c$816B XOR A         ; Set #REGa to #N$00.
+ $816C RLD           ; {Modify the instruction at #R$817C to use the top four
+ $816E LD ($817E),A  ; bits.}
+ $8171 RLD           ; {Modify the instruction at #R$8184 to use the bottom
+ $8173 LD ($8186),A  ; four bits.}
+ $8176 RLD           ; Rotate once more, which restores the picture data.
+ $8178 LD IX,$8199   ; Point #REGix at #R$8199.
+ $817C LD A,(IX+$00) ; Fetch the ink colour.
+ $817F LD C,A        ; Store the ink colour in #REGc.
+ $8180 LD IX,$8189   ; Point #REGix at #R$8189.
+ $8184 LD A,(IX+$00) ; Fetch the paper colour.
+ $8187 OR C          ; Combine it with the ink colour.
+ $8188 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B0C2 }
+; { #INHERITANCE3,$B0C2 }
+; LIST#
+
+; Paper Colours
+;
+; The paper bits for each colour number in the Infogrames picture. Colour
+; numbers #N$00 and #N$01 are the other way round in #R$833A.
+@label=Paper_Colours
+b$8189 DEFB $10,$00,$20,$30,$08,$18,$28,$38
+ $8191 DEFB $10,$00,$20,$30,$08,$18,$28,$38
+
+; Ink Colours
+;
+; The ink bits for each colour number in the Infogrames picture. Colour
+; numbers #N$00 and #N$01 are the other way round in #R$834A.
+@label=Ink_Colours
+b$8199 DEFB $02,$00,$04,$06,$01,$03,$05,$07
+ $81A1 DEFB $02,$00,$04,$06,$01,$03,$05,$07
+
+; Multiply Numbers
+;
+; Used by the routine at #R$827A.
+; .
+; Multiplies two eight bit numbers.
+;
+;   D First number
+;   E Second number
+; O:DE Product
+@label=Multiply_Numbers
+c$81A9 PUSH BC       ; {Stash #REGbc and #REGhl on the stack.
+ $81AA PUSH HL       ; }
+ $81AB LD H,D        ; {Move the first number to the top half of #REGhl, and clear #REGd.
+ $81AC LD D,$00      ; #REGde now holds the second number.
+ $81AE LD L,D        ; }
+ $81AF LD B,$08      ; Set a counter in #REGb for #N$08 bits.
+@label=Multiply_Numbers_Loop
+*$81B1 ADD HL,HL     ; {Double the total, and jump to #R$81B5 if no bit was
+ $81B2 JR NC,$81B5   ; shifted out.}
+ $81B4 ADD HL,DE     ; Add the second number to the total.
+@label=Multiply_Numbers_Next
+*$81B5 DJNZ $81B1    ; Decrease the counter and loop back to #R$81B1 until it
+                     ; is zero.
+ $81B7 EX DE,HL      ; Move the product into #REGde.
+ $81B8 POP HL        ; {Restore #REGhl and #REGbc from the stack.
+ $81B9 POP BC        ; }
+ $81BA RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B100 }
+; { #INHERITANCE3,$B100 }
+; LIST#
+
+; Short Delay
+;
+; Used by the routine at #R$8000.
+; .
+; Pauses for a length of time set by #REGhl.
+;
+; HL Length of the delay
+@label=Short_Delay
+c$81BB PUSH AF       ; Stash #REGaf on the stack.
+@label=Short_Delay_Loop
+*$81BC EX (SP),HL    ; {Waste some time, leaving everything unchanged.
+ $81BD EX (SP),HL    ;
+ $81BE EX (SP),HL    ;
+ $81BF EX (SP),HL    ;
+ $81C0 EX (SP),HL    ;
+ $81C1 EX (SP),HL    ;
+ $81C2 EX (SP),HL    ;
+ $81C3 EX (SP),HL    ; }
+ $81C4 DEC HL        ; {Decrease the delay and loop back to #R$81BC until it is
+ $81C5 LD A,H        ; zero.
+ $81C6 OR L          ;
+ $81C7 JR NZ,$81BC   ; }
+ $81C9 POP AF        ; Restore #REGaf from the stack.
+ $81CA RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B112 }
+; { #INHERITANCE3,$B112 }
+; LIST#
+
+; Print Newline
+;
+; Used by the routine at #R$81D6.
+; .
+; Moves the print position to column #N$02 of the next row.
+@label=Print_Newline
+c$81CB PUSH HL       ; Stash #REGhl on the stack.
+ $81CC LD A,$02      ; {Write #N$02 to the column in *#R$835A.
+ $81CE LD HL,$835A   ;
+ $81D1 LD (HL),A     ; }
+ $81D2 INC HL        ; {Move to the next row.
+ $81D3 INC (HL)      ; }
+ $81D4 POP HL        ; Restore #REGhl from the stack.
+ $81D5 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B122 }
+; { #INHERITANCE3,$B122 }
+; LIST#
+
+; Print Message
+;
+; Used by the routine at #R$8000.
+; .
+; Prints one of the messages at #R$835E. The game has its own copy of
+; this routine.
+;
+; A Message number, counting from one
+;
+; Find the message.
+@label=Print_Message
+c$81D6 LD HL,$835E   ; Point #REGhl at #R$835E.
+ $81D9 DEC A         ; {Jump to #R$81E5 if this is the first message.
+ $81DA JR Z,$81E5    ; }
+ $81DC LD B,A        ; Store the number of messages to skip in #REGb.
+ $81DD LD A,$7F      ; Set #REGa to the terminator, #N$7F.
+@label=Print_Message_Skip_Loop
+*$81DF CP (HL)       ; {Keep looping back to #R$81DF until the terminator is
+ $81E0 INC HL        ; found.
+ $81E1 JR NZ,$81DF   ; }
+ $81E3 DJNZ $81DF    ; Decrease the number of messages to skip and loop back to #R$81DF
+                     ; until it is zero.
+; Print each character until the terminator is reached.
+@label=Print_Message_Loop
+*$81E5 LD A,(HL)     ; {Fetch the next character, and move the message pointer
+ $81E6 INC HL        ; on.}
+ $81E7 CP $7F        ; {Return if this is the terminator.
+ $81E9 RET Z         ; }
+ $81EA CP $0D        ; {Jump to #R$8206 if this is a newline.
+ $81EC JR Z,$8206    ; }
+ $81EE CP $1B        ; {Jump to #R$820B if this sets the colour.
+ $81F0 JR Z,$820B    ; }
+ $81F2 CP $1F        ; {Jump to #R$8242 if this sets the print position.
+ $81F4 JR Z,$8242    ; }
+ $81F6 CP $20        ; {Jump to #R$81FE if this is any other control code.
+ $81F8 JR C,$81FE    ; }
+ $81FA CP $C0        ; {Jump to #R$8201 if this is a character which can be
+ $81FC JR C,$8201    ; printed.}
+@label=Print_Message_Skip_Code
+*$81FE INC HL        ; Skip the byte after the control code.
+ $81FF JR $81E5      ; Jump to #R$81E5.
+@label=Print_Message_Character
+*$8201 CALL $8253    ; Call #R$8253.
+ $8204 JR $81E5      ; Jump to #R$81E5.
+@label=Print_Message_Newline
+*$8206 CALL $81CB    ; Call #R$81CB.
+ $8209 JR $81E5      ; Jump to #R$81E5.
+; Set the colour. Values from #N$40 to #N$47 set the ink, and values
+; from #N$50 to #N$57 set the paper.
+@label=Print_Message_Colour
+*$820B LD A,(HL)     ; Fetch the colour.
+ $820C CP $40        ; {Jump to #R$821C if it is less than #N$40.
+ $820E JR C,$821C    ; }
+ $8210 CP $48        ; {Jump to #R$821F if it is an ink colour.
+ $8212 JR C,$821F    ; }
+ $8214 CP $50        ; {Jump to #R$821C if it is less than #N$50.
+ $8216 JR C,$821C    ; }
+ $8218 CP $58        ; {Jump to #R$821F if it is a paper colour.
+ $821A JR C,$821F    ; }
+@label=Print_Message_Skip_Colour
+*$821C INC HL        ; Ignore the colour.
+ $821D JR $81E5      ; Jump to #R$81E5.
+@label=Print_Message_Set_Colour
+*$821F AND %00000111 ; Keep only bits 0-2.
+ $8221 LD ($823B),A  ; Modify the instruction at #R$8239 to use this colour
+                     ; number.
+ $8224 LD A,($8329)  ; Fetch the current colours from *#R$8329.
+ $8227 BIT 4,(HL)    ; {Jump to #R$8233 if this is a paper colour.
+ $8229 JR NZ,$8233   ; }
+ $822B LD IX,$834A   ; Point #REGix at #R$834A.
+ $822F AND %00111000 ; Keep only the paper bits.
+ $8231 JR $8239      ; Jump to #R$8239.
+@label=Print_Message_Set_Paper
+*$8233 LD IX,$833A   ; Point #REGix at #R$833A.
+ $8237 AND %00000111 ; Keep only the ink bits.
+@label=Print_Message_Store_Colour
+*$8239 OR (IX+$00)   ; Add the new colour.
+ $823C LD ($8329),A  ; Write the new colours to *#R$8329.
+ $823F INC HL        ; Move the message pointer on.
+ $8240 JR $81E5      ; Jump to #R$81E5.
+; Set the print position. The row and column have #N$40 and #N$41 added.
+@label=Print_Message_Position
+*$8242 LD D,(HL)     ; {Fetch the row and column, and move the message pointer
+ $8243 INC HL        ; on.
+ $8244 LD E,(HL)     ;
+ $8245 INC HL        ; }
+ $8246 OR A          ; {Subtract #N$4041 from them, using #REGhl.
+ $8247 LD BC,$4041   ;
+ $824A EX DE,HL      ;
+ $824B SBC HL,BC     ; }
+ $824D LD ($835A),HL ; Write the new print position to *#R$835A.
+ $8250 EX DE,HL      ; Restore the message pointer.
+ $8251 JR $81E5      ; Jump to #R$81E5.
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B12D }
+; { #INHERITANCE3,$B12D }
+; LIST#
+
+; Print Character
+;
+; Used by the routine at #R$81D6.
+; .
+; Prints a character using the font in the ROM, and moves the print
+; position on.
+;
+; A Character to print
+@label=Print_Character
+c$8253 PUSH HL       ; Stash #REGhl on the stack.
+ $8254 LD HL,($835A) ; {Move the print position on by one column.
+ $8257 INC L         ;
+ $8258 LD ($835A),HL ; }
+ $825B INC L         ; {Add one more column for the left margin, and move the position to
+ $825C EX DE,HL      ; #REGde.}
+ $825D CALL $82F8    ; Call #R$82F8.
+ $8260 LD BC,$3C00   ; {Point #REGhl at the character in the ROM font.
+ $8263 LD L,A        ;
+ $8264 LD H,$00      ;
+ $8266 ADD HL,HL     ;
+ $8267 ADD HL,HL     ;
+ $8268 ADD HL,HL     ;
+ $8269 ADD HL,BC     ; }
+ $826A LD B,$08      ; Set a counter in #REGb for #N$08 pixel rows.
+@label=Print_Character_Loop
+*$826C LD A,(HL)     ; {Copy one row of the character to the screen buffer.
+ $826D LD (DE),A     ; }
+ $826E INC D         ; {Move to the next row of both.
+ $826F INC HL        ; }
+ $8270 DJNZ $826C    ; Decrease the counter and loop back to #R$826C until it
+                     ; is zero.
+ $8272 LD A,($8329)  ; {Write the current colours to the attribute buffer.
+ $8275 LD (IY+$00),A ; }
+ $8278 POP HL        ; Restore #REGhl from the stack.
+ $8279 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B1AA }
+; { #INHERITANCE3,$B1AA }
+; LIST#
+
+; Draw Picture
+;
+; Used by the routine at #R$8000.
+; .
+; Draws a picture made from character cells. The game uses the same
+; picture format.
+;
+; HL Address of the picture
+;
+; Find the picture data.
+@label=Draw_Picture
+c$827A LD DE,$0000   ; {Set the position in *#R$835C to the top left of the
+ $827D LD ($835C),DE ; screen.}
+ $8281 LD B,(HL)     ; {Fetch the width, and move the picture pointer on.
+ $8282 LD D,B        ;
+ $8283 INC HL        ; }
+ $8284 LD C,(HL)     ; {Fetch the height.
+ $8285 LD E,C        ; }
+ $8286 DEC C         ; Draw one row less than this.
+ $8287 INC HL        ; Move the picture pointer on to the cells.
+ $8288 SLA E         ; {Call #R$81A9 to find the size of the cell data.
+ $828A CALL $81A9    ; }
+ $828D PUSH HL       ; Stash the cell pointer on the stack.
+ $828E ADD HL,DE     ; {Write the address of the tiles, which follow the cells,
+ $828F LD ($8327),HL ; to *#R$8327.}
+ $8292 LD HL,$2323   ; {Write two INC HL instructions to #R$82A6. They are
+ $8295 LD ($82A6),HL ; already there.}
+ $8298 POP HL        ; Restore the cell pointer from the stack.
+; Draw each row of cells.
+@label=Draw_Picture_Row_Loop
+*$8299 LD DE,($835C) ; Fetch the position from *#R$835C.
+ $829D INC E         ; {Add two columns for the left margin.
+ $829E INC E         ; }
+ $829F CALL $82F8    ; Call #R$82F8.
+ $82A2 PUSH BC       ; Stash the width and the row counter on the stack.
+@label=Draw_Picture_Cell_Loop
+*$82A3 CALL $82B8    ; Call #R$82B8.
+@label=Draw_Picture_Next_Cell
+ $82A6 INC HL        ; {Move the cell pointer on by two bytes.
+ $82A7 INC HL        ; }
+ $82A8 DJNZ $82A3    ; Decrease the width counter and loop back to #R$82A3 until it is
+                     ; zero.
+ $82AA POP BC        ; Restore the width and the row counter from the stack.
+ $82AB DEC C         ; {Decrease the row counter and jump to #R$82B7 if it is
+ $82AC JR Z,$82B7    ; zero.}
+ $82AE LD A,($835D)  ; {Move the position down by one row.
+ $82B1 INC A         ;
+ $82B2 LD ($835D),A  ; }
+ $82B5 JR $8299      ; Jump to #R$8299.
+@label=Draw_Picture_Return
+*$82B7 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B1D1 }
+; { #INHERITANCE3,$B1D1 }
+; LIST#
+
+; Draw Picture Cell
+;
+; Used by the routine at #R$827A.
+; .
+; Draws one character cell of a picture, with its colours.
+;
+; DE Address in the screen buffer
+; HL Address of the cell
+; IY Address in the attribute buffer
+@label=Draw_Picture_Cell
+c$82B8 PUSH BC       ; {Stash #REGbc, #REGhl and #REGde on the stack.
+ $82B9 PUSH HL       ;
+ $82BA PUSH DE       ; }
+ $82BB XOR A         ; Set #REGa to #N$00.
+ $82BC RLD           ; {Modify the instruction at #R$82E2 to use the top four
+ $82BE LD ($82E4),A  ; bits.}
+ $82C1 RLD           ; {Modify the instruction at #R$82EA to use the bottom
+ $82C3 LD ($82EC),A  ; four bits.}
+ $82C6 RLD           ; Rotate once more, which restores the picture data.
+ $82C8 INC HL        ; {Point #REGhl at the tile for this cell.
+ $82C9 LD L,(HL)     ;
+ $82CA LD H,$00      ;
+ $82CC ADD HL,HL     ;
+ $82CD ADD HL,HL     ;
+ $82CE ADD HL,HL     ;
+ $82CF LD DE,($8327) ;
+ $82D3 ADD HL,DE     ; }
+ $82D4 POP DE        ; {Restore the screen address from the stack, but keep a
+ $82D5 PUSH DE       ; copy there.}
+ $82D6 LD B,$08      ; Set a counter in #REGb for #N$08 pixel rows.
+@label=Draw_Picture_Cell_Loop_Rows
+*$82D8 LD A,(HL)     ; {Copy one row of the tile to the screen buffer.
+ $82D9 LD (DE),A     ; }
+ $82DA INC HL        ; {Move to the next row of both.
+ $82DB INC D         ; }
+ $82DC DJNZ $82D8    ; Decrease the counter and loop back to #R$82D8 until it
+                     ; is zero.
+ $82DE LD IX,$834A   ; Point #REGix at #R$834A.
+ $82E2 LD A,(IX+$00) ; Fetch the ink colour.
+ $82E5 LD C,A        ; Store the ink colour in #REGc.
+ $82E6 LD IX,$833A   ; Point #REGix at #R$833A.
+ $82EA LD A,(IX+$00) ; Fetch the paper colour.
+ $82ED OR C          ; Combine it with the ink colour.
+ $82EE LD (IY+$00),A ; Write the colours to the attribute buffer.
+ $82F1 INC IY        ; Move to the next cell in the attribute buffer.
+ $82F3 POP DE        ; {Move to the next cell in the screen buffer.
+ $82F4 INC DE        ; }
+ $82F5 POP HL        ; {Restore #REGhl and #REGbc from the stack.
+ $82F6 POP BC        ; }
+ $82F7 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B20F }
+; { #INHERITANCE3,$B20F }
+; LIST#
+
+; Calculate Screen Address
+;
+; Used by the routines at #R$8253 and #R$827A.
+; .
+; Converts a row and column into addresses in the screen buffer and the
+; attribute buffer.
+;
+;   D Row
+;   E Column
+; O:DE Address in the screen buffer
+; O:IY Address in the attribute buffer
+@label=Calculate_Screen_Address
+c$82F8 PUSH AF       ; {Stash #REGaf and #REGhl on the stack.
+ $82F9 PUSH HL       ; }
+; Calculate the attribute buffer address.
+ $82FA LD H,$00      ; {Set #REGhl to the row multiplied by #N$20.
+ $82FC LD L,D        ;
+ $82FD ADD HL,HL     ;
+ $82FE ADD HL,HL     ;
+ $82FF ADD HL,HL     ;
+ $8300 ADD HL,HL     ;
+ $8301 ADD HL,HL     ; }
+ $8302 PUSH DE       ; Stash the row and column on the stack.
+ $8303 LD D,$58      ; {Add the column and #N$5800 (attribute buffer).
+ $8305 ADD HL,DE     ; }
+ $8306 PUSH HL       ; {Copy the address to #REGiy (using the stack).
+ $8307 POP IY        ; }
+ $8309 POP DE        ; {Restore the row and column, and #REGhl, from the stack.
+ $830A POP HL        ; }
+; Calculate the screen buffer address.
+ $830B LD A,D        ; Copy the row to #REGa.
+ $830C LD D,$40      ; {Jump to #R$831C with #REGd set to #N$40 if the row is in the top
+ $830E SUB $08       ; third of the screen.
+ $8310 JR C,$831C    ; }
+ $8312 LD D,$48      ; {Jump to #R$831C with #REGd set to #N$48 if the row is in the middle
+ $8314 SUB $08       ; third of the screen.
+ $8316 JR C,$831C    ; }
+ $8318 LD D,$50      ; {Set #REGd to #N$50 for the bottom third of the screen.
+ $831A SUB $08       ; }
+@label=Calculate_Screen_Address_Low
+*$831C ADD A,$08     ; Restore the row within this third.
+ $831E RRCA          ; {Multiply it by #N$20.
+ $831F RRCA          ;
+ $8320 RRCA          ; }
+ $8321 ADD A,E       ; {Add the column, and store the result in #REGe.
+ $8322 LD E,A        ; }
+ $8323 POP AF        ; Restore #REGaf from the stack.
+ $8324 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #INHERITANCE1,$B24F }
+; { #INHERITANCE3,$B24F }
+; LIST#
+
+; Display Workspace
+;
+; Holds the state of the printing and drawing routines.
+@label=Display_Workspace
+b$8325 DEFB $00,$00
+ $8327 DEFW $0000                           ; Address of the tiles for the
+                                            ; picture being drawn.
+ $8329 DEFB $00                             ; Current print colours.
+ $832A DEFB $00,$00,$F0,$FF,$00,$80,$00,$00
+ $8332 DEFB $00,$00,$00,$00,$00,$00,$00,$00
+
+; Cell Paper Colours
+;
+; The paper bits for each colour number, used for messages and the title
+; picture.
+@label=Cell_Paper_Colours
+b$833A DEFB $00,$10,$20,$30,$08,$18,$28,$38
+ $8342 DEFB $00,$10,$20,$30,$08,$18,$28,$38
+
+; Cell Ink Colours
+;
+; The ink bits for each colour number, used for messages and the title
+; picture.
+@label=Cell_Ink_Colours
+b$834A DEFB $00,$02,$04,$06,$01,$03,$05,$07
+ $8352 DEFB $00,$02,$04,$06,$01,$03,$05,$07
+
+; Print Position
+;
+; The column, then the row, where the next character is printed.
+@label=Print_Position
+g$835A DEFB $00
+ $835B DEFB $00
+
+; Picture Position
+;
+; The column, then the row, where the next row of the picture is drawn.
+@label=Picture_Position
+g$835C DEFB $00
+ $835D DEFB $00
+
+; Messaging: Part Names
+;
+; .
+;
+; .
+;
+; Message #N$01.
+@label=Messaging_Part_Names
+t$835E DEFB $1F,$57,$41       ; Set the print position.
+ $8361 DEFM "In the building" ; "#STR$8361,$00,$0F"
+ $8370 DEFB $7F               ; Terminator.
+; Message #N$02.
+ $8371 DEFB $1F,$57,$41       ; Set the print position.
+ $8374 DEFM "At the airport"  ; "#STR$8374,$00,$0E"
+ $8382 DEFB $7F               ; Terminator.
+; Message #N$03.
+ $8383 DEFB $1F,$57,$41       ; Set the print position.
+ $8386 DEFM "In Las Vegas"    ; "#STR$8386,$00,$0C"
+ $8392 DEFB $7F               ; Terminator.
+
+; Leftover Code
+;
+; A second copy of the end of #R$82F8. It is never used.
+@label=Leftover_Code
+b$8393 DEFB $48,$D6,$08,$38,$04,$16,$50,$D6
+ $839B DEFB $08,$C6,$08,$0F,$0F,$0F,$83,$5F
+ $83A3 DEFB $F1,$C9
+; An incomplete second copy of the data from #R$8325 onwards.
+ $83A5 DEFB $00,$00,$00,$00,$00,$00,$00,$F0
+ $83AD DEFB $FF,$00,$80,$00,$00,$00,$00,$00
+ $83B5 DEFB $00,$00,$00,$00,$00,$00,$10,$20
+ $83BD DEFB $30,$08,$18,$28,$38,$00,$10,$20
+ $83C5 DEFB $30,$08,$18,$28,$38,$00,$02,$04
+ $83CD DEFB $06,$01,$03,$05,$07,$00,$02,$04
+ $83D5 DEFB $06,$01,$03,$05,$07,$00,$00,$00
+ $83DD DEFB $00,$1F,$57,$41,$49,$6E,$20,$74
+ $83E5 DEFB $68,$65,$20,$62,$75,$69,$6C,$64
+ $83ED DEFB $69,$6E,$67,$7F,$1F,$57,$41,$41
+ $83F5 DEFB $74,$20,$74,$68,$65,$20,$61,$69
+ $83FD DEFB $72,$70,$6F
+
+; Unused
+u$8400 DEFS $0C00
+
+; Infogrames Picture
+;
+; Unpacked by #R$811D, which shows the finished picture.
+;
+; .
+;
+; #PUSHS #SIM(start=$8003,stop=$8016,sp=$FFF0)
+; #UDGTABLE(default,centre)
+; { #SCR$02(presents) }
+; UDGTABLE#
+; #POPS
+; .
+; The pixels, as pairs of bytes: a count, then the byte to repeat.
+@label=Infogrames_Picture
+b$9000 DEFB $7F,$00,$01,$1F,$06,$00,$01,$7F,$01,$FF,$07,$00,$01,$F0,$CB,$00
+ $9010 DEFB $01,$01,$01,$03,$01,$04,$01,$0E,$01,$18,$01,$03,$01,$18,$01,$60
+ $9020 DEFB $02,$80,$0D,$00,$01,$03,$01,$0F,$01,$1F,$01,$3F,$01,$7F,$01,$FF
+ $9030 DEFB $01,$00,$03,$80,$04,$C0,$06,$00,$02,$80,$01,$01,$08,$00,$01,$80
+ $9040 DEFB $01,$C0,$01,$E0,$01,$F0,$01,$F8,$02,$FC,$03,$00,$01,$2F,$01,$5B
+ $9050 DEFB $02,$57,$01,$17,$05,$00,$03,$80,$B0,$00,$01,$38,$01,$60,$01,$70
+ $9060 DEFB $01,$20,$02,$E0,$01,$20,$01,$F0,$08,$00,$02,$01,$01,$03,$01,$06
+ $9070 DEFB $01,$07,$01,$0F,$01,$1D,$01,$3A,$01,$DF,$01,$BF,$01,$7F,$01,$BF
+ $9080 DEFB $01,$7F,$01,$BF,$01,$7F,$01,$FF,$04,$E0,$04,$F0,$04,$80,$04,$C0
+ $9090 DEFB $02,$01,$05,$03,$01,$07,$03,$FE,$01,$FA,$01,$FE,$01,$FB,$01,$FF
+ $90A0 DEFB $01,$FB,$01,$97,$01,$D7,$01,$D6,$01,$FE,$01,$7C,$02,$7E,$01,$7B
+ $90B0 DEFB $B8,$00,$01,$F0,$01,$38,$01,$7E,$01,$37,$01,$0F,$01,$0B,$01,$03
+ $90C0 DEFB $04,$00,$01,$E0,$02,$FF,$01,$77,$01,$37,$01,$75,$01,$3A,$01,$0D
+ $90D0 DEFB $01,$76,$01,$FB,$01,$FD,$01,$7E,$01,$40,$01,$7F,$01,$FF,$01,$7F
+ $90E0 DEFB $01,$BF,$01,$5F,$01,$AF,$01,$F5,$01,$3A,$04,$F8,$04,$FC,$02,$C0
+ $90F0 DEFB $06,$E0,$04,$07,$04,$0F,$01,$FD,$01,$FB,$01,$F5,$01,$FB,$01,$F5
+ $9100 DEFB $01,$EA,$01,$D6,$01,$AC,$01,$73,$02,$7F,$01,$77,$01,$13,$01,$03
+ $9110 DEFB $01,$01,$02,$00,$02,$80,$02,$C0,$02,$E0,$01,$70,$C0,$00,$01,$07
+ $9120 DEFB $01,$0F,$01,$0E,$01,$1C,$02,$18,$01,$1E,$02,$0F,$01,$23,$01,$3C
+ $9130 DEFB $01,$1C,$01,$0C,$01,$0E,$02,$07,$01,$FF,$01,$F8,$04,$00,$01,$C0
+ $9140 DEFB $01,$E0,$01,$00,$01,$02,$03,$03,$02,$07,$01,$03,$01,$FF,$01,$7F
+ $9150 DEFB $01,$07,$01,$90,$01,$1E,$01,$0F,$01,$83,$01,$C1,$01,$38,$01,$F0
+ $9160 DEFB $01,$C0,$03,$00,$01,$E0,$01,$F0,$AA,$00,$01,$FF,$07,$00,$01,$FF
+ $9170 DEFB $07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF
+ $9180 DEFB $07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF
+ $9190 DEFB $07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF
+ $91A0 DEFB $07,$00,$01,$FF,$07,$00,$01,$FF,$85,$00,$01,$71,$07,$20,$02,$C0
+ $91B0 DEFB $01,$E0,$01,$B0,$01,$98,$01,$8C,$01,$86,$01,$83,$01,$39,$07,$10
+ $91C0 DEFB $01,$FF,$01,$81,$02,$80,$01,$88,$01,$F8,$01,$88,$01,$80,$01,$0F
+ $91D0 DEFB $01,$18,$01,$30,$05,$20,$01,$E0,$01,$30,$01,$18,$05,$08,$01,$3F
+ $91E0 DEFB $01,$60,$01,$C0,$05,$80,$01,$83,$01,$C1,$01,$61,$04,$01,$01,$F1
+ $91F0 DEFB $01,$F8,$01,$04,$02,$02,$01,$04,$01,$F8,$01,$08,$01,$04,$02,$01
+ $9200 DEFB $02,$02,$01,$04,$01,$07,$02,$08,$02,$80,$02,$40,$01,$20,$01,$E0
+ $9210 DEFB $02,$10,$01,$E0,$01,$60,$01,$70,$02,$50,$01,$48,$01,$4C,$01,$44
+ $9220 DEFB $01,$07,$01,$06,$01,$0E,$02,$0A,$01,$12,$01,$32,$01,$22,$01,$3F
+ $9230 DEFB $03,$10,$01,$11,$01,$1F,$01,$11,$01,$10,$01,$E3,$01,$24,$03,$04
+ $9240 DEFB $01,$03,$02,$00,$01,$FC,$02,$02,$02,$00,$01,$FC,$01,$06,$01,$02
+ $9250 DEFB $80,$00,$03,$20,$01,$71,$03,$00,$01,$FF,$01,$81,$02,$80,$01,$C0
+ $9260 DEFB $03,$00,$01,$FF,$01,$90,$01,$D0,$01,$70,$01,$31,$03,$00,$01,$FF
+ $9270 DEFB $03,$80,$01,$C0,$03,$00,$01,$FF,$01,$20,$01,$30,$01,$18,$01,$0F
+ $9280 DEFB $03,$00,$01,$FF,$01,$08,$01,$18,$01,$30,$01,$E0,$03,$00,$01,$FF
+ $9290 DEFB $01,$80,$01,$C0,$01,$60,$01,$3F,$03,$00,$01,$FF,$01,$21,$01,$61
+ $92A0 DEFB $01,$E1,$01,$A3,$03,$00,$01,$FF,$01,$04,$02,$02,$01,$03,$03,$00
+ $92B0 DEFB $01,$FF,$01,$08,$02,$18,$01,$38,$03,$00,$01,$FF,$01,$10,$02,$08
+ $92C0 DEFB $01,$1C,$03,$00,$01,$FF,$02,$42,$01,$41,$01,$E1,$03,$00,$01,$FF
+ $92D0 DEFB $02,$42,$01,$82,$01,$87,$03,$00,$01,$FF,$03,$10,$01,$3F,$03,$00
+ $92E0 DEFB $01,$FF,$01,$00,$01,$04,$01,$24,$01,$E3,$03,$00,$01,$FF,$03,$02
+ $92F0 DEFB $01,$FC,$03,$00,$01,$FF,$FF,$00,$A5,$00,$02,$B0,$02,$C8,$04,$00
+ $9300 DEFB $02,$B0,$02,$C8,$04,$00,$02,$70,$02,$88,$04,$00,$02,$78,$02,$80
+ $9310 DEFB $04,$00,$02,$70,$02,$88,$04,$00,$02,$B0,$02,$C8,$04,$40,$02,$F0
+ $9320 DEFB $02,$40,$04,$00,$02,$78,$02,$80,$C0,$00,$02,$C8,$02,$B0,$0A,$80
+ $9330 DEFB $02,$00,$02,$F8,$02,$80,$02,$70,$02,$00,$02,$F0,$02,$08,$02,$F0
+ $9340 DEFB $02,$00,$02,$F8,$02,$80,$02,$70,$02,$00,$06,$88,$02,$00,$02,$40
+ $9350 DEFB $02,$48,$02,$30,$02,$00,$02,$F0,$02,$08,$02,$F0,$A6,$00,$01,$3F
+ $9360 DEFB $03,$20,$04,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00
+ $9370 DEFB $01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00
+ $9380 DEFB $01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00
+ $9390 DEFB $01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00
+ $93A0 DEFB $01,$E0,$03,$20,$78,$00,$08,$20,$02,$F8,$06,$20,$06,$88,$04,$F8
+ $93B0 DEFB $04,$80,$02,$F0,$08,$00,$02,$70,$06,$20,$02,$88,$04,$C8,$02,$A8
+ $93C0 DEFB $06,$88,$04,$F8,$04,$80,$04,$F0,$04,$88,$02,$F0,$02,$70,$06,$20
+ $93D0 DEFB $02,$F8,$08,$20,$02,$50,$06,$88,$04,$C8,$02,$A8,$02,$30,$02,$48
+ $93E0 DEFB $04,$80,$02,$F8,$04,$80,$02,$F0,$08,$20,$78,$00,$0E,$20,$02,$00
+ $93F0 DEFB $06,$88,$02,$00,$04,$80,$02,$F8,$0A,$00,$04,$20,$02,$70,$02,$00
+ $9400 DEFB $04,$98,$02,$88,$02,$00,$06,$88,$02,$00,$04,$80,$02,$F8,$02,$00
+ $9410 DEFB $02,$A0,$02,$90,$02,$88,$02,$00,$04,$20,$02,$70,$02,$00,$06,$20
+ $9420 DEFB $02,$00,$02,$F8,$04,$88,$02,$00,$04,$98,$02,$88,$02,$00,$02,$80
+ $9430 DEFB $02,$48,$02,$30,$02,$00,$04,$80,$02,$F8,$02,$00,$08,$20,$78,$00
+ $9440 DEFB $04,$20,$01,$3F,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF
+ $9450 DEFB $07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF
+ $9460 DEFB $07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF
+ $9470 DEFB $07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF,$07,$00,$01,$FF
+ $9480 DEFB $03,$00,$04,$20,$01,$E0,$FF,$00,$FF,$00,$FF,$00,$FF,$00,$FF,$00
+ $9490 DEFB $FF,$00,$FF,$00,$FF,$00,$FF,$00,$44,$00
+ $949A DEFB $00                                                             ; Terminator.
+; The colours, as pairs of bytes: a count in the top five bits, then the
+; ink and paper colour numbers.
+ $949B DEFB $58,$01,$20,$F1,$08,$41,$08,$21,$08,$81,$18,$F1,$B0,$01,$20,$F1
+ $94AB DEFB $08,$F4,$08,$42,$08,$18,$18,$F1,$B0,$01,$20,$F1,$08,$F4,$08,$42
+ $94BB DEFB $08,$F8,$18,$F1,$B0,$01,$20,$F1,$08,$F4,$08,$42,$08,$F8,$18,$F1
+ $94CB DEFB $B0,$01,$50,$F1,$98,$01,$80,$F1,$80,$01,$80,$F1,$80,$01,$80,$F1
+ $94DB DEFB $F8,$01,$A8,$01,$40,$40,$C0,$01,$40,$40,$A4,$01,$04,$71,$04,$01
+ $94EB DEFB $01,$1A,$1A,$1A,$1A,$1A,$1A,$1A,$1A,$1A,$1A,$1A,$1A,$1A,$1A,$1A
+ $94FB DEFB $1A,$1A,$1A,$1A,$FF,$00
+ $9501 DEFB $00                                                             ; Terminator.
+
+; Unused
+u$9502 DEFS $0AFE
+
+; Title Picture
+;
+; Drawn by #R$827A. The bottom row of cells is never drawn.
+;
+; .
+;
+; #PUSHS #SIM(start=$8003,stop=$8022,sp=$FFF0)
+; #UDGTABLE(default,centre)
+; { #SCR$02(title-picture) }
+; UDGTABLE#
+; #POPS
+@label=Title_Picture
+b$A000 DEFB $1C                                                                                                             ; Width.
+ $A001 DEFB $18                                                                                                             ; Height.
+; The cells. Each has the ink and paper colour numbers, then the tile
+; number.
+ $A002 DEFB $60,$00,$60,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01,$60,$05,$60,$06,$60,$01,$60,$07,$60,$08,$60,$01,$60,$09
+ $A01E DEFB $60,$01,$60,$0A,$60,$0B,$60,$01,$60,$0C,$60,$01,$60,$01,$60,$00,$60,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01
+ $A03A DEFB $60,$00,$60,$01,$30,$01,$30,$0D,$60,$01,$60,$04,$03,$0E,$03,$0F,$03,$0F,$03,$0F,$03,$0F,$03,$0F,$03,$0F,$03,$10
+ $A056 DEFB $03,$11,$03,$12,$60,$0B,$60,$01,$60,$0C,$60,$01,$30,$01,$30,$0D,$60,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01
+ $A072 DEFB $60,$00,$60,$01,$30,$13,$30,$14,$60,$01,$60,$04,$03,$15,$04,$01,$04,$01,$04,$01,$04,$01,$04,$01,$04,$01,$04,$16
+ $A08E DEFB $04,$17,$03,$18,$60,$0B,$60,$01,$60,$0C,$60,$01,$30,$13,$30,$14,$60,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01
+ $A0AA DEFB $60,$00,$60,$01,$90,$19,$90,$1A,$60,$01,$60,$04,$03,$15,$04,$01,$54,$1B,$04,$1C,$04,$1D,$04,$1E,$04,$1F,$04,$01
+ $A0C6 DEFB $04,$16,$03,$20,$60,$0B,$60,$01,$60,$0C,$60,$01,$90,$19,$90,$1A,$60,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01
+ $A0E2 DEFB $60,$00,$30,$01,$C0,$21,$E0,$22,$30,$01,$60,$04,$03,$15,$04,$01,$54,$1B,$04,$23,$04,$24,$04,$24,$04,$24,$04,$25
+ $A0FE DEFB $04,$01,$03,$15,$60,$0B,$60,$01,$60,$0C,$30,$01,$C0,$21,$E0,$22,$30,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01
+ $A11A DEFB $60,$00,$30,$01,$C0,$26,$E0,$27,$30,$01,$60,$04,$03,$15,$04,$28,$04,$29,$06,$2A,$06,$2B,$06,$2C,$06,$2D,$06,$2E
+ $A136 DEFB $04,$2F,$03,$15,$60,$0B,$60,$01,$60,$0C,$30,$01,$C0,$26,$E0,$27,$30,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01
+ $A152 DEFB $60,$00,$30,$01,$C0,$26,$E0,$30,$30,$01,$60,$04,$03,$15,$04,$31,$06,$32,$76,$33,$76,$34,$06,$01,$06,$01,$06,$35
+ $A16E DEFB $04,$36,$03,$15,$60,$0B,$60,$01,$60,$0C,$30,$01,$C0,$26,$E0,$30,$30,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01
+ $A18A DEFB $60,$00,$30,$01,$C0,$37,$E0,$38,$30,$01,$60,$04,$03,$15,$64,$39,$67,$3A,$07,$3B,$07,$3C,$67,$3D,$67,$24,$60,$3E
+ $A1A6 DEFB $04,$3F,$03,$15,$60,$0B,$60,$01,$60,$0C,$30,$01,$C0,$37,$E0,$38,$30,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01
+ $A1C2 DEFB $60,$00,$30,$01,$30,$40,$30,$41,$30,$01,$60,$04,$03,$15,$64,$42,$67,$43,$47,$44,$07,$45,$07,$46,$67,$24,$64,$47
+ $A1DE DEFB $64,$48,$03,$15,$60,$0B,$60,$01,$60,$0C,$30,$01,$30,$40,$30,$41,$30,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01
+ $A1FA DEFB $60,$00,$30,$01,$30,$49,$30,$4A,$30,$01,$60,$04,$03,$15,$04,$01,$74,$4B,$74,$4C,$74,$4D,$74,$24,$76,$4E,$46,$4F
+ $A216 DEFB $46,$50,$03,$15,$60,$0B,$60,$01,$60,$0C,$30,$01,$30,$49,$30,$4A,$30,$01,$60,$02,$60,$03,$60,$01,$60,$04,$60,$01
+ $A232 DEFB $60,$00,$30,$01,$30,$51,$30,$52,$30,$01,$60,$04,$03,$15,$04,$01,$74,$53,$74,$54,$74,$55,$75,$24,$75,$56,$04,$57
+ $A24E DEFB $4B,$01,$4B,$01,$4B,$01,$4B,$01,$4B,$01,$0B,$01,$0B,$01,$0B,$01,$0B,$01,$0B,$01,$0B,$01,$4B,$01,$0B,$58,$60,$01
+ $A26A DEFB $60,$00,$30,$59,$30,$5A,$30,$5B,$30,$5C,$60,$04,$03,$15,$04,$01,$74,$5D,$74,$5E,$74,$5F,$75,$24,$75,$60,$04,$24
+ $A286 DEFB $4B,$01,$0B,$01,$0B,$61,$0B,$62,$0B,$01,$0B,$01,$0B,$01,$0B,$01,$0B,$01,$0B,$01,$0B,$01,$4B,$01,$0B,$01,$60,$01
+ $A2A2 DEFB $60,$00,$30,$63,$30,$64,$30,$65,$30,$66,$60,$04,$03,$15,$04,$67,$75,$68,$74,$69,$75,$6A,$75,$6B,$05,$6C,$04,$24
+ $A2BE DEFB $4B,$01,$0B,$6D,$0B,$6E,$0B,$6F,$0B,$70,$0B,$71,$0B,$72,$0B,$73,$0B,$74,$0B,$75,$0B,$76,$4B,$77,$0B,$01,$60,$01
+ $A2DA DEFB $60,$00,$30,$01,$30,$78,$30,$79,$30,$01,$60,$04,$03,$15,$04,$7A,$05,$7B,$75,$7C,$75,$7D,$05,$01,$05,$7E,$06,$7F
+ $A2F6 DEFB $4B,$01,$0B,$80,$0B,$81,$0B,$82,$0B,$83,$0B,$84,$0B,$85,$0B,$86,$0B,$87,$0B,$88,$0B,$89,$0B,$8A,$0B,$01,$60,$01
+ $A312 DEFB $60,$00,$30,$01,$30,$8B,$30,$8C,$30,$01,$60,$04,$03,$8D,$03,$0F,$03,$0F,$03,$0F,$03,$0F,$03,$0F,$03,$0F,$03,$0F
+ $A32E DEFB $0B,$01,$0B,$8E,$0B,$8F,$0B,$90,$0B,$91,$0B,$91,$0B,$91,$0B,$91,$0B,$91,$0B,$91,$0B,$92,$0B,$93,$0B,$01,$60,$01
+ $A34A DEFB $60,$00,$30,$94,$30,$95,$30,$96,$30,$97,$60,$04,$60,$01,$60,$05,$60,$06,$60,$01,$60,$07,$60,$08,$60,$01,$60,$09
+ $A366 DEFB $0B,$98,$0B,$99,$0B,$9A,$0B,$9B,$0B,$98,$0B,$98,$0B,$98,$0B,$98,$0B,$98,$0B,$98,$0B,$98,$0B,$98,$0B,$98,$60,$01
+ $A382 DEFB $4E,$9C,$4E,$9D,$4E,$9E,$4E,$9F,$4E,$A0,$4E,$A1,$4E,$A2,$4E,$A3,$4E,$A0,$4E,$A1,$4E,$A2,$4E,$A3,$4E,$9D,$4E,$9E
+ $A39E DEFB $4E,$9F,$4E,$A0,$4E,$A1,$4E,$A2,$4E,$A3,$4E,$A4,$4E,$A5,$4E,$A6,$4E,$A7,$4E,$A8,$4E,$A9,$0E,$AA,$60,$04,$60,$01
+ $A3BA DEFB $4E,$AB,$4E,$AC,$4E,$AD,$4E,$AE,$4E,$AF,$4E,$B0,$4E,$B1,$4E,$B2,$4E,$AB,$4E,$AC,$4E,$AD,$4E,$AE,$4E,$AF,$4E,$B0
+ $A3D6 DEFB $4E,$B1,$4E,$B2,$4E,$AB,$4E,$AC,$4E,$AD,$4E,$AE,$4E,$AF,$4E,$B0,$4E,$B1,$4E,$B2,$60,$03,$60,$01,$60,$04,$60,$01
+ $A3F2 DEFB $4E,$B3,$4E,$B4,$4E,$B5,$4E,$B6,$4E,$B7,$4E,$B8,$4E,$B9,$4E,$BA,$4E,$B3,$4E,$B4,$4E,$B5,$4E,$B6,$4E,$B7,$4E,$B8
+ $A40E DEFB $4E,$B9,$4E,$BA,$4E,$B3,$4E,$B4,$4E,$B5,$4E,$B6,$4E,$B7,$4E,$B8,$4E,$B9,$4E,$BA,$60,$03,$60,$01,$60,$04,$60,$01
+ $A42A DEFB $4E,$BB,$4E,$BC,$4E,$BD,$4E,$BE,$4E,$BF,$4E,$C0,$4E,$C1,$4E,$C2,$4E,$BB,$4E,$BC,$4E,$BD,$4E,$BE,$4E,$BF,$4E,$C0
+ $A446 DEFB $4E,$C1,$4E,$C2,$4E,$BB,$4E,$BC,$4E,$BD,$4E,$BE,$4E,$BF,$4E,$C0,$4E,$C1,$4E,$C2,$60,$03,$60,$01,$60,$04,$60,$01
+ $A462 DEFB $4E,$C3,$4E,$C4,$4E,$C5,$4E,$C6,$4E,$C7,$4E,$C8,$4E,$C9,$4E,$CA,$4E,$C3,$4E,$C4,$4E,$C5,$4E,$C6,$4E,$C7,$4E,$C8
+ $A47E DEFB $4E,$C9,$4E,$CA,$4E,$C3,$4E,$C4,$4E,$C5,$4E,$C6,$4E,$C7,$4E,$C8,$4E,$C9,$4E,$CA,$60,$03,$60,$01,$60,$04,$60,$01
+ $A49A DEFB $4E,$CB,$4E,$CC,$4E,$CD,$4E,$CE,$4E,$CF,$4E,$D0,$4E,$D1,$4E,$D2,$4E,$CB,$4E,$CC,$4E,$CD,$4E,$CE,$4E,$CF,$4E,$D0
+ $A4B6 DEFB $4E,$D1,$4E,$D2,$4E,$CB,$4E,$CC,$4E,$CD,$4E,$CE,$4E,$CF,$4E,$D0,$4E,$D1,$4E,$D2,$60,$03,$60,$01,$60,$04,$60,$01
+ $A4D2 DEFB $4E,$D3,$4E,$D4,$4E,$D5,$4E,$D6,$4E,$D7,$4E,$D8,$4E,$D9,$4E,$DA,$4E,$D3,$4E,$D4,$4E,$D5,$4E,$D6,$4E,$D7,$4E,$D8
+ $A4EE DEFB $4E,$D9,$4E,$DA,$4E,$D3,$4E,$D4,$4E,$D5,$4E,$D6,$4E,$D7,$4E,$D8,$4E,$D9,$4E,$DA,$60,$03,$60,$01,$60,$04,$60,$01
+ $A50A DEFB $07,$DB,$07,$DB,$07,$DB,$07,$DB,$07,$DB,$07,$DB,$07,$DB,$07,$DB,$07,$DB,$07,$DB,$07,$DB,$07,$DB,$07,$DB,$07,$DB
+ $A526 DEFB $07,$DB,$07,$DB,$07,$DC,$4E,$DD,$4E,$A4,$4E,$A5,$4E,$A6,$4E,$A7,$4E,$A8,$4E,$A9,$0E,$AA,$60,$01,$60,$DE,$60,$01
+; The tiles.
+ $A542 DEFB $88,$88,$88,$88,$88,$88,$88,$88
+ $A54A DEFB $00,$00,$00,$00,$00,$00,$00,$00
+ $A552 DEFB $04,$04,$04,$04,$04,$04,$04,$04
+ $A55A DEFB $40,$40,$40,$40,$40,$40,$40,$40
+ $A562 DEFB $22,$22,$22,$22,$22,$22,$22,$22
+ $A56A DEFB $01,$01,$01,$01,$01,$01,$01,$01
+ $A572 DEFB $10,$10,$10,$10,$10,$10,$10,$10
+ $A57A DEFB $08,$08,$08,$08,$08,$08,$08,$08
+ $A582 DEFB $80,$80,$80,$80,$80,$80,$80,$80
+ $A58A DEFB $44,$44,$44,$44,$44,$44,$44,$44
+ $A592 DEFB $02,$02,$02,$02,$02,$02,$02,$02
+ $A59A DEFB $20,$20,$20,$20,$20,$20,$20,$20
+ $A5A2 DEFB $11,$11,$11,$11,$11,$11,$11,$11
+ $A5AA DEFB $10,$10,$10,$38,$38,$78,$78,$F8
+ $A5B2 DEFB $00,$7F,$40,$51,$44,$48,$43,$52
+ $A5BA DEFB $00,$FF,$00,$11,$44,$00,$FF,$00
+ $A5C2 DEFB $FC,$FF,$FE,$7F,$3F,$1F,$FF,$07
+ $A5CA DEFB $00,$FF,$00,$08,$A2,$C0,$FF,$F0
+ $A5D2 DEFB $00,$FE,$02,$8A,$22,$12,$C2,$4A
+ $A5DA DEFB $01,$01,$03,$07,$0F,$0F,$1F,$1F
+ $A5E2 DEFB $F0,$F0,$E0,$E0,$E0,$F0,$F0,$F8
+ $A5EA DEFB $42,$4A,$42,$52,$42,$4A,$42,$52
+ $A5F2 DEFB $03,$01,$00,$00,$00,$00,$00,$00
+ $A5FA DEFB $F8,$FC,$FE,$7F,$3F,$1F,$0F,$07
+ $A602 DEFB $42,$4A,$42,$52,$C2,$CA,$E2,$F2
+ $A60A DEFB $1F,$1F,$1F,$1F,$0F,$0F,$03,$00
+ $A612 DEFB $FC,$FC,$FC,$FC,$78,$70,$40,$00
+ $A61A DEFB $08,$1C,$18,$E7,$E7,$1C,$3A,$11
+ $A622 DEFB $00,$00,$00,$00,$00,$01,$0F,$3F
+ $A62A DEFB $00,$00,$00,$00,$00,$FF,$FF,$FF
+ $A632 DEFB $00,$00,$00,$00,$00,$F8,$FF,$FF
+ $A63A DEFB $00,$00,$00,$00,$00,$00,$F0,$FF
+ $A642 DEFB $FA,$FE,$FF,$7F,$7F,$5F,$4F,$57
+ $A64A DEFB $0E,$0F,$0F,$0F,$0F,$0F,$0F,$0F
+ $A652 DEFB $18,$F8,$FC,$FC,$FC,$FC,$FC,$FC
+ $A65A DEFB $7F,$7F,$FF,$FF,$FF,$FF,$FF,$FF
+ $A662 DEFB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+ $A66A DEFB $F0,$F8,$FC,$FE,$FE,$FF,$FF,$FF
+ $A672 DEFB $0F,$0F,$0F,$0F,$0F,$0F,$0F,$0F
+ $A67A DEFB $FC,$FC,$FC,$FE,$FE,$FC,$F0,$F8
+ $A682 DEFB $00,$00,$00,$00,$01,$07,$1F,$3F
+ $A68A DEFB $00,$00,$00,$1F,$FF,$FF,$FF,$FF
+ $A692 DEFB $FF,$F8,$07,$FF,$FF,$FE,$F0,$C0
+ $A69A DEFB $E0,$1F,$FF,$FF,$FF,$00,$00,$00
+ $A6A2 DEFB $03,$FC,$FF,$FF,$FF,$0F,$00,$00
+ $A6AA DEFB $FF,$0F,$F0,$FF,$FF,$FF,$1F,$01
+ $A6B2 DEFB $FF,$FF,$FF,$1F,$E7,$F9,$FE,$FF
+ $A6BA DEFB $00,$00,$00,$00,$00,$00,$00,$80
+ $A6C2 DEFB $F8,$F8,$F8,$F8,$F8,$F8,$F8,$F8
+ $A6CA DEFB $3F,$7F,$7F,$7F,$3F,$0F,$01,$00
+ $A6D2 DEFB $FF,$FC,$F0,$E0,$C0,$80,$00,$00
+ $A6DA DEFB $06,$0C,$18,$38,$78,$7C,$FF,$FF
+ $A6E2 DEFB $00,$00,$00,$00,$00,$00,$80,$FF
+ $A6EA DEFB $3F,$0F,$07,$03,$03,$01,$01,$01
+ $A6F2 DEFB $E0,$F0,$F8,$FC,$FC,$FE,$FE,$FE
+ $A6FA DEFB $0F,$0F,$0F,$0F,$0F,$0F,$0F,$00
+ $A702 DEFB $F8,$F8,$F8,$F8,$F8,$F8,$F8,$00
+ $A70A DEFB $01,$03,$03,$07,$07,$0F,$0F,$0F
+ $A712 DEFB $FE,$FE,$FC,$FC,$FC,$FC,$FC,$FE
+ $A71A DEFB $00,$00,$60,$90,$88,$EB,$EF,$EC
+ $A722 DEFB $00,$00,$18,$24,$42,$72,$F2,$F3
+ $A72A DEFB $3F,$1F,$0F,$07,$03,$03,$03,$01
+ $A732 DEFB $FE,$FE,$FE,$FE,$FE,$FE,$FE,$FE
+ $A73A DEFB $FC,$FC,$F8,$F0,$E0,$80,$00,$00
+ $A742 DEFB $3F,$17,$2B,$17,$2B,$14,$FF,$FF
+ $A74A DEFB $FE,$FE,$FE,$FE,$FE,$3E,$FF,$FF
+ $A752 DEFB $0F,$0F,$0F,$0F,$07,$07,$03,$00
+ $A75A DEFB $FF,$F0,$E0,$E0,$F0,$F8,$FC,$FE
+ $A762 DEFB $FE,$00,$01,$02,$02,$02,$32,$39
+ $A76A DEFB $73,$42,$24,$18,$00,$00,$00,$00
+ $A772 DEFB $FF,$00,$00,$00,$00,$00,$00,$00
+ $A77A DEFB $FC,$FC,$FD,$FD,$FD,$FB,$FB,$FB
+ $A782 DEFB $38,$FC,$FC,$FE,$FE,$FE,$FE,$FE
+ $A78A DEFB $00,$35,$0B,$15,$0B,$05,$0B,$05
+ $A792 DEFB $3C,$FC,$F8,$F8,$F8,$F0,$F0,$F0
+ $A79A DEFB $00,$01,$03,$03,$07,$07,$0F,$0F
+ $A7A2 DEFB $66,$3F,$8D,$E1,$F7,$F7,$F7,$F7
+ $A7AA DEFB $FF,$7F,$7F,$BF,$DF,$DF,$EF,$EF
+ $A7B2 DEFB $00,$80,$80,$C0,$E0,$FC,$FF,$FF
+ $A7BA DEFB $08,$08,$10,$10,$20,$40,$80,$00
+ $A7C2 DEFB $01,$03,$03,$07,$0F,$1F,$3F,$FF
+ $A7CA DEFB $0B,$00,$05,$03,$05,$03,$05,$03
+ $A7D2 DEFB $F0,$60,$E0,$E0,$E0,$E0,$E0,$E0
+ $A7DA DEFB $1F,$1F,$3F,$3C,$7B,$7B,$7B,$FB
+ $A7E2 DEFB $F7,$F0,$8F,$7F,$FF,$FF,$FF,$FF
+ $A7EA DEFB $F7,$F7,$3B,$9B,$CD,$E5,$FE,$FE
+ $A7F2 DEFB $FE,$FE,$FE,$FC,$FC,$F8,$F8,$F0
+ $A7FA DEFB $F0,$FE,$FF,$FF,$FF,$FF,$FF,$FF
+ $A802 DEFB $03,$00,$00,$00,$00,$00,$00,$00
+ $A80A DEFB $00,$00,$00,$00,$01,$01,$03,$03
+ $A812 DEFB $00,$3F,$6A,$D5,$AB,$57,$FF,$57
+ $A81A DEFB $F0,$FC,$FE,$FF,$FF,$FF,$FF,$7E
+ $A822 DEFB $00,$00,$00,$00,$80,$80,$C0,$C0
+ $A82A DEFB $F7,$F7,$F7,$F7,$F7,$F7,$F9,$FE
+ $A832 DEFB $FF,$FF,$FF,$FF,$FF,$FF,$FF,$7F
+ $A83A DEFB $FD,$FD,$FB,$FF,$FF,$FF,$FF,$FF
+ $A842 DEFB $F0,$E0,$E0,$C0,$C0,$80,$00,$00
+ $A84A DEFB $00,$00,$00,$00,$00,$03,$0C,$18
+ $A852 DEFB $00,$00,$00,$00,$00,$C0,$20,$20
+ $A85A DEFB $02,$03,$00,$00,$00,$00,$00,$00
+ $A862 DEFB $AB,$56,$AB,$00,$7F,$55,$2A,$15
+ $A86A DEFB $EF,$FD,$FF,$78,$FE,$FE,$FC,$F8
+ $A872 DEFB $C0,$C0,$80,$00,$00,$00,$00,$00
+ $A87A DEFB $01,$03,$03,$07,$07,$07,$0F,$0F
+ $A882 DEFB $7F,$7F,$3F,$1F,$0F,$07,$01,$00
+ $A88A DEFB $83,$FC,$FF,$FF,$FF,$FF,$FF,$FF
+ $A892 DEFB $FF,$FF,$FF,$FF,$FF,$FF,$FC,$F0
+ $A89A DEFB $FE,$FC,$F8,$F0,$C0,$00,$00,$00
+ $A8A2 DEFB $01,$01,$01,$03,$03,$07,$1F,$FF
+ $A8AA DEFB $03,$04,$04,$04,$03,$00,$01,$01
+ $A8B2 DEFB $E0,$7F,$E0,$C0,$C4,$F8,$80,$99
+ $A8BA DEFB $60,$80,$00,$00,$00,$70,$C8,$89
+ $A8C2 DEFB $00,$00,$06,$06,$47,$46,$C6,$66
+ $A8CA DEFB $00,$00,$00,$00,$C0,$0E,$19,$18
+ $A8D2 DEFB $00,$00,$00,$00,$00,$89,$8E,$96
+ $A8DA DEFB $00,$00,$00,$00,$00,$98,$66,$66
+ $A8E2 DEFB $00,$00,$00,$00,$00,$0E,$19,$31
+ $A8EA DEFB $00,$00,$00,$00,$00,$26,$59,$59
+ $A8F2 DEFB $00,$00,$0C,$0C,$0F,$0C,$8C,$8C
+ $A8FA DEFB $00,$00,$00,$00,$80,$00,$00,$00
+ $A902 DEFB $00,$0F,$00,$02,$05,$02,$05,$0A
+ $A90A DEFB $E0,$F0,$E0,$E0,$E0,$E0,$E0,$D0
+ $A912 DEFB $0F,$0F,$0F,$1F,$1F,$1F,$1F,$1F
+ $A91A DEFB $80,$80,$C0,$F0,$FC,$FF,$FF,$FF
+ $A922 DEFB $3F,$07,$02,$02,$02,$02,$02,$02
+ $A92A DEFB $C0,$00,$00,$00,$C0,$C0,$00,$00
+ $A932 DEFB $FF,$7F,$7F,$3F,$3F,$1F,$1F,$0F
+ $A93A DEFB $9F,$0F,$0F,$9F,$FF,$FF,$FF,$FF
+ $A942 DEFB $01,$01,$00,$00,$00,$00,$00,$00
+ $A94A DEFB $85,$85,$C7,$78,$00,$00,$00,$00
+ $A952 DEFB $92,$E6,$CA,$F1,$00,$00,$00,$00
+ $A95A DEFB $6E,$76,$67,$C3,$00,$00,$00,$00
+ $A962 DEFB $18,$18,$38,$CF,$00,$00,$00,$00
+ $A96A DEFB $96,$A6,$A6,$46,$00,$00,$00,$00
+ $A972 DEFB $66,$66,$66,$63,$00,$00,$00,$00
+ $A97A DEFB $32,$3C,$79,$9E,$00,$00,$00,$00
+ $A982 DEFB $59,$99,$19,$18,$00,$00,$00,$00
+ $A98A DEFB $8C,$8C,$9C,$E7,$00,$00,$00,$00
+ $A992 DEFB $00,$70,$88,$08,$08,$08,$18,$10
+ $A99A DEFB $05,$0A,$05,$1B,$15,$1B,$25,$2B
+ $A9A2 DEFB $F0,$F0,$F0,$E8,$F8,$F8,$F4,$FC
+ $A9AA DEFB $52,$43,$48,$44,$51,$40,$7F,$00
+ $A9B2 DEFB $00,$00,$00,$00,$00,$00,$07,$7F
+ $A9BA DEFB $00,$00,$00,$00,$00,$07,$FF,$FF
+ $A9C2 DEFB $00,$00,$00,$00,$0F,$FF,$FF,$FE
+ $A9CA DEFB $00,$00,$00,$00,$FF,$FF,$FF,$00
+ $A9D2 DEFB $00,$00,$01,$1F,$FE,$F0,$00,$00
+ $A9DA DEFB $30,$60,$C0,$80,$00,$00,$00,$00
+ $A9E2 DEFB $00,$00,$07,$1A,$15,$60,$FF,$AA
+ $A9EA DEFB $D7,$AF,$01,$AF,$5F,$03,$FF,$AB
+ $A9F2 DEFB $FF,$FD,$FF,$FF,$FF,$FF,$FF,$FF
+ $A9FA DEFB $00,$00,$E0,$38,$F8,$C6,$FF,$FF
+ $AA02 DEFB $00,$00,$00,$00,$00,$00,$00,$AA
+ $AA0A DEFB $1F,$07,$00,$00,$00,$00,$00,$AA
+ $AA12 DEFB $FF,$80,$00,$00,$00,$00,$00,$AA
+ $AA1A DEFB $80,$00,$00,$00,$00,$00,$00,$AA
+ $AA22 DEFB $10,$0D,$00,$00,$00,$18,$48,$23
+ $AA2A DEFB $09,$2C,$00,$00,$00,$C2,$88,$E8
+ $AA32 DEFB $21,$38,$00,$00,$00,$30,$C2,$3D
+ $AA3A DEFB $80,$48,$00,$00,$00,$C0,$07,$3F
+ $AA42 DEFB $E6,$26,$00,$00,$00,$43,$CE,$24
+ $AA4A DEFB $0C,$C2,$00,$00,$00,$18,$70,$E7
+ $AA52 DEFB $02,$20,$00,$00,$00,$20,$42,$63
+ $AA5A DEFB $1D,$E0,$00,$00,$00,$60,$2F,$B4
+ $AA62 DEFB $8C,$60,$00,$00,$00,$2C,$98,$51
+ $AA6A DEFB $06,$18,$00,$00,$00,$0E,$78,$E3
+ $AA72 DEFB $08,$30,$00,$00,$00,$30,$62,$4E
+ $AA7A DEFB $14,$A0,$00,$00,$00,$00,$07,$39
+ $AA82 DEFB $40,$70,$00,$00,$00,$E1,$02,$CD
+ $AA8A DEFB $52,$39,$00,$00,$00,$10,$71,$F2
+ $AA92 DEFB $0F,$0F,$0F,$07,$03,$03,$03,$0F
+ $AA9A DEFB $FF,$FF,$AA,$10,$09,$06,$03,$00
+ $AAA2 DEFB $FF,$FF,$AA,$04,$04,$0A,$00,$92
+ $AAAA DEFB $FF,$FF,$AA,$00,$20,$10,$20,$10
+ $AAB2 DEFB $FF,$FF,$AA,$00,$00,$08,$04,$00
+ $AABA DEFB $FF,$FF,$AA,$00,$00,$00,$00,$00
+ $AAC2 DEFB $FF,$FF,$AA,$00,$08,$04,$00,$02
+ $AACA DEFB $FF,$FF,$AA,$04,$08,$08,$08,$04
+ $AAD2 DEFB $FF,$FF,$AA,$00,$00,$00,$60,$20
+ $AADA DEFB $00,$04,$12,$02,$00,$00,$41,$00
+ $AAE2 DEFB $FF,$7F,$A0,$88,$08,$80,$04,$80
+ $AAEA DEFB $FF,$FF,$08,$84,$45,$04,$20,$24
+ $AAF2 DEFB $FF,$FF,$00,$00,$00,$81,$72,$1A
+ $AAFA DEFB $FF,$FF,$00,$10,$00,$08,$08,$04
+ $AB02 DEFB $FF,$FF,$00,$40,$41,$20,$31,$10
+ $AB0A DEFB $FC,$FC,$4E,$2E,$AE,$9D,$0D,$0C
+ $AB12 DEFB $68,$20,$74,$21,$04,$08,$04,$08
+ $AB1A DEFB $00,$00,$12,$09,$04,$02,$01,$40
+ $AB22 DEFB $82,$81,$80,$A0,$20,$90,$01,$80
+ $AB2A DEFB $FF,$C2,$C0,$C2,$C2,$C2,$E2,$E2
+ $AB32 DEFB $BF,$06,$02,$08,$10,$00,$40,$28
+ $AB3A DEFB $FF,$02,$01,$40,$80,$9C,$80,$78
+ $AB42 DEFB $F8,$18,$14,$14,$91,$D0,$10,$00
+ $AB4A DEFB $4E,$CE,$8D,$4D,$0C,$CC,$4C,$6C
+ $AB52 DEFB $01,$06,$02,$02,$82,$40,$28,$10
+ $AB5A DEFB $00,$10,$00,$10,$04,$40,$54,$06
+ $AB62 DEFB $80,$80,$80,$A9,$A0,$90,$88,$08
+ $AB6A DEFB $C2,$C2,$C3,$F0,$DE,$C3,$FF,$FF
+ $AB72 DEFB $08,$08,$0E,$00,$84,$42,$FF,$FF
+ $AB7A DEFB $00,$82,$FC,$00,$08,$04,$FF,$FF
+ $AB82 DEFB $10,$50,$40,$30,$1C,$12,$E0,$F1
+ $AB8A DEFB $0E,$0C,$0D,$1C,$0C,$0C,$0C,$0C
+ $AB92 DEFB $00,$04,$86,$02,$80,$C1,$60,$20
+ $AB9A DEFB $00,$00,$00,$00,$20,$01,$08,$02
+ $ABA2 DEFB $04,$82,$81,$98,$86,$80,$80,$5F
+ $ABAA DEFB $00,$00,$80,$04,$02,$81,$00,$BF
+ $ABB2 DEFB $41,$00,$20,$00,$10,$08,$00,$E7
+ $ABBA DEFB $01,$01,$81,$41,$21,$10,$00,$C3
+ $ABC2 DEFB $01,$10,$08,$88,$02,$81,$00,$AF
+ $ABCA DEFB $0C,$8C,$0C,$8C,$8E,$8C,$0D,$C5
+ $ABD2 DEFB $20,$10,$10,$00,$10,$10,$00,$90
+ $ABDA DEFB $02,$01,$00,$00,$00,$00,$00,$00
+ $ABE2 DEFB $00,$00,$80,$10,$60,$28,$08,$02
+ $ABEA DEFB $50,$48,$20,$84,$51,$00,$14,$08
+ $ABF2 DEFB $02,$41,$20,$00,$00,$50,$18,$08
+ $ABFA DEFB $00,$00,$81,$40,$70,$10
+

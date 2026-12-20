@@ -13,12 +13,15 @@
 # You should have received a copy of the GNU General Public License along with
 # this program. If not, see <http://www.gnu.org/licenses/>.
 
+from os.path import dirname, join
+
 from skoolkit.skoolhtml import HtmlWriter, T_LAYOUT
-from skoolkit.skoolmacro import parse_ints, parse_r
+from skoolkit.skoolmacro import parse_brackets, parse_ints, parse_r
 
 class AdventureGamesHtmlWriter(HtmlWriter):
 	def init(self):
 		self._type = 'asm' if self.base == 16 else 'dec/asm'
+		self._loader_snapshot = None
 
 	def format_template(self, name, fields):
 		if name == T_LAYOUT and self._get_page_id() == 'GameIndex':
@@ -26,6 +29,25 @@ class AdventureGamesHtmlWriter(HtmlWriter):
 				if section['header'] == 'Other code':
 					section['header'] = 'Other Code'
 		return HtmlWriter.format_template(self, name, fields)
+
+	def expand_loader(self, text, index, cwd):
+		# #LOADER
+		# Replaces the current memory snapshot with that of the [OtherCode:loader]
+		# disassembly. Use between #PUSHS and #POPS.
+		if self._loader_snapshot is None:
+			source = self.get_dictionary('OtherCode:loader')['Source']
+			skoolfile = join(dirname(self.parser.skoolfile), source)
+			self._loader_snapshot = self.parser.clone(skoolfile).snapshot
+		self.snapshot = self._loader_snapshot.copy()
+		return index, ''
+
+	def _link_code(self, path, address, code_id, link_text):
+		# Links to another game. If no code ID is given, use that of the current
+		# page, so that a loader links to the other game's loader.
+		code_path = self.get_code_path(code_id or self.code_id)
+		if self.base != 16:
+			code_path = f"dec/{code_path}"
+		return self.format_link(f"/adventure-games/{path}/{code_path}/{self.asm_fname(address)}", link_text)
 
 	def expand_shock(self, text, index, cwd):
 		# #SHOCKaddress[#anchor][(link text)]
@@ -112,24 +134,28 @@ class AdventureGamesHtmlWriter(HtmlWriter):
 		end, addr_str, address, code_id, anchor, link_text = parse_r(self.fields, text, index)
 		if not link_text:
 			link_text = "The Sidney Affair"
-		href = self._asm_relpath(cwd, address, code_id, True)
-		return end, self.format_link(f"/adventure-games/sidneyaffair/{self._type}/{href}", link_text)
+		return end, self._link_code("sidneyaffair/part1", address, code_id, link_text)
 
 	def expand_sidneytwo(self, text, index, cwd):
 		# #SIDNEYTWOaddress[#anchor][(link text)]
 		end, addr_str, address, code_id, anchor, link_text = parse_r(self.fields, text, index)
 		if not link_text:
-			link_text = "The Sidney Affair: Side 2"
+			link_text = "The Sidney Affair: Part 2"
 		href = self._asm_relpath(cwd, address, code_id, True)
-		return end, self.format_link(f"/adventure-games/sidneyaffair/side2/{self._type}/{href}", link_text)
+		return end, self.format_link(f"/adventure-games/sidneyaffair/part2/{self._type}/{href}", link_text)
 
 	def expand_inheritance(self, text, index, cwd):
-		# #INHERITANCEaddress[#anchor][(link text)]
-		end, addr_str, address, code_id, anchor, link_text = parse_r(self.fields, text, index)
+		# #INHERITANCEpart,address[(link text)]
+		# The loaders have their own pages, so link to those from a loader.
+		end, part, address = parse_ints(text, index, 2)
+		end, link_text = parse_brackets(text, end)
 		if not link_text:
-			link_text = "The Inheritance: Panic in Las Vegas"
-		href = self._asm_relpath(cwd, address, code_id, True)
-		return end, self.format_link(f"/adventure-games/theinheritancepanicinlasvegas/part1/{self._type}/{href}", link_text)
+			link_text = f"The Inheritance: Panic in Las Vegas: Part {part}"
+		code_path = self.get_code_path(self.code_id)
+		if self.base != 16:
+			code_path = f"dec/{code_path}"
+		href = f"/adventure-games/theinheritancepanicinlasvegas/part{part}/{code_path}/{self.asm_fname(address)}"
+		return end, self.format_link(href, link_text)
 
 	def expand_velnor(self, text, index, cwd):
 		# #VELNORaddress[#anchor][(link text)]
@@ -144,16 +170,14 @@ class AdventureGamesHtmlWriter(HtmlWriter):
 		end, addr_str, address, code_id, anchor, link_text = parse_r(self.fields, text, index)
 		if not link_text:
 			link_text = "Vera Cruz"
-		href = self._asm_relpath(cwd, address, code_id, True)
-		return end, self.format_link(f"/adventure-games/veracruz/{self._type}/{href}", link_text)
+		return end, self._link_code("veracruz/part1", address, code_id, link_text)
 
 	def expand_veracruztwo(self, text, index, cwd):
 		# #VERACRUZTWOaddress[#anchor][(link text)]
 		end, addr_str, address, code_id, anchor, link_text = parse_r(self.fields, text, index)
 		if not link_text:
 			link_text = "Vera Cruz: Part 2"
-		href = self._asm_relpath(cwd, address, code_id, True)
-		return end, self.format_link(f"/adventure-games/veracruz/part2/{self._type}/{href}", link_text)
+		return end, self._link_code("veracruz/part2", address, code_id, link_text)
 
 	def expand_warlord(self, text, index, cwd):
 		# #WARLORDaddress[#anchor][(link text)]
