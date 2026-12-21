@@ -10,12 +10,14 @@ OPTIONS += $(HTML_OPTS)
 usage:
 	@echo "Targets:"
 	@echo "  usage                         show this help"
+	@echo "  all                           build every disassembly"
+	@echo "  clean                         delete everything in the build directory"
 	@echo "  index                         copy the main index and landing pages into the build"
 	@echo "  aftershock                    build the After Shock disassembly"
 	@echo "  blizzardpass                  build the Blizzard Pass disassembly"
 	@echo "  forestatworldsend             build the Forest At World's End disassembly"
 	@echo "  heroesofkarn                  build the Heroes Of Karn disassembly"
-	@echo "  hobbit                        build the The Hobbit disassembly"
+	@echo "  hobbit                        build The Hobbit disassembly"
 	@echo "  jewelsofbabylon               build the Jewels Of Babylon disassembly"
 	@echo "  kentilla                      build the Kentilla disassembly"
 	@echo "  messagefromandromeda          build the Message from Andromeda disassembly"
@@ -204,6 +206,5 @@ warlord:
 	skool2html.py $(OPTIONS) -H -c Config/GameDir=adventure-games/warlord --var pub=2 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/warlord/warlord.skool sources/warlord/warlord.ref
 	skool2html.py $(OPTIONS) -D -c Config/GameDir=adventure-games/warlord/dec --var pub=4 -c Config/InitModule=$(SKOOLKIT_HOME)/tools:publish sources/warlord/warlord.skool sources/warlord/warlord.ref
 
-all: index
-	utils/mkhtml.py $(OPTIONS)
+all: aftershock blizzardpass forestatworldsend heroesofkarn hobbit jewelsofbabylon kentilla messagefromandromeda sherlock sidewalk sidneyaffair theinheritancepanicinlasvegas velnorslair veracruz warlord
 .PHONY: all
